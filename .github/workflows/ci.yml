@@ -1,0 +1,18 @@
+# Thin caller: CI lives in gantry. Renovate bumps the gantry SHA.
+name: ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: bartromgens/gantry/.github/workflows/ci.yml@5a3a4682ef552ab6d46343a2219d54b915775034 # main
+    permissions:
+      contents: read
