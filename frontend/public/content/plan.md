@@ -1,0 +1,47 @@
+# Het plan
+
+## Het doel: zoveel mogelijk soorten leven
+
+![Kort, hoog en ruig bij elkaar](41a8649140ffeff8)
+
+Ik mik niet op één bijzondere plant of een perfect plaatje. Ik wil dat er zoveel mogelijk verschillende planten en dieren kunnen leven. Daarvoor is vooral afwisseling nodig: kort en hoog, nat en droog, open en ruig.
+
+## Maaien met de zeis, stukje voor stukje
+
+![Het gereedschap hangt klaar](5e7c4c188feb7908)
+
+Van half mei tot en met september maai ik de hogere delen van het grasland, elke week een stuk. Zo krijgen bloemen meer licht en blijft er altijd ergens iets staan. Met een zeis kan ik om een mooie plant heen maaien.
+
+## De natte delen met rust laten
+
+![Bloemen in een natte strook](41728a70333138f0)
+
+In de lage, natte stroken maai ik niet. Daar groeien moerasspirea, valeriaan en kattenstaart, en vinden dieren beschutting.
+
+## Poelen graven
+
+![Een poel in de herfst](972a888419460070)
+
+In de lage delen graaf ik poelen, met diepe en ondiepe stukken. In een droge zomer is het diepste deel een toevluchtsoord voor kikkers en andere waterdieren.
+
+## Hopen laten liggen
+
+Van het gemaaide gras maak ik grote hopen. Dat ziet er rommelig uit, maar in 2026 zat er een nest boomhommels in.
+
+## Nieuwe bloemen een kans geven
+
+![Knoopkruid in bloei](257fde2f5aefdf32)
+
+In een dichte grasmat kan zaad moeilijk kiemen. Daarom maak ik hier en daar een klein stukje grond open en zaai ik het in, het liefst met zaad van het land zelf. Met knoopkruid is dat al gelukt.
+
+## Het bos zijn gang laten gaan
+
+![Witte bloemen langs het bos](b4133ef083428791)
+
+In het populierenbos doe ik niets. Ik ben benieuwd wat er vanzelf gebeurt.
+
+## Geduld
+
+![Grasland en bos in juli](fcbda592ffe5ab5e)
+
+Dit gaat jaren duren, en soms ziet het er vooral rommelig uit. Dat hoort erbij. Ik houd bij welke soorten ik tegenkom, en zo zie ik langzaam wat er verandert.

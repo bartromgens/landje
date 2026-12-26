@@ -48,6 +48,10 @@ export class Photos {
   readonly highlights = computed(() =>
     (this.content()?.home.highlights ?? []).flatMap((id) => this.byId().get(id) ?? []),
   );
+
+  find(id: string | null): Photo | undefined {
+    return this.byId().get(id ?? '');
+  }
 }
 
 function compareDates(a: string | null, b: string | null): number {
