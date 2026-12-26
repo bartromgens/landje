@@ -146,3 +146,10 @@ def test_refuses_a_broken_photo_outline_or_duplicate(source: Path, output: Path)
     with pytest.raises(CommandError, match=r"parcel\.geojson: not a valid"):
         run(source, output)
     assert not output.exists()
+
+
+def test_reports_when_writing_fails(source: Path, output: Path) -> None:
+    add(source, "a.jpg")
+    output.write_text("a file where the folder should be")
+    with pytest.raises(CommandError, match="stopped partway"):
+        run(source, output)

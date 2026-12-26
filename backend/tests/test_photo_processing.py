@@ -2,7 +2,7 @@ import io
 from datetime import datetime
 
 import pytest
-from PIL import ExifTags, Image
+from PIL import ExifTags, Image, ImageCms
 
 from photos.processing import PhotoError, _location, process_photo
 from tests.photo_files import INSIDE, make_photo, make_png_with_text
@@ -94,3 +94,30 @@ def test_turns_a_rotated_photo_upright() -> None:
 def test_rejects_an_unreadable_photo(source: bytes) -> None:
     with pytest.raises(PhotoError):
         process_photo(source)
+
+
+def test_transparent_parts_become_white() -> None:
+    source = io.BytesIO()
+    Image.new("RGBA", (600, 300), (0, 0, 0, 0)).save(source, "PNG")
+    [*_, largest] = process_photo(source.getvalue()).images
+    with Image.open(io.BytesIO(largest.data)) as image:
+        assert image.convert("RGB").getpixel((300, 150)) == (255, 255, 255)
+
+
+def test_uses_the_colour_profile_of_a_cmyk_photo(monkeypatch: pytest.MonkeyPatch) -> None:
+    # No CMYK profile ships with Pillow, so check that the conversion is asked for.
+    modes = []
+
+    def convert(image: Image.Image, *profiles: object, outputMode: str) -> Image.Image:
+        modes.append((image.mode, outputMode))
+        return Image.new(outputMode, image.size, "red")
+
+    monkeypatch.setattr(ImageCms, "profileToProfile", convert)
+    profile = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+    source = io.BytesIO()
+    Image.new("CMYK", (600, 300)).save(source, "JPEG", icc_profile=profile)
+    [*_, largest] = process_photo(source.getvalue()).images
+    assert modes == [("CMYK", "RGB")]
+    with Image.open(io.BytesIO(largest.data)) as image:
+        pixel = image.convert("RGB").getpixel((300, 150))
+    assert isinstance(pixel, tuple) and pixel[0] > 200
