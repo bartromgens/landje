@@ -7,7 +7,7 @@ Only rules you cannot discover from the repository. Lint, format and type rules 
 - Read [docs/brief.md](docs/brief.md) before you start: what the site is for, the rules for texts, photos and locations, and the milestones. Build only the milestone that was asked for.
 - Site text is Dutch; code, commits and PRs are English. Never invent facts, texts, species, dates or shapes: ask, or leave the part out and list it in the PR.
 - A photo location that is outside the parcel, or switched off with "show on map", never reaches a committed file, a public file or an API response.
-- Open PRs ready for review, not as drafts. Bart does not review them: the merge gate merges a PR once CI and the AI review pass, and every merge deploys.
+- Open PRs ready for review, not as drafts; the merge gate merges green, AI-approved PRs.
 
 ## Before every push
 
