@@ -1,7 +1,999 @@
 {
-  "photos": [],
+  "photos": [
+    {
+      "id": "d8854c39263f5e11",
+      "caption": "Gele bloemen tussen het riet",
+      "alt": "Close-up van een plant met trossen gele, stervormige bloemen en donkergroen blad",
+      "date": "2022-07-22",
+      "location": {
+        "lon": 5.16383,
+        "lat": 51.91927
+      },
+      "images": [
+        {
+          "file": "d8854c39263f5e11-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "d8854c39263f5e11-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "d8854c39263f5e11-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "37eed5bbbb8f418b",
+      "caption": "Een gestreepte rups",
+      "alt": "Rups met zwarte en oranjegele strepen op een groene stengel",
+      "date": "2022-07-22",
+      "location": {
+        "lon": 5.16566,
+        "lat": 51.91807
+      },
+      "images": [
+        {
+          "file": "37eed5bbbb8f418b-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "37eed5bbbb8f418b-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "37eed5bbbb8f418b-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "36facf874b0954c6",
+      "caption": "Drijvende bladeren op het water",
+      "alt": "Grote ronde, groene bladeren en een gele bloem op donker water, met gras langs de oever",
+      "date": "2024-06-22",
+      "location": {
+        "lon": 5.16548,
+        "lat": 51.91851
+      },
+      "images": [
+        {
+          "file": "36facf874b0954c6-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "36facf874b0954c6-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "36facf874b0954c6-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "4a31f310c5eee8a3",
+      "caption": "Druk bezoek op een distel",
+      "alt": "Paarse distelbloem met een hommel en een kleiner, geel met zwart gestreept insect erop",
+      "date": "2024-06-22",
+      "location": {
+        "lon": 5.16472,
+        "lat": 51.919
+      },
+      "images": [
+        {
+          "file": "4a31f310c5eee8a3-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "4a31f310c5eee8a3-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "4a31f310c5eee8a3-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "b598ad1b759aa1dc",
+      "caption": "Een zee van geel",
+      "alt": "Brede strook met gele bloemen, daarachter een grote boom, grasland en een rij hoge bomen",
+      "date": "2024-06-22",
+      "location": {
+        "lon": 5.16368,
+        "lat": 51.91996
+      },
+      "images": [
+        {
+          "file": "b598ad1b759aa1dc-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "b598ad1b759aa1dc-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "b598ad1b759aa1dc-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "6f16453f863518d1",
+      "caption": "Bloemen in het hoge gras",
+      "alt": "Ruig grasland met paarse, gele en witte bloemen onder een bewolkte lucht, met bomen en een huis op de achtergrond",
+      "date": "2024-07-13",
+      "location": {
+        "lon": 5.16469,
+        "lat": 51.91966
+      },
+      "images": [
+        {
+          "file": "6f16453f863518d1-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "6f16453f863518d1-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "6f16453f863518d1-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "68b4ff07ab88106d",
+      "caption": "Geel en wit door elkaar",
+      "alt": "Hoge gele bloemen en witte bloemen met een geel hart in het gras, met een schuurtje erachter",
+      "date": "2024-07-13",
+      "location": {
+        "lon": 5.16468,
+        "lat": 51.91966
+      },
+      "images": [
+        {
+          "file": "68b4ff07ab88106d-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "68b4ff07ab88106d-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "68b4ff07ab88106d-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "41728a70333138f0",
+      "caption": "Bloemen in een natte strook",
+      "alt": "Roomwitte bloempluimen tussen hoog groen, met daarachter een kort weiland en bomen",
+      "date": "2024-07-13",
+      "location": null,
+      "images": [
+        {
+          "file": "41728a70333138f0-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "41728a70333138f0-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "41728a70333138f0-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "df037fb14bc7ee98",
+      "caption": "Een populier in het voorjaar",
+      "alt": "Hoge boom met jong blad in groen grasland, onder een strakblauwe lucht",
+      "date": "2025-05-02",
+      "location": {
+        "lon": 5.16465,
+        "lat": 51.91892
+      },
+      "images": [
+        {
+          "file": "df037fb14bc7ee98-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "df037fb14bc7ee98-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "df037fb14bc7ee98-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "dda57c65495b530c",
+      "caption": "Het grasland in mei",
+      "alt": "Metalen hek tussen hoog gras en bloemen, met daarachter het grasland en een rij populieren onder een blauwe lucht",
+      "date": "2025-05-02",
+      "location": null,
+      "images": [
+        {
+          "file": "dda57c65495b530c-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "dda57c65495b530c-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "dda57c65495b530c-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "c2772cd44b969e7e",
+      "caption": "Het populierenbos in mei",
+      "alt": "Rijen hoge populieren met fris groen blad, met zonlicht op het gras ervoor",
+      "date": "2025-05-16",
+      "location": {
+        "lon": 5.16469,
+        "lat": 51.91906
+      },
+      "images": [
+        {
+          "file": "c2772cd44b969e7e-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "c2772cd44b969e7e-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "c2772cd44b969e7e-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "257fde2f5aefdf32",
+      "caption": "Knoopkruid in bloei",
+      "alt": "Veel paarse bloemen en bruine knoppen van knoopkruid, met bomen op de achtergrond",
+      "date": "2025-07-04",
+      "location": {
+        "lon": 5.1641,
+        "lat": 51.91907
+      },
+      "images": [
+        {
+          "file": "257fde2f5aefdf32-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "257fde2f5aefdf32-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "257fde2f5aefdf32-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "1a4266a10a9b5baf",
+      "caption": "Twee hommels op een kaardenbol",
+      "alt": "Stekelige bloembol met een ring van paarse bloemetjes, met aan elke kant een hommel",
+      "date": "2025-07-11",
+      "location": {
+        "lon": 5.16419,
+        "lat": 51.91899
+      },
+      "images": [
+        {
+          "file": "1a4266a10a9b5baf-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "1a4266a10a9b5baf-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "1a4266a10a9b5baf-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "5e7c4c188feb7908",
+      "caption": "Het gereedschap hangt klaar",
+      "alt": "Twee houten zeisstelen hangen met een oranje band aan een dikke boomstam, met ander gereedschap ernaast",
+      "date": "2025-08-29",
+      "location": {
+        "lon": 5.16431,
+        "lat": 51.91885
+      },
+      "images": [
+        {
+          "file": "5e7c4c188feb7908-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "5e7c4c188feb7908-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "5e7c4c188feb7908-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "8e358078a12856c2",
+      "caption": "Een salamander onder een blad",
+      "alt": "Bruine salamander met donkere vlekjes op de grond, half onder een dor blad",
+      "date": "2025-09-26",
+      "location": null,
+      "images": [
+        {
+          "file": "8e358078a12856c2-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "8e358078a12856c2-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "8e358078a12856c2-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "3f39cd1c2e9af21a",
+      "caption": "Nachtelijk bezoek voor de wildcamera",
+      "alt": "Zwart-witfoto in het donker: de bewogen vleugels van een vogel vlak voor de camera, boven het gras",
+      "date": "2026-04-26",
+      "location": null,
+      "images": [
+        {
+          "file": "3f39cd1c2e9af21a-480.webp",
+          "width": 480,
+          "height": 270
+        },
+        {
+          "file": "3f39cd1c2e9af21a-960.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "3f39cd1c2e9af21a-1920.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "id": "6c7731daa885963d",
+      "caption": "Een ree in het bos",
+      "alt": "Ree met de kop omlaag in het gras, met rijen populieren erachter",
+      "date": "2026-04-28",
+      "location": null,
+      "images": [
+        {
+          "file": "6c7731daa885963d-480.webp",
+          "width": 480,
+          "height": 270
+        },
+        {
+          "file": "6c7731daa885963d-960.webp",
+          "width": 960,
+          "height": 540
+        },
+        {
+          "file": "6c7731daa885963d-1920.webp",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "id": "aa468d3387dc98b0",
+      "caption": "Een vlinder op gele bloemen",
+      "alt": "Witte vlinder met donkere aders op de vleugels, op een gele bloem",
+      "date": "2026-05-08",
+      "location": {
+        "lon": 5.16409,
+        "lat": 51.91883
+      },
+      "images": [
+        {
+          "file": "aa468d3387dc98b0-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "aa468d3387dc98b0-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "aa468d3387dc98b0-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "b4133ef083428791",
+      "caption": "Witte bloemen langs het bos",
+      "alt": "Witte bloemschermen in het hoge gras, met rijen populieren erachter",
+      "date": "2026-05-08",
+      "location": {
+        "lon": 5.16428,
+        "lat": 51.91873
+      },
+      "images": [
+        {
+          "file": "b4133ef083428791-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "b4133ef083428791-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "b4133ef083428791-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "07774c2fa06a9f7f",
+      "caption": "De eerste distelbloem gaat open",
+      "alt": "Close-up van een distel met een open paarse bloem en veel dichte knoppen",
+      "date": "2026-05-08",
+      "location": {
+        "lon": 5.16443,
+        "lat": 51.919
+      },
+      "images": [
+        {
+          "file": "07774c2fa06a9f7f-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "07774c2fa06a9f7f-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "07774c2fa06a9f7f-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "4f315b099a64396c",
+      "caption": "Rood in het grasland",
+      "alt": "Roodbruine planten in groen grasland, met een rij populieren onder een bewolkte lucht",
+      "date": "2026-05-16",
+      "location": {
+        "lon": 5.16391,
+        "lat": 51.91949
+      },
+      "images": [
+        {
+          "file": "4f315b099a64396c-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "4f315b099a64396c-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "4f315b099a64396c-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "7a0ebae679f448ef",
+      "caption": "Kattenstaart langs de sloot",
+      "alt": "Hoge paarse bloemen van de kattenstaart langs een smalle sloot, met een weiland en een lange schuur in de verte",
+      "date": "2026-07-11",
+      "location": {
+        "lon": 5.16406,
+        "lat": 51.91889
+      },
+      "images": [
+        {
+          "file": "7a0ebae679f448ef-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "7a0ebae679f448ef-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "7a0ebae679f448ef-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "813bbf899bab5e8b",
+      "caption": "Witte bloemen in de avondzon",
+      "alt": "Witte bloemen met een geel hart tussen lang, geel gras in laag zonlicht",
+      "date": "2026-07-11",
+      "location": {
+        "lon": 5.16398,
+        "lat": 51.91914
+      },
+      "images": [
+        {
+          "file": "813bbf899bab5e8b-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "813bbf899bab5e8b-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "813bbf899bab5e8b-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "16a94727e1e49f0b",
+      "caption": "Avondlicht op de populieren",
+      "alt": "Hoge populieren in warm avondlicht, met gras en een pluk paarse bloemen ervoor",
+      "date": "2026-07-11",
+      "location": {
+        "lon": 5.16419,
+        "lat": 51.91893
+      },
+      "images": [
+        {
+          "file": "16a94727e1e49f0b-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "16a94727e1e49f0b-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "16a94727e1e49f0b-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "33e0f946f17ab845",
+      "caption": "Kattenstaart in bloei",
+      "alt": "Hoge paarse bloemen van de kattenstaart in een ruig veld, met een grote boom erachter",
+      "date": "2026-07-19",
+      "location": {
+        "lon": 5.16488,
+        "lat": 51.9193
+      },
+      "images": [
+        {
+          "file": "33e0f946f17ab845-480.webp",
+          "width": 480,
+          "height": 605
+        },
+        {
+          "file": "33e0f946f17ab845-960.webp",
+          "width": 960,
+          "height": 1209
+        },
+        {
+          "file": "33e0f946f17ab845-1524.webp",
+          "width": 1524,
+          "height": 1919
+        }
+      ]
+    },
+    {
+      "id": "fcbda592ffe5ab5e",
+      "caption": "Grasland en bos in juli",
+      "alt": "Grasland vol uitgebloeide distels met een pluk paarse bloemen, voor een rij hoge populieren",
+      "date": "2026-07-19",
+      "location": {
+        "lon": 5.16476,
+        "lat": 51.91939
+      },
+      "images": [
+        {
+          "file": "fcbda592ffe5ab5e-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "fcbda592ffe5ab5e-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "fcbda592ffe5ab5e-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "43aec0821994ab55",
+      "caption": "Een distel voor het bos",
+      "alt": "Grote distel met paarse bloemen en veel knoppen in groen gras, met het populierenbos erachter",
+      "date": "2026-07-19",
+      "location": {
+        "lon": 5.16426,
+        "lat": 51.91924
+      },
+      "images": [
+        {
+          "file": "43aec0821994ab55-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "43aec0821994ab55-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "43aec0821994ab55-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "9ecd413c1bb54a6a",
+      "caption": "Kattenstaart tussen het hoge gras",
+      "alt": "Paarse bloemen van de kattenstaart in hoog gras, met pluizige uitgebloeide distels erachter",
+      "date": "2026-07-19",
+      "location": {
+        "lon": 5.16372,
+        "lat": 51.91948
+      },
+      "images": [
+        {
+          "file": "9ecd413c1bb54a6a-480.webp",
+          "width": 480,
+          "height": 301
+        },
+        {
+          "file": "9ecd413c1bb54a6a-960.webp",
+          "width": 960,
+          "height": 603
+        },
+        {
+          "file": "9ecd413c1bb54a6a-1920.webp",
+          "width": 1920,
+          "height": 1206
+        }
+      ]
+    },
+    {
+      "id": "41a8649140ffeff8",
+      "caption": "Kort, hoog en ruig bij elkaar",
+      "alt": "Fris groen gras vooraan, daarachter hogere planten en geel gras, met de bosrand onder witte wolken",
+      "date": "2026-07-19",
+      "location": {
+        "lon": 5.16394,
+        "lat": 51.91948
+      },
+      "images": [
+        {
+          "file": "41a8649140ffeff8-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "41a8649140ffeff8-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "41a8649140ffeff8-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "c4cbd7216562ad5e",
+      "caption": "Geel in het droge gras",
+      "alt": "Plant met gele bloemen in droog, kort gras, met distels en roodbruine planten eromheen",
+      "date": "2026-07-19",
+      "location": {
+        "lon": 5.16436,
+        "lat": 51.91941
+      },
+      "images": [
+        {
+          "file": "c4cbd7216562ad5e-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "c4cbd7216562ad5e-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "c4cbd7216562ad5e-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "10e37974b75b0e35",
+      "caption": "Bloemen onder een wolkenlucht",
+      "alt": "Grasland met witte bloemen, paarse distels en distelpluis, onder een blauwe lucht met witte wolken",
+      "date": "2026-07-19",
+      "location": {
+        "lon": 5.1643,
+        "lat": 51.91943
+      },
+      "images": [
+        {
+          "file": "10e37974b75b0e35-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "10e37974b75b0e35-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "10e37974b75b0e35-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "1898ebeca987a15d",
+      "caption": "Een vlinder in de ochtendzon",
+      "alt": "Kleine bruine vlinder met oranje vlekken langs de vleugelrand, op een witte bloem met een geel hart",
+      "date": "2026-09-06",
+      "location": {
+        "lon": 5.16404,
+        "lat": 51.91914
+      },
+      "images": [
+        {
+          "file": "1898ebeca987a15d-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "1898ebeca987a15d-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "1898ebeca987a15d-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "0e873bf42bf45bda",
+      "caption": "Een kikker in de klei",
+      "alt": "Groene kikker met een lichte streep over de rug, half verscholen tussen brokken grijze klei",
+      "date": "2026-09-06",
+      "location": null,
+      "images": [
+        {
+          "file": "0e873bf42bf45bda-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "0e873bf42bf45bda-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "0e873bf42bf45bda-1374.webp",
+          "width": 1374,
+          "height": 1832
+        }
+      ]
+    },
+    {
+      "id": "bb35a9eecdbf09e2",
+      "caption": "Vier kikkers in het water",
+      "alt": "Vier groene kikkers in ondiep water tussen dunne stengels, een ervan zit op de kant",
+      "date": "2026-09-18",
+      "location": null,
+      "images": [
+        {
+          "file": "bb35a9eecdbf09e2-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "bb35a9eecdbf09e2-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "bb35a9eecdbf09e2-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "05ceb715b985ee71",
+      "caption": "Het grasland in september",
+      "alt": "Ruig grasland met bruine, uitgebloeide planten en graspollen, met bomen en een huis in de verte",
+      "date": "2026-09-18",
+      "location": {
+        "lon": 5.1642,
+        "lat": 51.91901
+      },
+      "images": [
+        {
+          "file": "05ceb715b985ee71-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "05ceb715b985ee71-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "05ceb715b985ee71-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "972a888419460070",
+      "caption": "Een poel in de herfst",
+      "alt": "Kleine poel met donker water waarin de lucht weerspiegelt, met gras en gevallen blad eromheen",
+      "date": "2026-10-30",
+      "location": {
+        "lon": 5.16441,
+        "lat": 51.91903
+      },
+      "images": [
+        {
+          "file": "972a888419460070-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "972a888419460070-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "972a888419460070-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "54024747e9b57757",
+      "caption": "Herfstkleuren rond het grasland",
+      "alt": "Grasland met een klein stuk water en hopen aarde in laag zonlicht, met oranje bomen en een huis in de verte",
+      "date": "2026-10-30",
+      "location": {
+        "lon": 5.16418,
+        "lat": 51.91901
+      },
+      "images": [
+        {
+          "file": "54024747e9b57757-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "54024747e9b57757-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "54024747e9b57757-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    }
+  ],
   "home": {
-    "overview": null,
-    "highlights": []
+    "overview": "dda57c65495b530c",
+    "highlights": [
+      "7a0ebae679f448ef",
+      "1898ebeca987a15d",
+      "bb35a9eecdbf09e2",
+      "c2772cd44b969e7e",
+      "1a4266a10a9b5baf",
+      "4f315b099a64396c",
+      "6c7731daa885963d",
+      "37eed5bbbb8f418b",
+      "972a888419460070",
+      "aa468d3387dc98b0",
+      "8e358078a12856c2",
+      "16a94727e1e49f0b"
+    ]
   }
 }
