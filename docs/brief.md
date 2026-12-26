@@ -18,7 +18,7 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 - Read location and date taken from each photo's EXIF and keep them as data, so photos can appear on the map.
 - The resized web images themselves contain no metadata; the site uses the stored data.
 - Publish a location only if it is inside the parcel outline. Otherwise keep the photo, leave out the location and warn me. Without an outline, publish no locations.
-- Each photo has a "show on map" setting, on by default. I turn it off for the heikikker (moor frog) and other vulnerable species. When it is off, the location is in no public file or API response.
+- Each photo has a "show on map" setting, on by default. Vulnerable species, such as the heikikker (moor frog), stay on the map too: they are not at risk here at the moment. When the setting is off, the location is in no public file or API response.
 
 # Milestone 1: something worth sharing
 Content lives in the repo. I put source material in `content-in/` (gitignored): photos, captions, texts, GeoJSON.

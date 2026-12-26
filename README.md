@@ -26,7 +26,7 @@ Put the photos (JPEG, PNG or WebP) in `content-in/photos/` and the outline of th
 ["IMG_1234.jpg"]
 caption = "A short caption, in Dutch"
 alt = "What the photo shows, for people who cannot see it"
-show_on_map = false   # leaves the location out, for vulnerable species
+show_on_map = false   # leaves the location out
 ```
 
 The photos on the home page go in `content-in/home.toml`, in the order you want:
