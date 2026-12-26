@@ -1,0 +1,31 @@
+import { HttpClient } from '@angular/common/http';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of } from 'rxjs';
+import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
+import { parsePlan } from './sections';
+
+@Component({
+  imports: [],
+  selector: 'app-plan',
+  styleUrl: './plan.scss',
+  templateUrl: './plan.html',
+})
+export class Plan {
+  protected readonly photos = inject(Photos);
+  protected readonly plan = toSignal(
+    inject(HttpClient)
+      .get('/content/plan.md', { responseType: 'text' })
+      .pipe(
+        map(parsePlan),
+        catchError(() => of(null)),
+      ),
+    { initialValue: undefined },
+  );
+  protected readonly alt = photoAlt;
+  protected readonly srcset = photoSrcset;
+
+  protected src(photo: Photo): string {
+    return photoUrl(largestImage(photo));
+  }
+}

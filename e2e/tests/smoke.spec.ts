@@ -8,6 +8,15 @@ test('home shows the title and text', { tag: '@smoke' }, async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('the plan opens from the menu', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('link', { name: 'Het plan' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Het plan' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Poelen graven' })).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
 test('gallery opens for visitors', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/fotos');
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
@@ -64,7 +73,7 @@ test('log in and out', { tag: '@smoke' }, async ({ page }) => {
 
 test('fits a 360 px wide phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/', '/fotos', '/status', '/login']) {
+  for (const path of ['/', '/plan', '/fotos', '/status', '/login']) {
     await page.goto(path);
     await expect(page.locator('main h1, main mat-card').first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);

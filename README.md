@@ -44,6 +44,10 @@ uv --directory backend run python manage.py import_photos
 
 The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`.
 
+## The plan
+
+The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.
+
 ## Checks
 
 ```bash

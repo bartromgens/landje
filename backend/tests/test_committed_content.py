@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 # Photos of amphibians: vulnerable species, so "show on map" is off (docs/brief.md).
@@ -20,3 +21,10 @@ def test_the_link_preview_image_exists() -> None:
     index = PHOTOS_JSON.parents[2] / "src/index.html"
     assert "/content/preview.jpg" in index.read_text()
     assert PHOTOS_JSON.with_name("preview.jpg").is_file()
+
+
+def test_every_photo_in_the_plan_exists() -> None:
+    plan = PHOTOS_JSON.with_name("plan.md").read_text()
+    used = re.findall(r"!\[.*\]\((.+)\)", plan)
+    assert used
+    assert {photo["id"] for photo in json.loads(PHOTOS_JSON.read_text())["photos"]} >= set(used)
