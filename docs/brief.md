@@ -63,7 +63,7 @@ A longer story page, log entries linked to mowed areas, before/after photos from
 
 # Home text (Dutch, use as is)
 
-# Landje
+# Landje Beesd
 
 Een stuk grasland en een populierenbos in de Polder over den Graaf, waar de natuur de ruimte krijgt.
 
