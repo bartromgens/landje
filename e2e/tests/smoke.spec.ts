@@ -52,6 +52,13 @@ test('the favicons are served as images', { tag: '@smoke' }, async ({ page }) =>
   }
 });
 
+test('link previews have an image', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/');
+  const url = await page.locator('meta[property="og:image"]').getAttribute('content');
+  const response = await page.request.get(new URL(url!).pathname);
+  expect(response.headers()['content-type']).toBe('image/jpeg');
+});
+
 test('log in and out', { tag: '@smoke' }, async ({ page }) => {
   const { username, password } = smokeUser();
   await page.goto('/login');

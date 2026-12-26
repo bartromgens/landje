@@ -14,7 +14,14 @@ from pathlib import Path
 from typing import Any
 
 from photos.parcel import Parcel, ParcelError
-from photos.processing import Location, PhotoError, ProcessedPhoto, process_photo
+from photos.processing import (
+    Location,
+    PhotoError,
+    ProcessedPhoto,
+    WebImage,
+    preview_image,
+    process_photo,
+)
 
 PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 SETTINGS: dict[str, type] = {"caption": str, "alt": str, "show_on_map": bool}
@@ -41,6 +48,7 @@ def import_photos(source: Path, output: Path) -> Report:
     parcel = _read_parcel(source / "parcel.geojson", report)
 
     images: dict[str, bytes] = {}
+    largest: dict[str, WebImage] = {}
     entries: list[tuple[datetime, dict[str, Any]]] = []
     names: dict[str, str] = {}
     for file in files:
@@ -59,6 +67,7 @@ def import_photos(source: Path, output: Path) -> Report:
         location = _public_location(file.name, photo, chosen, parcel, report)
         if photo.taken_at is None:
             report.warnings.append(f"{file.name}: no date taken")
+        largest[photo_id] = photo.images[-1]
         sizes = []
         for image in photo.images:
             name = f"{photo_id}-{image.width}.webp"
@@ -84,7 +93,8 @@ def import_photos(source: Path, output: Path) -> Report:
     for photo_entry in photos:
         if photo_entry["id"] in shown and not (photo_entry["alt"] or photo_entry["caption"]):
             report.warnings.append(f"{names[photo_entry['id']]}: on home without alt or caption")
-    report.removed = _write(output, images, {"photos": photos, "home": home})
+    preview = preview_image(largest[home["overview"]]) if home["overview"] else None
+    report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
     return report
 
 
@@ -183,13 +193,20 @@ def _public_location(
     }
 
 
-def _write(output: Path, images: dict[str, bytes], content: dict[str, Any]) -> int:
+def _write(
+    output: Path, images: dict[str, bytes], content: dict[str, Any], preview: bytes | None
+) -> int:
     folder = output / "photos"
     folder.mkdir(parents=True, exist_ok=True)
     for name, data in images.items():
         (folder / name).write_bytes(data)
     data_file = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
     (output / "photos.json").write_text(data_file, encoding="utf-8")
+    # index.html names this file for link previews.
+    if preview:
+        (output / "preview.jpg").write_bytes(preview)
+    else:
+        (output / "preview.jpg").unlink(missing_ok=True)
     stale = [
         file
         for file in folder.iterdir()
