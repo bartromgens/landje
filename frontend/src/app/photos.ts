@@ -1,0 +1,62 @@
+import { HttpClient } from '@angular/common/http';
+import { computed, inject, Service } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
+
+export interface PhotoImage {
+  file: string;
+  width: number;
+  height: number;
+}
+
+export interface Photo {
+  id: string;
+  caption: string;
+  alt: string;
+  date: string | null;
+  location: { lon: number; lat: number } | null;
+  /** Narrowest first. */
+  images: PhotoImage[];
+}
+
+interface Content {
+  photos: Photo[];
+  home: { overview: string | null; highlights: string[] };
+}
+
+/** The photos that `manage.py import_photos` wrote to public/content/. */
+@Service()
+export class Photos {
+  // A static file, not part of the API, so it does not go through the generated client.
+  private readonly content = toSignal(
+    inject(HttpClient)
+      .get<Content>('/content/photos.json')
+      .pipe(catchError(() => of(null))),
+    { initialValue: undefined },
+  );
+  private readonly byId = computed(
+    () => new Map((this.content()?.photos ?? []).map((photo) => [photo.id, photo])),
+  );
+
+  readonly failed = computed(() => this.content() === null);
+  readonly overview = computed(() => this.byId().get(this.content()?.home.overview ?? ''));
+  readonly highlights = computed(() =>
+    (this.content()?.home.highlights ?? []).flatMap((id) => this.byId().get(id) ?? []),
+  );
+}
+
+export function photoUrl(image: PhotoImage): string {
+  return `/content/photos/${image.file}`;
+}
+
+export function photoSrcset(photo: Photo): string {
+  return photo.images.map((image) => `${photoUrl(image)} ${image.width}w`).join(', ');
+}
+
+export function largestImage(photo: Photo): PhotoImage {
+  return photo.images[photo.images.length - 1];
+}
+
+export function photoAlt(photo: Photo): string {
+  return photo.alt || photo.caption;
+}

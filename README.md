@@ -29,6 +29,13 @@ alt = "What the photo shows, for people who cannot see it"
 show_on_map = false   # leaves the location out, for vulnerable species
 ```
 
+The photos on the home page go in `content-in/home.toml`, in the order you want:
+
+```toml
+overview = "IMG_1200.jpg"
+highlights = ["IMG_1234.jpg", "IMG_1250.jpg"]
+```
+
 Then run this, read the warnings and commit the result in `frontend/public/content/`:
 
 ```bash

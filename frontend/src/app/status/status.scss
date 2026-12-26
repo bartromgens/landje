@@ -1,0 +1,20 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+mat-card {
+  max-width: 400px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+dd {
+  margin: 0;
+  // The version is a long commit hash; let it wrap on a phone.
+  overflow-wrap: anywhere;
+}

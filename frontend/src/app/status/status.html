@@ -1,0 +1,21 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Status</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (health(); as h) {
+      <dl data-testid="health">
+        <dt>Status</dt>
+        <dd>{{ h.status }}</dd>
+        <dt>Versie</dt>
+        <dd>{{ h.version }}</dd>
+        <dt>Database</dt>
+        <dd>{{ h.db }}</dd>
+      </dl>
+    } @else if (health() === null) {
+      <p role="alert">De website kan de server niet bereiken.</p>
+    } @else {
+      <p>Even laden…</p>
+    }
+  </mat-card-content>
+</mat-card>

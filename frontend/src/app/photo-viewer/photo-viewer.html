@@ -1,0 +1,7 @@
+<img [src]="src" [srcset]="srcset" sizes="100vw" [alt]="alt" />
+@if (photo.caption) {
+  <p>{{ photo.caption }}</p>
+}
+<button matIconButton type="button" matDialogClose aria-label="Sluiten">
+  <mat-icon>close</mat-icon>
+</button>

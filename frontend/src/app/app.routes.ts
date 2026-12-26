@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 import { Home } from './home/home';
 import { Login } from './login/login';
+import { Status } from './status/status';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Landje' },
-  // Not linked from the navigation: visitors never need to log in.
+  // Not linked from the navigation: visitors never need these two.
+  { path: 'status', component: Status, title: 'Status · Landje' },
   { path: 'login', component: Login, title: 'Inloggen · Landje' },
   { path: '**', redirectTo: '' },
 ];
