@@ -9,7 +9,8 @@ from datetime import datetime
 from PIL import ExifTags, Image, ImageCms, ImageOps
 
 WIDTHS = (480, 960, 1920)
-WEBP_QUALITY = 80
+MAX_SIDE = 1920  # so an upright photo becomes 1440 x 1920, not 1920 x 2560
+WEBP_QUALITY = 75
 
 
 class PhotoError(Exception):
@@ -113,7 +114,9 @@ def _clean_copy(image: Image.Image) -> Image.Image:
 
 def _web_images(image: Image.Image) -> list[WebImage]:
     # Never enlarge: a small photo gets its own width as the largest size.
-    widths = sorted({min(width, image.width) for width in WIDTHS})
+    longest = max(image.size)
+    largest = max(1, round(image.width * min(longest, MAX_SIDE) / longest))
+    widths = sorted({min(width, largest) for width in WIDTHS})
     images = []
     for width in widths:
         height = max(1, round(image.height * width / image.width))
