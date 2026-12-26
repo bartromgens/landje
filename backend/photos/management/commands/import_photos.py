@@ -1,0 +1,32 @@
+from argparse import ArgumentParser
+from pathlib import Path
+from typing import Any
+
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
+
+from photos.importer import ImportFailed, import_photos
+
+REPOSITORY = Path(settings.BASE_DIR).parent
+
+
+class Command(BaseCommand):
+    help = "Make web images and a data file from the photos in content-in/."
+
+    def add_arguments(self, parser: ArgumentParser) -> None:
+        parser.add_argument("--source", type=Path, default=REPOSITORY / "content-in")
+        parser.add_argument(
+            "--output", type=Path, default=REPOSITORY / "frontend" / "public" / "content"
+        )
+
+    def handle(self, *args: Any, **options: Any) -> None:
+        try:
+            report = import_photos(options["source"], options["output"])
+        except ImportFailed as error:
+            raise CommandError(f"{error}. Nothing was changed.") from error
+        for warning in report.warnings:
+            self.stderr.write(self.style.WARNING(f"Warning: {warning}"))
+        self.stdout.write(
+            f"Imported {report.photos} photos, {report.on_map} with a public location. "
+            f"Removed {report.removed} old images."
+        )

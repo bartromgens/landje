@@ -18,6 +18,25 @@ npm --prefix frontend start        # http://localhost:4200, proxies /api to Djan
 
 After changing the API, regenerate the typed client with `npm --prefix frontend run api`.
 
+## Adding photos
+
+Put the photos (JPEG, PNG or WebP) in `content-in/photos/` and the outline of the land in `content-in/parcel.geojson`, in longitude and latitude. Git ignores `content-in/`, so keep your own backup. Captions and settings go in `content-in/photos.toml`, all optional:
+
+```toml
+["IMG_1234.jpg"]
+caption = "A short caption, in Dutch"
+alt = "What the photo shows, for people who cannot see it"
+show_on_map = false   # leaves the location out, for vulnerable species
+```
+
+Then run this, read the warnings and commit the result in `frontend/public/content/`:
+
+```bash
+uv --directory backend run python manage.py import_photos
+```
+
+The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`.
+
 ## Checks
 
 ```bash
