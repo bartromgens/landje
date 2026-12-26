@@ -23,6 +23,18 @@ test('visitors get no login link, and search engines no index', { tag: '@smoke' 
   await expect(page.locator('a[href*="login"]')).toHaveCount(0);
 });
 
+test('the favicons are served as images', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/');
+  const icons = page.locator('link[rel="icon"]');
+  await expect(icons).toHaveCount(2);
+  for (const icon of await icons.all()) {
+    const href = await icon.evaluate((link: HTMLLinkElement) => link.href);
+    const response = await page.request.get(href);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toMatch(/^image\//);
+  }
+});
+
 test('log in and out', { tag: '@smoke' }, async ({ page }) => {
   const { username, password } = smokeUser();
   await page.goto('/login');
