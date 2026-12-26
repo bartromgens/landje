@@ -11,6 +11,7 @@ from PIL import ExifTags, Image, ImageCms, ImageOps
 WIDTHS = (480, 960, 1920)
 MAX_SIDE = 1920  # so an upright photo becomes 1440 x 1920, not 1920 x 2560
 WEBP_QUALITY = 75
+PREVIEW_SIZE = (1200, 630)  # the shape that link previews use
 
 
 class PhotoError(Exception):
@@ -48,6 +49,15 @@ def process_photo(source: bytes) -> ProcessedPhoto:
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise PhotoError(f"cannot read the photo: {error}") from error
     return ProcessedPhoto(images=_web_images(clean), taken_at=taken_at, location=location)
+
+
+def preview_image(image: WebImage) -> bytes:
+    """A JPEG for link previews, because not every app shows WebP there."""
+    with Image.open(io.BytesIO(image.data)) as source:
+        preview = ImageOps.fit(source.convert("RGB"), PREVIEW_SIZE, Image.Resampling.LANCZOS)
+    output = io.BytesIO()
+    preview.save(output, "JPEG", quality=80, optimize=True)
+    return output.getvalue()
 
 
 def _taken_at(exif: Mapping[int, object]) -> datetime | None:

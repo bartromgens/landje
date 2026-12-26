@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 from django.core.management import CommandError, call_command
+from PIL import Image
 
 from tests.photo_files import INSIDE, OUTSIDE, PARCEL, make_photo
 
@@ -198,3 +199,15 @@ def test_a_mistake_in_the_home_selection_changes_nothing(
     with pytest.raises(CommandError, match=message):
         run(source, output)
     assert not output.exists()
+
+
+def test_makes_a_preview_image_of_the_overview(source: Path, output: Path) -> None:
+    add(source, "a.jpg", location=INSIDE)
+    (source / "home.toml").write_text('overview = "a.jpg"\n')
+    run(source, output)
+    with Image.open(output / "preview.jpg") as preview:
+        assert (preview.format, preview.size) == ("JPEG", (1200, 630))
+        assert not preview.getexif()
+    (source / "home.toml").write_text("")
+    run(source, output)
+    assert not (output / "preview.jpg").exists()
