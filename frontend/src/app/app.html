@@ -25,6 +25,16 @@
       >
       <a
         mat-list-item
+        routerLink="/plan"
+        routerLinkActive
+        #plan="routerLinkActive"
+        [activated]="plan.isActive"
+        ariaCurrentWhenActive="page"
+        (click)="menu.close()"
+        >Het plan</a
+      >
+      <a
+        mat-list-item
         routerLink="/fotos"
         routerLinkActive
         #gallery="routerLinkActive"

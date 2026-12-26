@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 # Photos of amphibians: vulnerable species, so "show on map" is off (docs/brief.md).
@@ -14,3 +15,10 @@ def test_committed_photos_withhold_the_location_of_vulnerable_species() -> None:
     assert by_id.keys() >= WITHHELD_IDS
     for photo_id in WITHHELD_IDS:
         assert by_id[photo_id]["location"] is None
+
+
+def test_every_photo_in_the_plan_exists() -> None:
+    plan = PHOTOS_JSON.with_name("plan.md").read_text()
+    used = re.findall(r"!\[.*\]\((.+)\)", plan)
+    assert used
+    assert {photo["id"] for photo in json.loads(PHOTOS_JSON.read_text())["photos"]} >= set(used)

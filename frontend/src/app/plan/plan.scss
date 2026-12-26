@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  padding: 16px 16px 0;
+}
+
+h1 {
+  font: var(--mat-sys-headline-large);
+}
+
+h2 {
+  font: var(--mat-sys-headline-small);
+}
+
+p {
+  font: var(--mat-sys-body-large);
+}
+
+section {
+  padding-top: 24px;
+}
+
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}

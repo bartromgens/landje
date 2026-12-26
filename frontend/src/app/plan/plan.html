@@ -1,0 +1,22 @@
+@if (plan(); as plan) {
+  <h1>{{ plan.title }}</h1>
+  @for (section of plan.sections; track section.title) {
+    <section>
+      @if (photos.find(section.photo); as photo) {
+        <img
+          [src]="src(photo)"
+          [srcset]="srcset(photo)"
+          sizes="(min-width: 720px) 720px, 100vw"
+          [alt]="alt(photo)"
+          loading="lazy"
+        />
+      }
+      <h2>{{ section.title }}</h2>
+      @for (paragraph of section.paragraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </section>
+  }
+} @else if (plan() === null) {
+  <p role="alert">De tekst kon niet worden geladen.</p>
+}
