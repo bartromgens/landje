@@ -1,4 +1,4 @@
-# Landje
+# Landje Beesd
 
 A small website about a piece of land in the Polder over den Graaf, the Netherlands: grassland, ponds and a poplar forest. Django + DRF backend, Angular Material frontend, one container image, built with [gantry](https://github.com/bartromgens/gantry). What it is for and what comes next is in [docs/brief.md](docs/brief.md).
 

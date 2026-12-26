@@ -4,9 +4,9 @@ import { Login } from './login/login';
 import { Status } from './status/status';
 
 export const routes: Routes = [
-  { path: '', component: Home, title: 'Landje' },
+  { path: '', component: Home, title: 'Landje Beesd' },
   // Not linked from the navigation: visitors never need these two.
-  { path: 'status', component: Status, title: 'Status · Landje' },
-  { path: 'login', component: Login, title: 'Inloggen · Landje' },
+  { path: 'status', component: Status, title: 'Status · Landje Beesd' },
+  { path: 'login', component: Login, title: 'Inloggen · Landje Beesd' },
   { path: '**', redirectTo: '' },
 ];
