@@ -14,6 +14,7 @@ def source(tmp_path: Path) -> Path:
     folder = tmp_path / "content-in"
     (folder / "photos").mkdir(parents=True)
     (folder / "parcel.geojson").write_text(json.dumps(PARCEL))
+    (folder / "home.toml").write_text("")
     return folder
 
 
@@ -153,3 +154,47 @@ def test_reports_when_writing_fails(source: Path, output: Path) -> None:
     output.write_text("a file where the folder should be")
     with pytest.raises(CommandError, match="stopped partway"):
         run(source, output)
+
+
+def test_selects_the_home_photos_in_order(source: Path, output: Path) -> None:
+    for day, name in enumerate(["a.jpg", "b.jpg", "c.jpg"], start=1):
+        add(source, name, location=INSIDE, taken=f"2026:05:0{day} 08:00:00")
+    (source / "photos.toml").write_text('["c.jpg"]\ncaption = "Een poel"\n')
+    (source / "home.toml").write_text('overview = "b.jpg"\nhighlights = ["c.jpg", "a.jpg"]\n')
+    photos, warnings = run(source, output)
+    a, b, c = (photo["id"] for photo in photos)
+    home = json.loads((output / "photos.json").read_text())["home"]
+    assert home == {"overview": b, "highlights": [c, a]}
+    assert "a.jpg: on home without alt" in warnings
+    assert "b.jpg: on home without alt" in warnings
+    assert "c.jpg" not in warnings
+
+
+def test_warns_without_a_home_selection(source: Path, output: Path) -> None:
+    (source / "home.toml").unlink()
+    add(source, "a.jpg")
+    _, warnings = run(source, output)
+    assert "no home.toml" in warnings
+    home = json.loads((output / "photos.json").read_text())["home"]
+    assert home == {"overview": None, "highlights": []}
+
+
+@pytest.mark.parametrize(
+    ("home", "message"),
+    [
+        ('overview = "b.jpg"', 'no photo named "b.jpg"'),
+        ('highlights = ["a.jpg", "b.jpg"]', 'no photo named "b.jpg"'),
+        ('highlights = ["a.jpg", "a.jpg"]', "twice"),
+        ('highlights = "a.jpg"', "must be a list"),
+        ('overveiw = "a.jpg"', 'unknown setting "overveiw"'),
+        ("overview =", "home.toml"),
+    ],
+)
+def test_a_mistake_in_the_home_selection_changes_nothing(
+    source: Path, output: Path, home: str, message: str
+) -> None:
+    add(source, "a.jpg")
+    (source / "home.toml").write_text(home)
+    with pytest.raises(CommandError, match=message):
+        run(source, output)
+    assert not output.exists()

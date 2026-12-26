@@ -1,0 +1,55 @@
+import { expect, test } from '@playwright/test';
+
+// Made-up photos, so the test does not depend on the content of the site.
+const photo = (id: string, caption: string) => ({
+  id,
+  caption,
+  alt: '',
+  date: null,
+  location: null,
+  images: [{ file: `${id}-480.webp`, width: 480, height: 360 }],
+});
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/content/photos.json', (route) =>
+    route.fulfill({
+      json: {
+        photos: [photo('a', 'Overzicht'), photo('b', 'Bloem'), photo('c', 'Kikker')],
+        home: { overview: 'a', highlights: ['c', 'b'] },
+      },
+    }),
+  );
+  await page.route('**/content/photos/*.webp', (route) =>
+    route.fulfill({
+      contentType: 'image/svg+xml',
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#7a9a5a"/></svg>',
+    }),
+  );
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+});
+
+test('a highlight opens full screen and closes again, by touch and keyboard', async ({ page }) => {
+  const highlights = page.getByTestId('highlights').getByRole('button');
+  await expect(highlights).toHaveCount(2);
+  await highlights.first().click();
+  const viewer = page.getByRole('dialog', { name: 'Kikker' });
+  await expect(viewer.getByRole('img', { name: 'Kikker' })).toBeVisible();
+  const box = await viewer.boundingBox();
+  expect(box).toMatchObject({ x: 0, y: 0, width: 360, height: 740 });
+  await viewer.getByRole('button', { name: 'Sluiten' }).click();
+  await expect(viewer).toHaveCount(0);
+
+  await highlights.last().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Bloem' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(highlights.last()).toBeFocused();
+});
+
+test('home with photos fits a 360 px wide phone', async ({ page }) => {
+  await expect(page.getByTestId('overview')).toBeVisible();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(360);
+});

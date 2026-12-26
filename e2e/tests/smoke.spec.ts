@@ -1,8 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { smokeUser } from './smoke-user';
 
-test('home page shows a healthy backend', { tag: '@smoke' }, async ({ page }) => {
+test('home shows the title and text', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1, name: 'Landje' })).toBeVisible();
+  await expect(page.getByText('Ik graaf poelen voor kikkers en libellen.')).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('status page shows a healthy backend', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/status');
   const health = page.getByTestId('health');
   await expect(health).toContainText('ok');
   await expect(health).not.toContainText('error');
@@ -30,9 +37,9 @@ test('log in and out', { tag: '@smoke' }, async ({ page }) => {
 
 test('fits a 360 px wide phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/', '/login']) {
+  for (const path of ['/', '/status', '/login']) {
     await page.goto(path);
-    await expect(page.locator('mat-card')).toBeVisible();
+    await expect(page.locator('main h1, main mat-card').first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(360);
   }

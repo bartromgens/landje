@@ -77,7 +77,14 @@ def import_photos(source: Path, output: Path) -> Report:
         report.on_map += location is not None
 
     entries.sort(key=lambda item: (item[0], item[1]["id"]))
-    report.removed = _write(output, images, [entry for _, entry in entries])
+    photos = [entry for _, entry in entries]
+    ids = {name: photo_id for photo_id, name in names.items()}
+    home = _read_home(source / "home.toml", ids, report)
+    shown = {home["overview"], *home["highlights"]}
+    for photo_entry in photos:
+        if photo_entry["id"] in shown and not (photo_entry["alt"] or photo_entry["caption"]):
+            report.warnings.append(f"{names[photo_entry['id']]}: on home without alt or caption")
+    report.removed = _write(output, images, {"photos": photos, "home": home})
     return report
 
 
@@ -119,6 +126,31 @@ def _read_settings(path: Path, files: list[Path]) -> dict[str, dict[str, Any]]:
     return settings
 
 
+def _read_home(path: Path, ids: dict[str, str], report: Report) -> dict[str, Any]:
+    """The photos on the home page, as IDs: one overview, and the highlights in order."""
+    if not path.is_file():
+        report.warnings.append(f"no {path.name}, so the home page shows no photos")
+        return {"overview": None, "highlights": []}
+    try:
+        home = tomllib.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ImportFailed(f"{path.name}: {error}") from error
+    if unknown := home.keys() - {"overview", "highlights"}:
+        raise ImportFailed(f'{path.name}: unknown setting "{min(unknown)}"')
+    overview, highlights = home.get("overview"), home.get("highlights", [])
+    if not isinstance(highlights, list):
+        raise ImportFailed(f"{path.name}: highlights must be a list of photo names")
+    for name in [*highlights, *([] if overview is None else [overview])]:
+        if not isinstance(name, str) or name not in ids:
+            raise ImportFailed(f'{path.name}: there is no photo named "{name}"')
+    if len(set(highlights)) != len(highlights):
+        raise ImportFailed(f"{path.name}: a photo is in highlights twice")
+    return {
+        "overview": ids[overview] if overview is not None else None,
+        "highlights": [ids[name] for name in highlights],
+    }
+
+
 def _read_parcel(path: Path, report: Report) -> Parcel | None:
     if not path.is_file():
         report.warnings.append(f"no {path.name}, so no photo locations are published")
@@ -151,12 +183,12 @@ def _public_location(
     }
 
 
-def _write(output: Path, images: dict[str, bytes], entries: list[dict[str, Any]]) -> int:
+def _write(output: Path, images: dict[str, bytes], content: dict[str, Any]) -> int:
     folder = output / "photos"
     folder.mkdir(parents=True, exist_ok=True)
     for name, data in images.items():
         (folder / name).write_bytes(data)
-    data_file = json.dumps({"photos": entries}, ensure_ascii=False, indent=2) + "\n"
+    data_file = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
     (output / "photos.json").write_text(data_file, encoding="utf-8")
     stale = [
         file
