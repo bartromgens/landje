@@ -1,0 +1,3 @@
+landje.sandbox.romgens.com {
+	reverse_proxy landje:8000
+}
