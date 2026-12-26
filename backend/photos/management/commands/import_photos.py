@@ -24,6 +24,10 @@ class Command(BaseCommand):
             report = import_photos(options["source"], options["output"])
         except ImportFailed as error:
             raise CommandError(f"{error}. Nothing was changed.") from error
+        except OSError as error:
+            raise CommandError(
+                f"The import stopped partway: {error}. Solve this and run it again."
+            ) from error
         for warning in report.warnings:
             self.stderr.write(self.style.WARNING(f"Warning: {warning}"))
         self.stdout.write(

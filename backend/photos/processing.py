@@ -89,17 +89,22 @@ def _clean_copy(image: Image.Image) -> Image.Image:
     """The upright picture in sRGB, copied to a new image that holds nothing but pixels."""
     profile = image.info.get("icc_profile")
     upright = ImageOps.exif_transpose(image)
-    if profile and upright.mode == "RGB":
+    if profile and upright.mode in ("RGB", "CMYK"):
         # Phones save in wider colour spaces; without the profile those colours look dull.
         try:
             converted = ImageCms.profileToProfile(
                 upright,
                 ImageCms.ImageCmsProfile(io.BytesIO(profile)),
                 ImageCms.createProfile("sRGB"),
+                outputMode="RGB",
             )
         except ImageCms.PyCMSError, OSError:
             converted = None  # a broken profile: keep the colours as they are
         upright = converted or upright
+    if upright.has_transparency_data:
+        # WebP output has no transparency here; without a background it would turn black.
+        white = Image.new("RGBA", upright.size, "white")
+        upright = Image.alpha_composite(white, upright.convert("RGBA"))
     rgb = upright.convert("RGB")
     clean = Image.new("RGB", rgb.size)
     clean.paste(rgb)
