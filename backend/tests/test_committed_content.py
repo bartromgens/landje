@@ -13,4 +13,4 @@ def test_committed_photos_withhold_the_location_of_vulnerable_species() -> None:
 
     assert by_id.keys() >= WITHHELD_IDS
     for photo_id in WITHHELD_IDS:
-        assert "location" not in by_id[photo_id]
+        assert by_id[photo_id]["location"] is None
