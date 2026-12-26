@@ -18,12 +18,12 @@ export async function settle(fixture: ComponentFixture<unknown>): Promise<void> 
   await fixture.whenStable();
 }
 
-export function testPhoto(id: string): Photo {
+export function testPhoto(id: string, date: string | null = null): Photo {
   return {
     id,
     caption: `Bijschrift ${id}`,
     alt: '',
-    date: null,
+    date,
     location: null,
     images: [
       { file: `${id}-480.webp`, width: 480, height: 360 },

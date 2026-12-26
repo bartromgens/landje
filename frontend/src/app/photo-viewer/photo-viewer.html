@@ -1,7 +1,38 @@
-<img [src]="src" [srcset]="srcset" sizes="100vw" [alt]="alt" />
-@if (photo.caption) {
-  <p>{{ photo.caption }}</p>
+<!-- A new element per photo, so the previous photo does not stay up while the next one loads. -->
+@for (current of [photo()]; track current.id) {
+  <img
+    [src]="src(current)"
+    [srcset]="srcset(current)"
+    sizes="100vw"
+    [alt]="alt(current) || 'Foto'"
+  />
 }
-<button matIconButton type="button" matDialogClose aria-label="Sluiten">
+<p aria-live="polite">{{ photo().caption }}</p>
+<button class="close" matIconButton type="button" matDialogClose aria-label="Sluiten">
   <mat-icon>close</mat-icon>
 </button>
+@if (several) {
+  <!-- Stay focusable at the ends, so keyboard focus is not lost. -->
+  <button
+    class="previous"
+    matIconButton
+    type="button"
+    aria-label="Vorige foto"
+    [disabled]="first()"
+    disabledInteractive
+    (click)="step(-1)"
+  >
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  <button
+    class="next"
+    matIconButton
+    type="button"
+    aria-label="Volgende foto"
+    [disabled]="last()"
+    disabledInteractive
+    (click)="step(1)"
+  >
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+}

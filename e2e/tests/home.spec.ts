@@ -33,7 +33,7 @@ test('a highlight opens full screen and closes again, by touch and keyboard', as
   const highlights = page.getByTestId('highlights').getByRole('button');
   await expect(highlights).toHaveCount(2);
   await highlights.first().click();
-  const viewer = page.getByRole('dialog', { name: 'Kikker' });
+  const viewer = page.getByRole('dialog', { name: 'Foto bekijken' });
   await expect(viewer.getByRole('img', { name: 'Kikker' })).toBeVisible();
   const box = await viewer.boundingBox();
   expect(box).toMatchObject({ x: 0, y: 0, width: 360, height: 740 });
@@ -42,7 +42,9 @@ test('a highlight opens full screen and closes again, by touch and keyboard', as
 
   await highlights.last().focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('dialog', { name: 'Bloem' })).toBeVisible();
+  await expect(viewer.getByRole('img', { name: 'Bloem' })).toBeVisible();
+  await page.keyboard.press('ArrowLeft');
+  await expect(viewer.getByRole('img', { name: 'Kikker' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(highlights.last()).toBeFocused();
@@ -50,6 +52,16 @@ test('a highlight opens full screen and closes again, by touch and keyboard', as
 
 test('home with photos fits a 360 px wide phone', async ({ page }) => {
   await expect(page.getByTestId('overview')).toBeVisible();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(360);
+});
+
+test('the gallery shows all photos, starting at the top', async ({ page }) => {
+  await page.getByTestId('highlights').scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByRole('link', { name: "Foto's" }).click();
+  await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeInViewport();
+  await expect(page.locator('app-photo-grid').getByRole('button')).toHaveCount(3);
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(360);
 });

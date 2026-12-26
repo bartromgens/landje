@@ -23,6 +23,16 @@
         (click)="menu.close()"
         >Home</a
       >
+      <a
+        mat-list-item
+        routerLink="/fotos"
+        routerLinkActive
+        #gallery="routerLinkActive"
+        [activated]="gallery.isActive"
+        ariaCurrentWhenActive="page"
+        (click)="menu.close()"
+        >Foto's</a
+      >
     </mat-nav-list>
   </mat-sidenav>
   <mat-sidenav-content>
