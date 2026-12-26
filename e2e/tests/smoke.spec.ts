@@ -3,7 +3,7 @@ import { smokeUser } from './smoke-user';
 
 test('home shows the title and text', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Landje' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Landje Beesd' })).toBeVisible();
   await expect(page.getByText('Ik graaf poelen voor kikkers en libellen.')).toBeVisible();
   await expect(page.getByRole('alert')).toHaveCount(0);
 });

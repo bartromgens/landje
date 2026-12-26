@@ -118,7 +118,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Landje API",
+    "TITLE": "Landje Beesd API",
     "VERSION": GIT_SHA,
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,

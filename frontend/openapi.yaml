@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Landje API
+  title: Landje Beesd API
   version: dev
 paths:
   /api/auth/login/:

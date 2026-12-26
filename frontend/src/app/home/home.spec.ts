@@ -23,7 +23,7 @@ describe('Home', () => {
   it('shows the title and text without any photos', async () => {
     request().flush({ photos: [], home: { overview: null, highlights: [] } });
     await settle(fixture);
-    expect(element.querySelector('h1')?.textContent).toBe('Landje');
+    expect(element.querySelector('h1')?.textContent).toBe('Landje Beesd');
     expect(element.textContent).toContain('Ik graaf poelen voor kikkers en libellen.');
     expect(element.querySelector('img, ul, [role="alert"]')).toBeNull();
   });
