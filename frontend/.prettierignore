@@ -1,3 +1,4 @@
 src/app/api/
 openapi.yaml
 package-lock.json
+public/content/
