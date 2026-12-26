@@ -38,11 +38,20 @@ export class Photos {
     () => new Map((this.content()?.photos ?? []).map((photo) => [photo.id, photo])),
   );
 
+  /** Newest first; photos without a date come last. */
+  readonly all = computed(() =>
+    [...(this.content()?.photos ?? [])].reverse().sort((a, b) => compareDates(b.date, a.date)),
+  );
+  readonly loaded = computed(() => this.content() !== undefined);
   readonly failed = computed(() => this.content() === null);
   readonly overview = computed(() => this.byId().get(this.content()?.home.overview ?? ''));
   readonly highlights = computed(() =>
     (this.content()?.home.highlights ?? []).flatMap((id) => this.byId().get(id) ?? []),
   );
+}
+
+function compareDates(a: string | null, b: string | null): number {
+  return (a ?? '').localeCompare(b ?? '');
 }
 
 export function photoUrl(image: PhotoImage): string {

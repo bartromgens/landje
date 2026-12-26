@@ -52,6 +52,11 @@ describe('Home', () => {
     ]);
 
     element.querySelectorAll<HTMLButtonElement>('li button')[1].click();
-    expect(open).toHaveBeenCalledWith(PhotoViewer, expect.objectContaining({ data: a }));
+    expect(open).toHaveBeenCalledWith(
+      PhotoViewer,
+      expect.objectContaining({
+        data: { photos: [expect.objectContaining({ id: 'c' }), a], index: 1 },
+      }),
+    );
   });
 });

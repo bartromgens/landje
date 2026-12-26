@@ -1,0 +1,14 @@
+<h1>Foto's</h1>
+
+@if (photos.failed()) {
+  <p role="alert">De foto's konden niet worden geladen.</p>
+} @else if (photos.loaded() && !seasons().length) {
+  <p>Er zijn nog geen foto's.</p>
+}
+
+@for (season of seasons(); track season.name) {
+  <section>
+    <h2>{{ season.name }}</h2>
+    <app-photo-grid [photos]="season.photos" [series]="photos.all()" />
+  </section>
+}
