@@ -26,6 +26,8 @@ In de lage delen graaf ik poelen, met diepe en ondiepe stukken. Inmiddels zijn e
 
 ## Hopen laten liggen
 
+![Een hoop gezeist gras](e33609f8d4128a88)
+
 Van het gemaaide gras maak ik grote hopen. Dat ziet er rommelig uit, maar in 2026 zat er een nest boomhommels in.
 
 ## Nieuwe bloemen een kans geven
