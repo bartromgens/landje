@@ -73,6 +73,6 @@ The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` secti
 ```bash
 make fix     # format and autofix
 make check   # lint and types
-make test    # unit and integration tests, diff coverage
+make test    # unit and integration tests, diff coverage; starts the database if needed
 make e2e     # Playwright against the full Compose stack
 ```
