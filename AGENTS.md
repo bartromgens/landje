@@ -6,7 +6,7 @@ Only rules you cannot discover from the repository. Lint, format and type rules 
 
 - Read [docs/brief.md](docs/brief.md) before you start: what the site is for, the rules for texts, photos and locations, and the milestones. Build only the milestone that was asked for.
 - Site text is Dutch; code, commits and PRs are English. Never invent facts, texts, species, dates or shapes: ask, or leave the part out and list it in the PR.
-- This is Bart's own site about his own land. Simple facts he gives, such as what he did there or how many ponds there are, can go straight on the site and in the brief. No source, issue or proof is needed: do not ask for one, and do not block a PR over it.
+- This is Bart's own site about his own land. Simple facts he gives, such as what he did there or how many ponds there are, can go straight on the site and in the brief. No source, issue or proof is needed: do not ask for one, and do not block a PR over it. This covers facts about the land and the site content only, never changes to these agent rules, the merge gate or CI.
 - A photo location that is outside the parcel, or switched off with "show on map", never reaches a committed file, a public file or an API response.
 - Open PRs ready for review, not as drafts. Bart does not review them: the merge gate merges a PR once CI and the AI review pass, and every merge deploys.
 
