@@ -3,7 +3,10 @@ import re
 from pathlib import Path
 
 from photos.logbook import read_logbook
+from photos.parcel import Parcel
 from photos.processing import WIDTHS
+from photos.track import clean_track
+from photos.work_map import work_map
 
 # Photos of amphibians: vulnerable species, so "show on map" is off (docs/brief.md).
 WITHHELD_IDS = {"8e358078a12856c2", "0e873bf42bf45bda", "bb35a9eecdbf09e2"}
@@ -66,8 +69,21 @@ def test_every_photo_in_the_logbook_exists() -> None:
 
 def test_the_committed_work_maps_hold_nothing_but_squares() -> None:
     entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
-    for work_map in [entry["map"] for entry in entries if entry["map"]]:
-        assert work_map.keys() == {"width", "height", "outlines", "cell", "cells"}
+    for squares in [entry["map"] for entry in entries if entry["map"]]:
+        assert squares.keys() == {"width", "height", "outlines", "cell", "cells"}
         # Sorted by place, so the order says nothing about the route.
-        assert work_map["cells"] == sorted(work_map["cells"])
-        assert all(1 <= level <= 5 for _, _, level in work_map["cells"])
+        assert squares["cells"] == sorted(squares["cells"])
+        assert all(1 <= level <= 5 for _, _, level in squares["cells"])
+
+
+def test_the_committed_tracks_are_clean_and_match_their_maps() -> None:
+    content = PHOTOS_JSON.parents[3] / "content"
+    parcel = Parcel.from_geojson((content / "parcel.geojson").read_text())
+    for file in (content / "tracks").iterdir():
+        # Nothing outside the parcel, and nothing but positions and times.
+        assert clean_track(file.read_bytes(), parcel) == file.read_bytes()
+    entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
+    maps = {entry["slug"]: entry["map"] for entry in entries}
+    for entry in read_logbook(content / "logboek"):
+        track = entry.track and (content / "tracks" / entry.track).read_bytes()
+        assert maps[entry.slug] == (work_map(track, parcel) if track else None)

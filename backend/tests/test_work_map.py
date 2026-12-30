@@ -1,9 +1,11 @@
 import json
+from xml.etree import ElementTree
 
 import pytest
 
 from photos.parcel import Parcel
-from photos.work_map import METRES_PER_DEGREE, TrackError, work_map
+from photos.track import TrackError, clean_track
+from photos.work_map import METRES_PER_DEGREE, work_map
 
 # 40 by 40 metres on the equator, where a degree is equally long both ways.
 SIDE = 40 / METRES_PER_DEGREE
@@ -70,3 +72,38 @@ def test_a_pause_in_the_recording_does_not_count_as_work() -> None:
 def test_refuses_a_track_it_cannot_use(track: bytes, message: str) -> None:
     with pytest.raises(TrackError, match=message):
         work_map(track, PARCEL)
+
+
+def test_the_clean_copy_holds_only_positions_inside_and_times() -> None:
+    track = gpx(
+        (-50, 5, "09:59:50"),
+        (5, 5, "10:00:00"),
+        (6, 5, "10:00:05"),
+        (90, 5, "10:00:10"),
+        (7, 5, "10:00:20"),
+    )
+    track = track.replace(b"<trk>", b"<metadata><name>Thuis</name></metadata><trk>").replace(
+        b"</time>", b"</time><ele>3</ele><extensions><hr>123</hr></extensions>"
+    )
+    copy = clean_track(track, PARCEL)
+    root = ElementTree.fromstring(copy)
+    assert {element.tag.split("}")[1] for element in root.iter()} == {
+        "gpx",
+        "trk",
+        "trkseg",
+        "trkpt",
+        "time",
+    }
+    times = [
+        [time.text for time in part.iterfind("{*}trkpt/{*}time")]
+        for part in root.iterfind("{*}trk/{*}trkseg")
+    ]
+    assert times == [["2026-05-01T10:00:00Z", "2026-05-01T10:00:05Z"], ["2026-05-01T10:00:20Z"]]
+    assert b"Thuis" not in copy
+    # Cleaning a clean copy changes nothing, so a next import does not either.
+    assert clean_track(copy, PARCEL) == copy
+
+
+def test_makes_no_copy_of_a_track_outside_the_parcel() -> None:
+    with pytest.raises(TrackError, match="no part of the track"):
+        clean_track(gpx((80, 80, "10:00:00"), (80, 80, "10:00:05")), PARCEL)

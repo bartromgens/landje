@@ -1,7 +1,8 @@
 """Import the original photos into the web images and data file that the site serves.
 
-The settings in `content/` are committed. The photos in `content-in/photos/` and the GPS
-tracks in `content-in/tracks/` are not: they contain exact locations and times.
+The settings in `content/` are committed. The originals in `content-in/` are not: photos
+contain exact locations, and a GPS track can start at home and hold a heart rate. A clean
+copy of each track goes to `content/tracks/`.
 
 Everything written here is public. Anything that could publish a location by mistake, such
 as a typo in a file name or setting, stops the import before a file is written.
@@ -26,7 +27,8 @@ from photos.processing import (
     preview_image,
     process_photo,
 )
-from photos.work_map import TrackError, work_map
+from photos.track import TrackError, clean_track
+from photos.work_map import work_map
 
 PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 SETTINGS: dict[str, type] = {"caption": str, "alt": str, "show_on_map": bool}
@@ -61,7 +63,11 @@ def import_photos(
     settings = _read_settings(source / "photos.toml", files)
     parcel = _read_parcel(source / "parcel.geojson", report)
     visited = _read_logbook(source / "logboek", {file.name for file in files})
-    maps = {entry.slug: _work_map(entry, tracks_folder, parcel) for entry in visited}
+    tracks = {
+        entry.track: _read_track(entry, entry.track, tracks_folder, source / "tracks", parcel)
+        for entry in visited
+        if entry.track
+    }
     visit_dates = {name: entry.date for entry in visited for name in entry.photos}
 
     converted = {} if convert_all else _converted_images(output)
@@ -119,7 +125,7 @@ def import_photos(
             "title": visit.title,
             "paragraphs": visit.paragraphs,
             "photos": [ids[name] for name in visit.photos],
-            "map": maps[visit.slug],
+            "map": tracks[visit.track][1] if visit.track else None,
         }
         for visit in visited
     ]
@@ -135,6 +141,7 @@ def import_photos(
     }
     report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
     _write_logbook(output, logbook, entry_previews)
+    _write_tracks(source / "tracks", tracks)
     return report
 
 
@@ -229,18 +236,21 @@ def _read_logbook(folder: Path, names: set[str]) -> list[LogEntry]:
     return entries
 
 
-def _work_map(entry: LogEntry, folder: Path, parcel: Parcel | None) -> dict[str, Any] | None:
-    if entry.track is None:
-        return None
-    file = folder / entry.track
-    if not file.is_file():
-        raise ImportFailed(f'{entry.slug}.md: there is no track named "{entry.track}"')
+def _read_track(
+    entry: LogEntry, name: str, originals: Path, committed: Path, parcel: Parcel | None
+) -> tuple[bytes, dict[str, Any]]:
+    """The clean copy of a track, and the map made from it. Without the original, the copy
+    that an earlier import made is enough."""
+    files = [folder / name for folder in (originals, committed) if (folder / name).is_file()]
+    if not files or Path(name).name != name:
+        raise ImportFailed(f'{entry.slug}.md: there is no track named "{name}"')
     if parcel is None:
         raise ImportFailed(f"{entry.slug}.md: a track needs the outline in parcel.geojson")
     try:
-        return work_map(file.read_bytes(), parcel)
+        copy = clean_track(files[0].read_bytes(), parcel)
+        return copy, work_map(copy, parcel)
     except TrackError as error:
-        raise ImportFailed(f"{entry.track}: {error}") from error
+        raise ImportFailed(f"{name}: {error}") from error
 
 
 def _read_parcel(path: Path, report: Report) -> Parcel | None:
@@ -308,6 +318,12 @@ def _write_logbook(output: Path, entries: list[dict[str, Any]], previews: dict[s
     for file in folder.glob("*.jpg"):
         if file.name not in previews:
             file.unlink()
+
+
+def _write_tracks(folder: Path, tracks: dict[str, tuple[bytes, dict[str, Any]]]) -> None:
+    for name, (copy, _) in tracks.items():
+        folder.mkdir(exist_ok=True)
+        (folder / name).write_bytes(copy)
 
 
 def _write_json(path: Path, content: dict[str, Any]) -> None:

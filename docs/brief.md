@@ -16,7 +16,7 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 
 # Where the content lives
 All content lives in this repository, not in a database: photos, captions, texts, log entries and shapes. I am the only author, and Git gives history and a backup.
-- I put original photos in `content-in/photos/` (gitignored). The photo captions and settings, the home page selection and the parcel outline are in `content/`, which is committed. A command turns both into the web images and data files that are committed.
+- I put original photos in `content-in/photos/` (gitignored). The photo captions and settings, the home page selection, the parcel outline and clean copies of my GPX tracks are in `content/`, which is committed. A command turns both into the web images and data files that are committed.
 - The repository is public, branches and PRs included. Drafts and original photos stay in `content-in/` and are never committed.
 - Changing the size or quality of the web images rewrites all of them and makes the repository grow for good, so do that rarely.
 

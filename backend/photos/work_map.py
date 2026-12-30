@@ -1,28 +1,22 @@
 """Turn a GPS track of a visit into a small map of where the work was done.
 
-The track itself is never published. The map holds squares of a few metres inside the parcel,
-each with a level from 1 to 5: no route, no order, no times and no speed.
+The map holds squares of a few metres inside the parcel, each with a level from 1 to 5.
 """
 
 import math
 from collections import defaultdict
-from datetime import datetime
 from itertools import pairwise
 from typing import Any
-from xml.etree import ElementTree
 
 from photos.parcel import Parcel
 from photos.processing import Location
+from photos.track import TrackError, read_track
 
 CELL = 4  # metres; GPS in a phone or watch is not more precise than this
 LEVELS = 5
 LONGEST_STEP = 30  # seconds; a longer gap is a pause in the recording, not work
 FAINTEST = 0.02  # part of the busiest square; less is only walking past
 METRES_PER_DEGREE = 111_320
-
-
-class TrackError(Exception):
-    pass
 
 
 def work_map(gpx: bytes, parcel: Parcel) -> dict[str, Any]:
@@ -69,25 +63,12 @@ def work_map(gpx: bytes, parcel: Parcel) -> dict[str, Any]:
 
 
 def _stays(gpx: bytes) -> list[tuple[Location, float]]:
-    """Each point of the track, with the seconds until the next one. Reads nothing else."""
-    try:
-        segments = [
-            [
-                (
-                    Location(lon=float(point.attrib["lon"]), lat=float(point.attrib["lat"])),
-                    datetime.fromisoformat(point.findtext("{*}time", "")),
-                )
-                for point in segment.iterfind("{*}trkpt")
-            ]
-            for segment in ElementTree.fromstring(gpx).iterfind("{*}trk/{*}trkseg")
-        ]
-        return [
-            (location, min(max((until - since).total_seconds(), 0), LONGEST_STEP))
-            for segment in segments
-            for (location, since), (_, until) in pairwise(segment)
-        ]
-    except (ElementTree.ParseError, KeyError, TypeError, ValueError) as error:
-        raise TrackError(f"cannot read the track: {error}") from error
+    """Each point of the track, with the seconds until the next one."""
+    return [
+        (location, min(max((until - since).total_seconds(), 0), LONGEST_STEP))
+        for segment in read_track(gpx)
+        for (location, since), (_, until) in pairwise(segment)
+    ]
 
 
 def _spread(

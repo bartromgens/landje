@@ -33,7 +33,7 @@ def run(source: Path, output: Path) -> list[dict[str, Any]]:
     call_command(
         "import_photos",
         photos=source / "photos",
-        tracks=source / "tracks",
+        tracks=source / "originals",
         source=source,
         output=output,
         stdout=io.StringIO(),
@@ -72,29 +72,36 @@ def test_a_photo_without_a_date_gets_the_date_of_its_entry(source: Path, output:
     assert photo["date"] == "2026-05-01"
 
 
-def test_publishes_a_track_only_as_squares(source: Path, output: Path) -> None:
-    (source / "tracks").mkdir()
+def test_shows_a_track_as_squares_and_keeps_a_clean_copy(source: Path, output: Path) -> None:
+    (source / "originals").mkdir()
     points = "".join(
         f'<trkpt lon="5.005" lat="52.005"><time>2026-05-01T14:30:{second}Z</time>'
         "<extensions><hr>123</hr></extensions></trkpt>"
         for second in (15, 20)
     )
     track = f"<gpx><trk><trkseg>{points}</trkseg></trk></gpx>"
-    (source / "tracks" / "a.gpx").write_text(track)
+    (source / "originals" / "a.gpx").write_text(track)
     write(source, "2026-05-01.md", "# A\n\n![](a.gpx)")
     with pytest.raises(CommandError, match=r"needs the outline"):
         run(source, output)
 
     (source / "parcel.geojson").write_text(json.dumps(PARCEL))
-    (source / "tracks" / "a.gpx").write_text("broken")
+    (source / "originals" / "a.gpx").write_text("broken")
     with pytest.raises(CommandError, match=r"a\.gpx: cannot read"):
         run(source, output)
-    (source / "tracks" / "a.gpx").write_text(track)
+    (source / "originals" / "a.gpx").write_text(track)
     [entry] = run(source, output)
     assert (len(entry["map"]["cells"]), entry["photos"]) == (9, [])
     public = (output / "logboek.json").read_text()
-    for private in ("14:30", "5.005", "52.005", "123", "a.gpx"):
-        assert private not in public
+    for detail in ("14:30", "5.005", "52.005", "123", "a.gpx"):
+        assert detail not in public
+    copy = (source / "tracks" / "a.gpx").read_text()
+    assert "14:30:15" in copy
+    assert "123" not in copy
+
+    # The next import needs only the copy.
+    (source / "originals" / "a.gpx").unlink()
+    assert run(source, output) == [entry]
 
 
 def test_removes_the_preview_of_a_removed_entry(source: Path, output: Path) -> None:
