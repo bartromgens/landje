@@ -13,6 +13,6 @@ concurrency:
 
 jobs:
   ci:
-    uses: bartromgens/gantry/.github/workflows/ci.yml@d0aaaa541c4659b11fa2fe2a65fb9e91a2eeffb0 # main
+    uses: bartromgens/gantry/.github/workflows/ci.yml@e1c4c8544dcaddc47451d723f35d4274b871b483 # main
     permissions:
       contents: read
