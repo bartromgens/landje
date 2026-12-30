@@ -32,6 +32,7 @@ describe('Plan', () => {
     ]);
     expect(sections[0].querySelector('img')?.getAttribute('alt')).toBe('Bijschrift a');
     expect(sections[1].querySelector('img')).toBeNull();
+    expect(element.querySelector('a[href="/plan/beheerplan"]')).not.toBeNull();
   });
 
   it('says so when the text cannot be loaded', async () => {

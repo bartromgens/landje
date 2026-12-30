@@ -1,0 +1,23 @@
+<h1>{{ doc().title }}</h1>
+@if (contents().length) {
+  <nav aria-label="Inhoud">
+    <ul>
+      @for (block of contents(); track $index) {
+        @if (block.kind === 'heading') {
+          <li>
+            <a [href]="'#' + block.id">{{ block.text }}</a>
+          </li>
+        }
+      }
+    </ul>
+  </nav>
+}
+@for (block of doc().blocks; track $index) {
+  @if (block.kind === 'html') {
+    <div class="text" [innerHTML]="block.html"></div>
+  } @else if (block.depth === 2) {
+    <h2 [id]="block.id" tabindex="-1">{{ block.text }}</h2>
+  } @else {
+    <h3 [id]="block.id" tabindex="-1">{{ block.text }}</h3>
+  }
+}
