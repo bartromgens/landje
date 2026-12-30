@@ -1,4 +1,7 @@
-"""Import the photos in `content-in/` into the web images and data file that the site serves.
+"""Import the original photos into the web images and data file that the site serves.
+
+The settings in `content/` are committed. The photos in `content-in/photos/` are not: they
+contain exact locations.
 
 Everything written here is public. Anything that could publish a location by mistake, such
 as a typo in a file name or setting, stops the import before a file is written.
@@ -41,9 +44,9 @@ class Report:
     warnings: list[str] = field(default_factory=list)
 
 
-def import_photos(source: Path, output: Path) -> Report:
+def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
     report = Report()
-    files = _photo_files(source / "photos", report)
+    files = _photo_files(photos_folder, report)
     settings = _read_settings(source / "photos.toml", files)
     parcel = _read_parcel(source / "parcel.geojson", report)
 
@@ -116,7 +119,8 @@ def _photo_files(folder: Path, report: Report) -> list[Path]:
 
 def _read_settings(path: Path, files: list[Path]) -> dict[str, dict[str, Any]]:
     if not path.is_file():
-        return {}
+        # Without it every photo would be back on the map, vulnerable species included.
+        raise ImportFailed(f"no {path.name} found in {path.parent}")
     try:
         settings = tomllib.loads(path.read_text(encoding="utf-8"))
     except ValueError as error:

@@ -16,7 +16,7 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 
 # Where the content lives
 All content lives in this repository, not in a database: photos, captions, texts, log entries and shapes. I am the only author, and Git gives history and a backup.
-- I put source material in `content-in/` (gitignored). A command turns it into the web images and data files that are committed.
+- I put original photos in `content-in/photos/` (gitignored). The photo captions and settings, the home page selection and the parcel outline are in `content/`, which is committed. A command turns both into the web images and data files that are committed.
 - The repository is public, branches and PRs included. Drafts, original photos and raw GPX tracks stay in `content-in/` and are never committed.
 - Changing the size or quality of the web images rewrites all of them and makes the repository grow for good, so do that rarely.
 
@@ -32,7 +32,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - Each photo has a "show on map" setting, on by default. I turn it off for the heikikker (moor frog) and other vulnerable species. When it is off, the location is in no public file or API response.
 
 # What exists
-- **Home** (/): one large overview photo with the title, the home text, and a grid of highlight photos, and nothing else besides the navigation. Highlights are flowers, animals, and overviews of the grassland and the forest; I choose them and their order in `content-in/home.toml`.
+- **Home** (/): one large overview photo with the title, the home text, and a grid of highlight photos, and nothing else besides the navigation. Highlights are flowers, animals, and overviews of the grassland and the forest; I choose them and their order in `content/home.toml`.
 - **"Het plan"** (/plan): the plan in short sections, each with a photo when I supply one. The management plan, soil and water documents are at /plan/beheerplan, /plan/bodem and /plan/water.
 - **"Foto's"** (/fotos): all photos by year and season, with captions and full-screen swiping.
 - **Photo import**: the `import_photos` command, explained in the README.

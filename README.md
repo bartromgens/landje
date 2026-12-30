@@ -20,7 +20,7 @@ After changing the API, regenerate the typed client with `npm --prefix frontend 
 
 ## Adding photos
 
-Put the photos (JPEG, PNG or WebP) in `content-in/photos/` and the outline of the land in `content-in/parcel.geojson`, in longitude and latitude. Git ignores `content-in/`, so keep your own backup. Captions and settings go in `content-in/photos.toml`, all optional:
+Put the original photos (JPEG, PNG or WebP) in `content-in/photos/`. Git ignores `content-in/`, because the originals contain exact locations and this repository is public, so keep your own backup. The outline of the land is in `content/parcel.geojson`, in longitude and latitude. Captions and settings go in `content/photos.toml`. The file must exist, the settings are optional:
 
 ```toml
 ["IMG_1234.jpg"]
@@ -29,14 +29,14 @@ alt = "What the photo shows, for people who cannot see it"
 show_on_map = false   # leaves the location out, for vulnerable species
 ```
 
-The photos on the home page go in `content-in/home.toml`, in the order you want:
+The photos on the home page go in `content/home.toml`, in the order you want:
 
 ```toml
 overview = "IMG_1200.jpg"
 highlights = ["IMG_1234.jpg", "IMG_1250.jpg"]
 ```
 
-Then run this, read the warnings and commit the result in `frontend/public/content/`:
+Then run this, read the warnings and commit your changes in `content/` and the result in `frontend/public/content/`:
 
 ```bash
 uv --directory backend run python manage.py import_photos

@@ -12,9 +12,10 @@ from tests.photo_files import INSIDE, OUTSIDE, PARCEL, make_photo
 
 @pytest.fixture
 def source(tmp_path: Path) -> Path:
-    folder = tmp_path / "content-in"
+    folder = tmp_path / "source"
     (folder / "photos").mkdir(parents=True)
     (folder / "parcel.geojson").write_text(json.dumps(PARCEL))
+    (folder / "photos.toml").write_text("")
     (folder / "home.toml").write_text("")
     return folder
 
@@ -30,7 +31,14 @@ def add(source: Path, name: str, **options: Any) -> None:
 
 def run(source: Path, output: Path) -> tuple[list[dict[str, Any]], str]:
     stderr = io.StringIO()
-    call_command("import_photos", source=source, output=output, stdout=io.StringIO(), stderr=stderr)
+    call_command(
+        "import_photos",
+        photos=source / "photos",
+        source=source,
+        output=output,
+        stdout=io.StringIO(),
+        stderr=stderr,
+    )
     return json.loads((output / "photos.json").read_text())["photos"], stderr.getvalue()
 
 
@@ -72,6 +80,14 @@ def test_show_on_map_off_leaves_out_the_location(source: Path, output: Path) -> 
     [photo], _ = run(source, output)
     assert photo["location"] is None
     assert "52.005" not in (output / "photos.json").read_text()
+
+
+def test_stops_without_the_settings_file(source: Path, output: Path) -> None:
+    (source / "photos.toml").unlink()
+    add(source, "a.jpg", location=INSIDE)
+    with pytest.raises(CommandError, match=r"no photos\.toml found"):
+        run(source, output)
+    assert not output.exists()
 
 
 def test_publishes_no_locations_without_an_outline(source: Path, output: Path) -> None:
