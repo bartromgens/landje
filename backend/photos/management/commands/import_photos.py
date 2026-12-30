@@ -19,10 +19,20 @@ class Command(BaseCommand):
         parser.add_argument(
             "--output", type=Path, default=REPOSITORY / "frontend" / "public" / "content"
         )
+        parser.add_argument(
+            "--all",
+            action="store_true",
+            help="convert every photo again, after a change to the size or quality",
+        )
 
     def handle(self, *args: Any, **options: Any) -> None:
         try:
-            report = import_photos(options["photos"], options["source"], options["output"])
+            report = import_photos(
+                options["photos"],
+                options["source"],
+                options["output"],
+                convert_all=options["all"],
+            )
         except ImportFailed as error:
             raise CommandError(f"{error}. Nothing was changed.") from error
         except OSError as error:
@@ -32,6 +42,7 @@ class Command(BaseCommand):
         for warning in report.warnings:
             self.stderr.write(self.style.WARNING(f"Warning: {warning}"))
         self.stdout.write(
-            f"Imported {report.photos} photos, {report.on_map} with a public location. "
+            f"Imported {report.photos} photos ({report.converted} converted), "
+            f"{report.on_map} with a public location. "
             f"Removed {report.removed} old images."
         )

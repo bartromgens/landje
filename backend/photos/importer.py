@@ -40,12 +40,16 @@ class ImportFailed(Exception):
 @dataclass
 class Report:
     photos: int = 0
+    converted: int = 0
     on_map: int = 0
     removed: int = 0
     warnings: list[str] = field(default_factory=list)
 
 
-def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
+def import_photos(
+    photos_folder: Path, source: Path, output: Path, *, convert_all: bool = False
+) -> Report:
+    """Convert the new photos, or all of them, and write the data of every photo again."""
     report = Report()
     files = _photo_files(photos_folder, report)
     settings = _read_settings(source / "photos.toml", files)
@@ -53,6 +57,7 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
     visited = _read_logbook(source / "logboek", {file.name for file in files})
     visit_dates = {name: entry.date for entry in visited for name in entry.photos}
 
+    converted = {} if convert_all else _converted_images(output)
     images: dict[str, bytes] = {}
     largest: dict[str, WebImage] = {}
     entries: list[tuple[datetime, dict[str, Any]]] = []
@@ -65,7 +70,7 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
             raise ImportFailed(f"{file.name} is the same photo as {names[photo_id]}; remove one")
         names[photo_id] = file.name
         try:
-            photo = process_photo(content)
+            photo = process_photo(content, converted.get(photo_id))
         except PhotoError as error:
             raise ImportFailed(f"{file.name}: {error}") from error
 
@@ -93,6 +98,7 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
         }
         entries.append((taken_at or datetime.min, entry))
         report.photos += 1
+        report.converted += photo_id not in converted
         report.on_map += location is not None
 
     entries.sort(key=lambda item: (item[0], item[1]["id"]))
@@ -122,6 +128,21 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
     report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
     _write_logbook(output, logbook, entry_previews)
     return report
+
+
+def _converted_images(output: Path) -> dict[str, list[WebImage]]:
+    """The web images of the previous import, by photo ID. An ID stands for the exact photo."""
+    data_file, folder = output / "photos.json", output / "photos"
+    if not data_file.is_file():
+        return {}
+    return {
+        photo["id"]: [
+            WebImage(image["width"], image["height"], (folder / image["file"]).read_bytes())
+            for image in photo["images"]
+        ]
+        for photo in json.loads(data_file.read_text(encoding="utf-8"))["photos"]
+        if all((folder / image["file"]).is_file() for image in photo["images"])
+    }
 
 
 def _photo_files(folder: Path, report: Report) -> list[Path]:

@@ -42,7 +42,7 @@ Then run this, read the warnings and commit your changes in `content/` and the r
 uv --directory backend run python manage.py import_photos
 ```
 
-The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`.
+The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`. Photos that were converted before are not converted again; after changing the size or quality of the web images, add `--all`.
 
 ## Adding a logbook entry
 

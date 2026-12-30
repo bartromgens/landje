@@ -23,7 +23,7 @@ def test_committed_photos_withhold_the_location_of_vulnerable_species() -> None:
 def test_every_photo_has_all_sizes() -> None:
     for photo in json.loads(PHOTOS_JSON.read_text())["photos"]:
         widths = [image["width"] for image in photo["images"]]
-        # Convert all photos again when this fails.
+        # Run import_photos --all when this fails.
         assert widths == [*(width for width in WIDTHS if width < widths[-1]), widths[-1]]
         for image in photo["images"]:
             assert PHOTOS_JSON.with_name("photos").joinpath(image["file"]).is_file()
