@@ -46,6 +46,8 @@ test('the plan opens from the menu on a phone', { tag: '@smoke' }, async ({ page
   await expect(page.getByRole('heading', { level: 2, name: 'Poelen graven' })).toBeVisible();
   await menu.click();
   await expect(page.getByRole('menuitem', { name: 'Het plan' })).toHaveAttribute('aria-current', 'page');
+  // The menu takes focus just after it opens; an Escape before that loses the focus.
+  await expect(page.getByRole('menu').locator(':focus')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await expect(menu).toBeFocused();
   await expect(page.getByRole('alert')).toHaveCount(0);
