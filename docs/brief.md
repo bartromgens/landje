@@ -38,6 +38,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - **"Het plan"** (/plan): the plan in short sections, each with a photo when I supply one. The management plan, soil and water documents are at /plan/beheerplan, /plan/bodem and /plan/water.
 - **"Foto's"** (/fotos): all photos by year and season, with captions and full-screen swiping.
 - **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry can have a small heatmap of where I worked, made from my GPX track: squares of 4 metres in five shades. Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
+- **"Wie woont hier"** (/bewoners): for now, links to the species list and the photos on Waarneming.nl.
 - **Photo import**: the `import_photos` command, explained in the README.
 - **Status** (/status): the health card, not in the navigation.
 
@@ -46,7 +47,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 2. **Zones and ponds**, once I supply their shapes as GeoJSON. Tapping one shows its name, a photo and a short text. Also offer them as a plain list. The sections of "Het plan" on mowing, wet parts, ponds and forest then link to their zone.
 
 # Milestone 3: "Wie woont hier" (/bewoners)
-Species cards with photo, Dutch and scientific name, and why it is special here. Start with the five to eight species I have a photo of and something to say about. Link to Waarneming.nl for the full list. Credit photos that aren't mine.
+The page exists, with only the links to Waarneming.nl. Later: species cards with photo, Dutch and scientific name, and why it is special here. Credit photos that aren't mine.
 
 # Milestone 4: mowing map. Don't build yet, but don't block it
 - I supply GPX tracks of areas I scythed. They become polygons that I check and can correct before publishing.
