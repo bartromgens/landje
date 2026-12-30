@@ -1,0 +1,28 @@
+figure {
+  margin: 0;
+  padding: 16px 16px 0;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+}
+
+polygon {
+  fill: var(--mat-sys-surface-container-high);
+  stroke: var(--mat-sys-outline);
+  stroke-width: 1;
+}
+
+rect {
+  fill: var(--mat-sys-primary);
+  // Without this, thin lines show between the squares.
+  shape-rendering: crispEdges;
+}
+
+figcaption {
+  padding-top: 8px;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}

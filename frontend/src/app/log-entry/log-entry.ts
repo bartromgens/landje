@@ -4,10 +4,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { LogbookEntries, longDate } from '../logbook-entries';
 import { PhotoGrid } from '../photo-grid/photo-grid';
 import { Photos } from '../photos';
+import { WorkMap } from '../work-map/work-map';
 
 /** One logbook entry, named by the route parameter `slug`. */
 @Component({
-  imports: [PhotoGrid, RouterLink],
+  imports: [PhotoGrid, RouterLink, WorkMap],
   selector: 'app-log-entry',
   styleUrl: './log-entry.scss',
   templateUrl: './log-entry.html',

@@ -7,7 +7,8 @@ from pathlib import Path
 
 # The file name is the address of the entry. The suffix is for a second entry on one day.
 FILE_NAME = re.compile(r"(\d{4}-\d{2}-\d{2})(-[a-z0-9]+)*\.md")
-PHOTO = re.compile(r"!\[[^\]]*\]\((.+)\)")
+# A photo, or a GPS track with the suffix .gpx.
+FILE = re.compile(r"!\[[^\]]*\]\((.+)\)")
 
 
 class LogbookError(Exception):
@@ -21,6 +22,7 @@ class LogEntry:
     title: str = ""
     paragraphs: list[str] = field(default_factory=list)
     photos: list[str] = field(default_factory=list)  # file names of the original photos
+    track: str | None = None  # file name of the GPX
 
 
 def read_logbook(folder: Path) -> list[LogEntry]:
@@ -45,12 +47,16 @@ def _read_entry(file: Path) -> LogEntry:
             entry.title = lines.pop(0)[2:].strip()
         text = []
         for line in lines:
-            if photo := PHOTO.fullmatch(line):
-                entry.photos.append(photo[1])
+            if (match := FILE.fullmatch(line)) and match[1].lower().endswith(".gpx"):
+                if entry.track:
+                    raise LogbookError(f"{file.name}: an entry can have one track")
+                entry.track = match[1]
+            elif match:
+                entry.photos.append(match[1])
             elif line.startswith("#") or "![" in line:
                 raise LogbookError(
                     f'{file.name}: cannot read "{line}"; use one "# " title, paragraphs, '
-                    "and photos on lines of their own"
+                    "and photos or a track on lines of their own"
                 )
             else:
                 text.append(line)

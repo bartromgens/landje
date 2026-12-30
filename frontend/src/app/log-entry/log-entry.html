@@ -6,6 +6,9 @@
       <p>{{ paragraph }}</p>
     }
     <app-photo-grid [photos]="entryPhotos()" />
+    @if (entry.map; as map) {
+      <app-work-map [map]="map" />
+    }
   </article>
 } @else if (entries()) {
   <h1>Niet gevonden</h1>

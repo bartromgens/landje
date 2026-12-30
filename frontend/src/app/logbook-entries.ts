@@ -3,6 +3,17 @@ import { inject, Service } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, Observable, of, shareReplay } from 'rxjs';
 
+/** Where the work was done, in metres from the north-west corner of the land. */
+export interface WorkMapData {
+  width: number;
+  height: number;
+  outlines: [number, number][][];
+  /** The size of a square. */
+  cell: number;
+  /** Column, row, and a level from 1 to 5. */
+  cells: [number, number, number][];
+}
+
 export interface Entry {
   /** The last part of the address of the entry. */
   slug: string;
@@ -11,6 +22,7 @@ export interface Entry {
   paragraphs: string[];
   /** IDs of photos in photos.json. */
   photos: string[];
+  map: WorkMapData | null;
 }
 
 /** The logbook that `manage.py import_photos` wrote to public/content/, newest entry first. */

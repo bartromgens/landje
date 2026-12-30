@@ -9,7 +9,7 @@ from django.core.management import CommandError, call_command
 from django.test import override_settings
 from rest_framework.test import APIClient
 
-from tests.photo_files import make_photo
+from tests.photo_files import PARCEL, make_photo
 
 INDEX = Path(__file__).resolve().parents[2] / "frontend/src/index.html"
 
@@ -33,6 +33,7 @@ def run(source: Path, output: Path) -> list[dict[str, Any]]:
     call_command(
         "import_photos",
         photos=source / "photos",
+        tracks=source / "tracks",
         source=source,
         output=output,
         stdout=io.StringIO(),
@@ -57,6 +58,7 @@ def test_imports_entries_newest_first(source: Path, output: Path) -> None:
         "title": "Één dag",
         "paragraphs": ["Regel een regel twee.", "Na."],
         "photos": [photo["id"]],
+        "map": None,
     }
     assert (oldest["title"], oldest["photos"]) == ("Eerst", [])
     assert [file.name for file in (output / "logboek").iterdir()] == ["2026-10-30-avond.jpg"]
@@ -68,6 +70,31 @@ def test_a_photo_without_a_date_gets_the_date_of_its_entry(source: Path, output:
     run(source, output)
     [photo] = json.loads((output / "photos.json").read_text())["photos"]
     assert photo["date"] == "2026-05-01"
+
+
+def test_publishes_a_track_only_as_squares(source: Path, output: Path) -> None:
+    (source / "tracks").mkdir()
+    points = "".join(
+        f'<trkpt lon="5.005" lat="52.005"><time>2026-05-01T14:30:{second}Z</time>'
+        "<extensions><hr>123</hr></extensions></trkpt>"
+        for second in (15, 20)
+    )
+    track = f"<gpx><trk><trkseg>{points}</trkseg></trk></gpx>"
+    (source / "tracks" / "a.gpx").write_text(track)
+    write(source, "2026-05-01.md", "# A\n\n![](a.gpx)")
+    with pytest.raises(CommandError, match=r"needs the outline"):
+        run(source, output)
+
+    (source / "parcel.geojson").write_text(json.dumps(PARCEL))
+    (source / "tracks" / "a.gpx").write_text("broken")
+    with pytest.raises(CommandError, match=r"a\.gpx: cannot read"):
+        run(source, output)
+    (source / "tracks" / "a.gpx").write_text(track)
+    [entry] = run(source, output)
+    assert (len(entry["map"]["cells"]), entry["photos"]) == (9, [])
+    public = (output / "logboek.json").read_text()
+    for private in ("14:30", "5.005", "52.005", "123", "a.gpx"):
+        assert private not in public
 
 
 def test_removes_the_preview_of_a_removed_entry(source: Path, output: Path) -> None:
@@ -83,6 +110,8 @@ def test_removes_the_preview_of_a_removed_entry(source: Path, output: Path) -> N
     [
         ("2026-05-01.md", "# A\n\n![](weg.jpg)", 'there is no photo named "weg.jpg"'),
         ("2026-05-01.md", "# A\n\n![](a.jpg)\n![](a.jpg)", "twice"),
+        ("2026-05-01.md", "# A\n\n![](weg.gpx)", 'there is no track named "weg.gpx"'),
+        ("2026-05-01.md", "# A\n\n![](a.gpx)\n![](b.gpx)", "one track"),
         ("2026-05-01.md", "Tekst", "no title"),
         ("2026-05-01.md", "# A\n\n## B", 'cannot read "## B"'),
         ("2026-05-01.md", "# A\n\nZie ![](a.jpg)", "cannot read"),

@@ -35,6 +35,7 @@ def run(source: Path, output: Path, **options: Any) -> tuple[list[dict[str, Any]
     call_command(
         "import_photos",
         photos=source / "photos",
+        tracks=source / "tracks",
         source=source,
         output=output,
         stdout=io.StringIO(),
