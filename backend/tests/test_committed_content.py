@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 
 from photos.logbook import read_logbook
+from photos.processing import WIDTHS
 
 # Photos of amphibians: vulnerable species, so "show on map" is off (docs/brief.md).
 WITHHELD_IDS = {"8e358078a12856c2", "0e873bf42bf45bda", "bb35a9eecdbf09e2"}
@@ -17,6 +18,15 @@ def test_committed_photos_withhold_the_location_of_vulnerable_species() -> None:
     assert by_id.keys() >= WITHHELD_IDS
     for photo_id in WITHHELD_IDS:
         assert by_id[photo_id]["location"] is None
+
+
+def test_every_photo_has_all_sizes() -> None:
+    for photo in json.loads(PHOTOS_JSON.read_text())["photos"]:
+        widths = [image["width"] for image in photo["images"]]
+        # Run import_photos --all when this fails.
+        assert widths == [*(width for width in WIDTHS if width < widths[-1]), widths[-1]]
+        for image in photo["images"]:
+            assert PHOTOS_JSON.with_name("photos").joinpath(image["file"]).is_file()
 
 
 def test_the_link_preview_image_exists() -> None:

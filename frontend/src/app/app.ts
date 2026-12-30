@@ -32,8 +32,8 @@ export class App {
   /** The pages in the toolbar, and in the menu on phones. */
   protected readonly navigation = [
     { path: '/plan', label: 'Het plan' },
-    { path: '/logboek', label: 'Logboek' },
     { path: '/fotos', label: "Foto's" },
+    { path: '/logboek', label: 'Logboek' },
   ];
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);
