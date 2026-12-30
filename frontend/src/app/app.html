@@ -1,24 +1,4 @@
 <mat-toolbar>
-  <button
-    matIconButton
-    class="menu-button"
-    type="button"
-    aria-label="Menu"
-    [matMenuTriggerFor]="menu"
-  >
-    <mat-icon>menu</mat-icon>
-  </button>
-  <mat-menu #menu="matMenu">
-    @for (item of navigation; track item.path) {
-      <a
-        mat-menu-item
-        [routerLink]="item.path"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        >{{ item.label }}</a
-      >
-    }
-  </mat-menu>
   <a class="brand" routerLink="/">
     <img src="favicon.svg" alt="" width="32" height="32" />
     Landje Beesd
@@ -39,6 +19,26 @@
     <span class="user" data-testid="user">{{ user.username }}</span>
     <button matButton type="button" (click)="logout()">Uitloggen</button>
   }
+  <button
+    matIconButton
+    class="menu-button"
+    type="button"
+    aria-label="Menu"
+    [matMenuTriggerFor]="menu"
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-menu #menu="matMenu" xPosition="before">
+    @for (item of navigation; track item.path) {
+      <a
+        mat-menu-item
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >{{ item.label }}</a
+      >
+    }
+  </mat-menu>
 </mat-toolbar>
 <main #page>
   <router-outlet />

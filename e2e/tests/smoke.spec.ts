@@ -35,7 +35,11 @@ test('the plan opens from the menu on a phone', { tag: '@smoke' }, async ({ page
   await page.goto('/');
   await expect(page.locator('mat-toolbar').getByRole('link', { name: 'Het plan' })).toBeHidden();
   const menu = page.getByRole('button', { name: 'Menu' });
+  // At the right edge, and the menu opens within the screen.
+  const box = (await menu.boundingBox())!;
+  expect(box.x + box.width).toBeGreaterThan(330);
   await menu.click();
+  await expect(page.getByRole('menu')).toBeInViewport({ ratio: 1 });
   await page.getByRole('menuitem', { name: 'Het plan' }).click();
   await expect(page.getByRole('menu')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1, name: 'Het plan' })).toBeVisible();
