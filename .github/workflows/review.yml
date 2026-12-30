@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   review:
-    uses: bartromgens/gantry/.github/workflows/review.yml@e1c4c8544dcaddc47451d723f35d4274b871b483 # main
+    uses: bartromgens/gantry/.github/workflows/review.yml@d0aaaa541c4659b11fa2fe2a65fb9e91a2eeffb0 # main
     permissions:
       contents: read
       pull-requests: read
