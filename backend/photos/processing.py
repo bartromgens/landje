@@ -8,7 +8,7 @@ from datetime import datetime
 
 from PIL import ExifTags, Image, ImageCms, ImageOps
 
-WIDTHS = (480, 960, 1920)
+WIDTHS = (480, 640, 960, 1920)  # 640 is for thumbnails on phones with a very sharp screen
 MAX_SIDE = 1920  # so an upright photo becomes 1440 x 1920, not 1920 x 2560
 WEBP_QUALITY = 75
 PREVIEW_SIZE = (1200, 630)  # the shape that link previews use
