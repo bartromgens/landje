@@ -32,7 +32,10 @@ describe('Plan', () => {
     ]);
     expect(sections[0].querySelector('img')?.getAttribute('alt')).toBe('Bijschrift a');
     expect(sections[1].querySelector('img')).toBeNull();
-    expect(element.querySelector('a[href="/plan/beheerplan"]')).not.toBeNull();
+    const link = element.querySelector('a[href="/plan/beheerplan"]');
+    expect(link?.textContent).toBe('Lees het hele beheerplan');
+    expect(element.querySelectorAll('a[href="/plan/beheerplan"]').length).toBe(1);
+    expect(link?.closest('p')?.previousElementSibling).toBe(element.querySelector('h1'));
   });
 
   it('says so when the text cannot be loaded', async () => {
