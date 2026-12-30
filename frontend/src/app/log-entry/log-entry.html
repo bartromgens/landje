@@ -1,0 +1,16 @@
+@if (entry(); as entry) {
+  <article>
+    <h1>{{ entry.title }}</h1>
+    <time [attr.datetime]="entry.date">{{ longDate(entry.date) }}</time>
+    @for (paragraph of entry.paragraphs; track $index) {
+      <p>{{ paragraph }}</p>
+    }
+    <app-photo-grid [photos]="entryPhotos()" />
+  </article>
+} @else if (entries()) {
+  <h1>Niet gevonden</h1>
+  <p>Dit staat niet in het logboek.</p>
+} @else if (entries() === null) {
+  <p role="alert">Het logboek kon niet worden geladen.</p>
+}
+<p><a routerLink="/logboek">Naar het hele logboek</a></p>

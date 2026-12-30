@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
-from django.http import FileResponse, Http404, HttpRequest
+from django.http import FileResponse, Http404, HttpRequest, HttpResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
@@ -9,6 +9,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 
+from api.link_previews import entry_page
 from api.serializers import (
     ClientConfigSerializer,
     LoginSerializer,
@@ -73,3 +74,9 @@ def spa_index(request: HttpRequest) -> FileResponse:
     if not index.is_file():
         raise Http404("Frontend build not found.")
     return FileResponse(index.open("rb"), content_type="text/html")
+
+
+def log_entry(request: HttpRequest, slug: str) -> HttpResponse | FileResponse:
+    """The page of a logbook entry: index.html with a link preview of its own."""
+    page = entry_page(settings.FRONTEND_DIST, slug)
+    return spa_index(request) if page is None else HttpResponse(page)

@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+h1,
+p {
+  margin: 0;
+  padding: 16px 16px 0;
+}
+
+h1 {
+  font: var(--mat-sys-headline-large);
+}
+
+article {
+  position: relative;
+  margin-top: 24px;
+
+  &:focus-within {
+    outline: 3px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}
+
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+time {
+  display: block;
+  padding: 12px 16px 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+h2 {
+  margin: 0;
+  padding: 0 16px;
+  font: var(--mat-sys-headline-small);
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--mat-sys-primary);
+  outline: none;
+
+  // The whole entry can be tapped, while screen readers hear one short link.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}

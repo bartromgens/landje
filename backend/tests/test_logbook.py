@@ -1,0 +1,123 @@
+import io
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+import pytest
+from django.core.management import CommandError, call_command
+from django.test import override_settings
+from rest_framework.test import APIClient
+
+from tests.photo_files import make_photo
+
+INDEX = Path(__file__).resolve().parents[2] / "frontend/src/index.html"
+
+
+@pytest.fixture
+def source(tmp_path: Path) -> Path:
+    folder = tmp_path / "source"
+    (folder / "photos").mkdir(parents=True)
+    (folder / "logboek").mkdir()
+    (folder / "photos.toml").write_text("")
+    (folder / "photos" / "a.jpg").write_bytes(make_photo())
+    return folder
+
+
+@pytest.fixture
+def output(tmp_path: Path) -> Path:
+    return tmp_path / "dist" / "content"
+
+
+def run(source: Path, output: Path) -> list[dict[str, Any]]:
+    call_command(
+        "import_photos",
+        photos=source / "photos",
+        source=source,
+        output=output,
+        stdout=io.StringIO(),
+        stderr=io.StringIO(),
+    )
+    entries: list[dict[str, Any]] = json.loads((output / "logboek.json").read_text())["entries"]
+    return entries
+
+
+def write(source: Path, name: str, text: str) -> None:
+    (source / "logboek" / name).write_text(text)
+
+
+def test_imports_entries_newest_first(source: Path, output: Path) -> None:
+    write(source, "2026-05-01.md", "# Eerst\n")
+    write(source, "2026-10-30-avond.md", "# Één dag\nRegel een\nregel twee.\n\n![](a.jpg)\n\nNa.")
+    newest, oldest = run(source, output)
+    [photo] = json.loads((output / "photos.json").read_text())["photos"]
+    assert newest == {
+        "slug": "2026-10-30-avond",
+        "date": "2026-10-30",
+        "title": "Één dag",
+        "paragraphs": ["Regel een regel twee.", "Na."],
+        "photos": [photo["id"]],
+    }
+    assert (oldest["title"], oldest["photos"]) == ("Eerst", [])
+    assert [file.name for file in (output / "logboek").iterdir()] == ["2026-10-30-avond.jpg"]
+
+
+def test_a_photo_without_a_date_gets_the_date_of_its_entry(source: Path, output: Path) -> None:
+    (source / "photos" / "a.jpg").write_bytes(make_photo(taken=None))
+    write(source, "2026-05-01.md", "# A\n\n![](a.jpg)")
+    run(source, output)
+    [photo] = json.loads((output / "photos.json").read_text())["photos"]
+    assert photo["date"] == "2026-05-01"
+
+
+def test_removes_the_preview_of_a_removed_entry(source: Path, output: Path) -> None:
+    write(source, "2026-05-01.md", "# Eerst\n\n![](a.jpg)")
+    run(source, output)
+    (source / "logboek" / "2026-05-01.md").unlink()
+    assert run(source, output) == []
+    assert list((output / "logboek").iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "text", "message"),
+    [
+        ("2026-05-01.md", "# A\n\n![](weg.jpg)", 'there is no photo named "weg.jpg"'),
+        ("2026-05-01.md", "# A\n\n![](a.jpg)\n![](a.jpg)", "twice"),
+        ("2026-05-01.md", "Tekst", "no title"),
+        ("2026-05-01.md", "# A\n\n## B", 'cannot read "## B"'),
+        ("2026-05-01.md", "# A\n\nZie ![](a.jpg)", "cannot read"),
+        ("2026-02-30.md", "# A", "name the file after the date"),
+        ("mei.md", "# A", "name the file after the date"),
+    ],
+)
+def test_stops_on_a_mistake(source: Path, output: Path, name: str, text: str, message: str) -> None:
+    write(source, name, text)
+    with pytest.raises(CommandError, match="Nothing was changed") as error:
+        run(source, output)
+    assert message in str(error.value)
+    assert not output.exists()
+
+
+@pytest.mark.django_db
+def test_an_entry_has_its_own_link_preview(
+    client_api: APIClient, source: Path, output: Path
+) -> None:
+    write(source, "2026-05-01.md", '# A "<b>" & \\1\n\nTekst <script>.\n\n![](a.jpg)')
+    write(source, "2026-05-02.md", "# Kaal")
+    run(source, output)
+    shutil.copy(INDEX, output.parent)
+    with override_settings(FRONTEND_DIST=output.parent):
+        page = client_api.get("/logboek/2026-05-01").content.decode()
+        bare = client_api.get("/logboek/2026-05-02/").content.decode()
+        unknown = client_api.get("/logboek/2020-01-01").getvalue().decode()
+
+    title = "A &quot;&lt;b&gt;&quot; &amp; \\1"
+    assert f"<title>{title} · Landje Beesd</title>" in page
+    assert f'property="og:title" content="{title}"' in page
+    assert page.count('content="Tekst &lt;script&gt;."') == 2
+    assert 'content="https://landje.romgens.com/logboek/2026-05-01"' in page
+    assert 'content="https://landje.romgens.com/content/logboek/2026-05-01.jpg"' in page
+    # Without text or photo, those of the site stay.
+    assert 'property="og:title" content="Kaal"' in bare
+    assert "/content/preview.jpg" in bare
+    assert unknown == INDEX.read_text()
