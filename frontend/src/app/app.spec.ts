@@ -33,6 +33,14 @@ describe('App', () => {
     expect(current.map((link) => link.textContent.trim())).toEqual(['Het plan']);
   });
 
+  it('lists the pages in the menu order', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    const links = Array.from(element.querySelectorAll('nav a'));
+    expect(links.map((link) => link.textContent.trim())).toEqual(['Het plan', "Foto's", 'Logboek']);
+  });
+
   it('shows the username when logged in, and logs out', async () => {
     const auth = TestBed.inject(Auth);
     auth.user.set({ id: 1, username: 'bart' });
