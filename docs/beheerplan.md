@@ -48,14 +48,64 @@ De afgelopen honderd jaar was het land voornamelijk bos. De regelmatige greppels
 - Medio 2026 waren er ruim 150 taxa vastgesteld.
 
 **Aandachtspunten**
-- De bodem levert veel stikstof. Verschraling gaat langzaam, ook omdat het maaisel op het land blijft (zie 3.3).
+- De bodem levert veel stikstof. Verschraling gaat langzaam, ook omdat het maaisel op het land blijft (zie 4.3).
 - Grassen van voedselrijke grond zijn nog algemeen: gestreepte witbol, glanshaver, kropaar en grote vossenstaart.
 - Rietgras kan natte delen overnemen.
 - In droge zomers zakt het water ver weg.
 
-## 3. Beheer van het grasland
+## 3. Doelsoorten per zone
 
-### 3.1 Maaien met de zeis
+Deze soorten geven richting. Ze zijn geen verplichte lijst. De meeste staan er al: die koesteren en uitbreiden gaat voor nieuwe soorten toevoegen.
+
+### Ruggen: droger, gemaaid (+0,40 tot +0,50 m NAP)
+
+| Soort | Status | Vooral waardevol voor |
+|---|---|---|
+| Knoopkruid | Aanwezig, uitbreiden | Bijen, hommels en vlinders |
+| Margriet | Aanwezig, uitbreiden | Zweefvliegen, kevers en bijen |
+| Scherpe boterbloem | Aanwezig | Wilde bijen |
+| Veldzuring | Aanwezig | Rupsen van de kleine vuurvlinder |
+| Smalle weegbree | Aanwezig, uitbreiden | Zweefvliegen en rupsen |
+| Gewone rolklaver | Mogelijke aanvulling | Hommels en rupsen van het icarusblauwtje |
+| Grote ratelaar | Optioneel | Hommels; remt ook de groei van gras |
+
+### Flanken: vochtig, gemaaid (+0,20 tot +0,40 m NAP)
+
+| Soort | Status | Vooral waardevol voor |
+|---|---|---|
+| Pinksterbloem | Aanwezig, uitbreiden | Vroege nectar en rupsen van witjes |
+| Moerasrolklaver | Aanwezig | Hommels en rupsen |
+| Kale jonker | Aanwezig | Hommels en vlinders |
+| Echte koekoeksbloem | Mogelijke aanvulling | Hommels en vlinders |
+| Dotterbloem | Mogelijke aanvulling, natste delen | Vroege nectar en stuifmeel |
+
+### Ruigte: nat, ongemaaid (rond +0,10 m NAP)
+
+| Soort | Status | Vooral waardevol voor |
+|---|---|---|
+| Moerasspirea | Aanwezig, uitbreiden | Kevers en vliegen |
+| Grote kattenstaart | Aanwezig, uitbreiden | Bijen, hommels en vlinders |
+| Echte valeriaan | Aanwezig, uitbreiden | Vlinders en zweefvliegen |
+| Grote wederik | Aanwezig, uitbreiden | Slobkousbijen |
+| Poelruit | Aanwezig, uitbreiden | Vliegen en bijen |
+| Gele lis | Aanwezig | Hommels |
+| Harig wilgenroosje, gevleugeld hertshooi | Aanwezig | Bijen en zweefvliegen |
+
+### Poelen, hopen en andere structuren
+
+Hier zijn de dieren leidend:
+
+- **Poelen en oevers:** heikikker en andere kikkers, kleine watersalamander, glassnijder en andere libellen.
+- **Maaiselhopen:** boomhommel, muizen, overwinterende insecten en spinnen, en op termijn misschien de ringslang.
+- **Brandnetels bij de hopen:** rupsen van dagpauwoog, atalanta, kleine vos en landkaartje.
+
+### Bos
+
+Geen doelsoorten. Wat er komt, komt vanzelf.
+
+## 4. Beheer van het grasland
+
+### 4.1 Maaien met de zeis
 
 - Ongeveer 500 m² per week, op circa 5 cm hoogte.
 - Om bloeiende planten, bijzondere soorten en pionierplekken heen.
@@ -70,7 +120,7 @@ De afgelopen honderd jaar was het land voornamelijk bos. De regelmatige greppels
 
 Het maaisel gaat naar de hopen. Blijft het in dikke banen liggen, dan verstikt het de zode en komen de voedingsstoffen op dezelfde plek terug.
 
-### 3.2 Ongemaaide ruigte
+### 4.2 Ongemaaide ruigte
 
 De ruigte wordt niet jaarlijks gemaaid. De dichte begroeiing remt opslag van bomen vanzelf.
 
@@ -85,7 +135,7 @@ De ruigte wordt niet jaarlijks gemaaid. De dichte begroeiing remt opslag van bom
 
 Resultaat is pas na 2 tot 4 jaar te verwachten.
 
-### 3.3 Maaiselhopen
+### 4.3 Maaiselhopen
 
 Het maaisel verlaat het land niet, maar gaat naar een paar grote hopen. Dat is een bewuste keuze voor hommels, muizen, overwinterende insecten en op termijn misschien de ringslang. In 2026 zat er een nest van de boomhommel in. De prijs is dat het grasland langzamer verschraalt.
 
@@ -96,7 +146,7 @@ Het maaisel verlaat het land niet, maar gaat naar een paar grote hopen. Dat is e
 
 Een takkenril, steenhoop of dood hout kan er geleidelijk bij komen.
 
-### 3.4 Poelen
+### 4.4 Poelen
 
 Er zijn drie poelen gegraven. Aan de vierde is in september 2026 begonnen. Het doel is 4 tot 6 poelen met verschillende dieptes.
 
@@ -107,23 +157,23 @@ Er zijn drie poelen gegraven. Aan de vierde is in september 2026 begonnen. Het d
 
 De dieptes en de ervaringen met de droogte van 2026 staan in [water en poelen](water.md).
 
-## 4. Beheer van het bos
+## 5. Beheer van het bos
 
 In het populierenbos gebeurt niets: niet kappen, planten, maaien of opruimen. Er staan ongeveer honderd Canadese populieren van zo'n 20 meter hoog. Naarmate ze ouder worden, sterven en omvallen, ontstaan er holtes, dood hout en open plekken. Daar profiteren onder meer spechten, vleermuizen, kevers en schimmels van.
 
 Waarnemingen in het bos zijn welkom, juist omdat er nog weinig van bekend is.
 
-## 5. Bloemen helpen vestigen
+## 6. Bloemen helpen vestigen
 
 Inheemse soorten waar insecten veel aan hebben gaan voor, zowel om nectar en stuifmeel als om voedsel voor larven. Een soort die er al staat uitbreiden is minstens zo waardevol als een nieuwe toevoegen.
 
-### 5.1 Volgorde
+### 6.1 Volgorde
 
 1. **Zaad en planten van het land zelf.**
 2. **Maaisel met rijp zaad** van een natuurgebied in de buurt, met toestemming.
 3. **Regionaal, inheems zaad kopen**, alleen als een soort er nog niet is.
 
-### 5.2 Pionierplekken
+### 6.2 Pionierplekken
 
 In een dichte grasmat op klei kiemt zaad slecht. Daarom worden in het gemaaide grasland kleine stukken opengemaakt. Met knoopkruid is dat gelukt.
 
@@ -144,7 +194,7 @@ In een dichte grasmat op klei kiemt zaad slecht. Daarom worden in het gemaaide g
 
 **Pinksterbloem** hoort op de vochtige flanken. Eigen zaad oogsten eind mei of juni en direct op opengemaakte plekjes in de flank strooien.
 
-### 5.3 Kweekbed
+### 6.3 Kweekbed
 
 Een bed van ongeveer 10 m² op een flank levert planten voor de greppels en natte flanken. Anders dan een pionierplek is het een plek om te oogsten.
 
@@ -161,7 +211,7 @@ Een bed van ongeveer 10 m² op een flank levert planten voor de greppels en natt
 
 [BART: staan of liggen er nog andere soorten in het kweekbed?]
 
-## 6. Soorten die aandacht vragen
+## 7. Soorten die aandacht vragen
 
 Deze aanpak geldt voor het grasland.
 
@@ -169,7 +219,7 @@ Deze aanpak geldt voor het grasland.
 |---|---|
 | Late guldenroede | Direct met wortel uittrekken, vóór de zaadzetting. Invasieve exoot |
 | Gewone esdoorn | Kiemplanten weghalen in de winterronde |
-| Rietgras | Gericht terugdringen, zie 3.2. Opletten bij uitbreiding naar het gemaaide deel |
+| Rietgras | Gericht terugdringen, zie 4.2. Opletten bij uitbreiding naar het gemaaide deel |
 | Akkerdistel, ridderzuring, krulzuring | Bij de hopen laten staan. Elders alleen steken bij sterke uitbreiding |
 | Harig wilgenroosje | Laten staan, tenzij het moerasspirea of wederik verdringt |
 | Dauwbraam | Alleen terugsnoeien als hij overheerst |
@@ -178,7 +228,7 @@ Deze aanpak geldt voor het grasland.
 
 [BART: geldt het weghalen van late guldenroede en esdoorn ook in het bos?]
 
-## 7. Volgen wat er gebeurt
+## 8. Volgen wat er gebeurt
 
 - **Bloei en insecten:** in het seizoen noteren wat er bloeit, hoeveel, en welke insecten erop zitten. Zo valt op in welke maanden er weinig bloeit.
 - **Waarneming.nl** is de soortenlijst van het land, onder de locatie "Land Kooiweg". De lijst helpt, maar het aantal soorten is geen doel op zich.
@@ -189,7 +239,7 @@ Deze aanpak geldt voor het grasland.
 
 Extra letten op bijen en hommels, vlinders, libellen (vooral de glassnijder), sprinkhanen, spinnen (vooral de moeraskrabspin), poelruit en echte valeriaan. Daarnaast op heikikker en andere amfibieën, vogels en zoogdieren. Of de heikikker zich hier voortplant is nog niet vastgesteld.
 
-## 8. Jaarkalender
+## 9. Jaarkalender
 
 | Periode | Werk |
 |---|---|
@@ -206,7 +256,7 @@ Extra letten op bijen en hommels, vlinders, libellen (vooral de glassnijder), sp
 
 **Tijd:** ongeveer 50 tot 80 uur per jaar, waarvan 35 tot 60 uur maaien.
 
-## 9. Wat er te verwachten is
+## 10. Wat er te verwachten is
 
 - **Tot 2029:** de eerste gewenste bloemen op pionierplekken.
 - **Tot 2031:** meer pinksterbloem in mei en meer knoopkruid en margriet in de zomer. Moerasspirea, valeriaan en poelruit vast in de ruigte.
@@ -216,10 +266,10 @@ Dit zijn verwachtingen, geen beloftes. Droge zomers en de langzame verschraling 
 
 Zeer zeldzame soorten van blauwgrasland zijn hier niet te verwachten.
 
-## 10. Gevolgen van deze keuze
+## 11. Gevolgen van deze keuze
 
 Zonder formeel vegetatietype zijn sommige natuursubsidies, juridische bescherming en overdracht aan een natuurorganisatie lastiger. De lage fosfaattoestand houdt die mogelijkheid open.
 
-## 11. Dit plan bijhouden
+## 12. Dit plan bijhouden
 
 Het plan verandert als de praktijk daar reden toe geeft, en wordt uiterlijk in 2031 in zijn geheel herzien. De geschiedenis van wijzigingen staat in Git.
