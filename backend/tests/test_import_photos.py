@@ -7,6 +7,7 @@ import pytest
 from django.core.management import CommandError, call_command
 from PIL import Image
 
+from photos.processing import WebImage, _web_images
 from tests.photo_files import INSIDE, OUTSIDE, PARCEL, make_photo
 
 
@@ -29,7 +30,7 @@ def add(source: Path, name: str, **options: Any) -> None:
     (source / "photos" / name).write_bytes(make_photo(**options))
 
 
-def run(source: Path, output: Path) -> tuple[list[dict[str, Any]], str]:
+def run(source: Path, output: Path, **options: Any) -> tuple[list[dict[str, Any]], str]:
     stderr = io.StringIO()
     call_command(
         "import_photos",
@@ -38,6 +39,7 @@ def run(source: Path, output: Path) -> tuple[list[dict[str, Any]], str]:
         output=output,
         stdout=io.StringIO(),
         stderr=stderr,
+        **options,
     )
     return json.loads((output / "photos.json").read_text())["photos"], stderr.getvalue()
 
@@ -227,3 +229,40 @@ def test_makes_a_preview_image_of_the_overview(source: Path, output: Path) -> No
     (source / "home.toml").write_text("")
     run(source, output)
     assert not (output / "preview.jpg").exists()
+
+
+def test_converts_only_new_photos_unless_asked(
+    source: Path, output: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    converted: list[int] = []
+
+    def count(image: Image.Image) -> list[WebImage]:
+        converted.append(image.width)
+        return _web_images(image)
+
+    monkeypatch.setattr("photos.processing._web_images", count)
+    add(source, "a.jpg", size=(600, 300), location=INSIDE)
+    first, _ = run(source, output)
+    add(source, "b.jpg", size=(700, 300), location=INSIDE)
+    both, _ = run(source, output)
+    assert converted == [600, 700]
+    assert first[0] in both
+
+    # A missing image is made again.
+    (output / "photos" / f"{first[0]['id']}-480.webp").unlink()
+    run(source, output)
+    assert converted == [600, 700, 600]
+
+    assert run(source, output, all=True)[0] == both
+    assert converted == [600, 700, 600, 600, 700]
+
+
+def test_settings_still_apply_to_a_converted_photo(source: Path, output: Path) -> None:
+    add(source, "a.jpg", location=INSIDE)
+    [before], _ = run(source, output)
+    assert before["location"] is not None
+    (source / "photos.toml").write_text('["a.jpg"]\nshow_on_map = false\ncaption = "Nieuw"\n')
+    [after], _ = run(source, output)
+    assert (after["location"], after["caption"]) == (None, "Nieuw")
+    assert after["images"] == before["images"]
+    assert "52.005" not in (output / "photos.json").read_text()

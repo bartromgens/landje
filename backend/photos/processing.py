@@ -8,6 +8,7 @@ from datetime import datetime
 
 from PIL import ExifTags, Image, ImageCms, ImageOps
 
+# After changing one of these, run `import_photos --all`.
 WIDTHS = (480, 960, 1920)
 MAX_SIDE = 1920  # so an upright photo becomes 1440 x 1920, not 1920 x 2560
 WEBP_QUALITY = 75
@@ -39,16 +40,19 @@ class ProcessedPhoto:
     location: Location | None
 
 
-def process_photo(source: bytes) -> ProcessedPhoto:
+def process_photo(source: bytes, images: list[WebImage] | None = None) -> ProcessedPhoto:
+    """Pass the `images` of an earlier import to read only the date and location, which is fast."""
     try:
         with Image.open(io.BytesIO(source)) as image:
             exif = image.getexif()
             taken_at = _taken_at(exif.get_ifd(ExifTags.IFD.Exif))
             location = _location(exif.get_ifd(ExifTags.IFD.GPSInfo))
-            clean = _clean_copy(image)
+            clean = None if images else _clean_copy(image)
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError) as error:
         raise PhotoError(f"cannot read the photo: {error}") from error
-    return ProcessedPhoto(images=_web_images(clean), taken_at=taken_at, location=location)
+    if clean:
+        images = _web_images(clean)
+    return ProcessedPhoto(images=images or [], taken_at=taken_at, location=location)
 
 
 def preview_image(image: WebImage) -> bytes:
