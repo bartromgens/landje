@@ -8,7 +8,7 @@ DIFF_BASE ?= origin/main
 BACKEND := uv --directory backend run
 E2E := npm --prefix e2e exec --
 
-.PHONY: install fix check test e2e smoke
+.PHONY: install fix check test test-db e2e smoke
 
 install:
 	uv --directory backend sync --frozen
@@ -32,6 +32,21 @@ check:
 	cd frontend && npx tsc --noEmit -p tsconfig.app.json
 	cd frontend && npx tsc --noEmit -p tsconfig.spec.json
 	cd e2e && npx tsc --noEmit -p .
+
+# Lets `make test` work in a fresh checkout or worktree. CI sets both variables itself.
+# All checkouts share one Postgres; the name per checkout keeps parallel test runs apart.
+export DB_PORT ?= 55432
+test: export DJANGO_SECRET_KEY ?= test-only
+ifndef DATABASE_URL
+test: export DATABASE_URL := postgres://app:app@127.0.0.1:$(DB_PORT)/app_$(shell printf '%s' '$(CURDIR)' | cksum | cut -d' ' -f1)
+test: test-db
+endif
+
+# The fixed project name makes every checkout use the same container.
+test-db:
+	@if [ -z "$$(docker ps -q --filter publish=$(DB_PORT))" ]; then \
+		docker compose -p landje up -d --wait db; \
+	fi
 
 test:
 	$(BACKEND) pytest --cov --cov-report=xml
