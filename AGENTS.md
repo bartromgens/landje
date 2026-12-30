@@ -15,6 +15,11 @@ Only rules you cannot discover from the repository. Lint, format and type rules 
 
 - Run `make fix`, then `make check` and `make test`. Never push with known failures.
 
+## Worktrees
+
+- If the checkout has uncommitted work that is not yours, leave it alone and work in a separate `git worktree`. Run `make install` there first.
+- `gh` cannot see worktrees under `/tmp` on Bart's computer. Run it from the main checkout, with `--head <branch>` for `gh pr create`.
+
 ## Scope
 
 - One concern per PR. Split large work into sequential PRs where it splits cleanly.
