@@ -14,6 +14,12 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 - No PostGIS: store shapes as GeoJSON.
 - Every visitor page gets a logged-out smoke test that also passes when there is no content.
 
+# Where the texts live
+Each text has one copy, so there is nothing to keep in sync. These are my words: change them only when I ask.
+- Home text: `frontend/src/app/home/home.html`.
+- Plan for visitors: `frontend/public/content/plan.md`.
+- Management plan, soil and water: `beheerplan.md`, `bodem.md` and `water.md` in `docs/`.
+
 # Photos and location
 - Read location and date taken from each photo's EXIF and keep them as data, so photos can appear on the map.
 - The resized web images themselves contain no metadata; the site uses the stored data.
@@ -25,12 +31,12 @@ Content lives in the repo. I put source material in `content-in/` (gitignored): 
 
 1. **Photo processing.** A backend Python function that reads location and date, then rotates, resizes and removes metadata. A command runs it on `content-in/` and writes the web images plus a data file. Milestone 2 reuses the function. Test photos with a location, without one, and with one outside the parcel.
 2. **Public shell and home.**
-   - Home has three parts and nothing else besides the navigation: one large overview photo with the title, the home text below, and a grid of highlight photos.
+   - Home has three parts and nothing else besides the navigation: one large overview photo with the title, the home text, and a grid of highlight photos.
    - Highlights are flowers, animals, and overviews of the grassland and the forest, with short captions. Tapping one opens it full screen. The selection and order come from a data file.
    - Move the scaffold's health card to /status and keep its smoke test.
    - Put default link-preview tags in index.html, because WhiteNoise serves `/` directly.
 3. **"Het plan"** (/plan).
-   - The plan text below, from a Markdown file, in short sections, each with a photo when I supply one.
+   - The plan text, from a Markdown file, in short sections, each with a photo when I supply one.
    - The sections on mowing, wet parts, ponds and forest link to that zone on "Kaart" once it exists.
    - Show docs/beheerplan.md at /plan/beheerplan, and the soil and water documents it links to at /plan/bodem and /plan/water, with a table of contents and tables that work on a phone, linked at the bottom of /plan.
 4. **"Kaart"** (/kaart).
@@ -60,41 +66,3 @@ Content lives in the database.
 
 # Later, only if I ask
 A longer story page, log entries linked to mowed areas, before/after photos from fixed points, relief map, groundwater readings.
-
-# Home text (Dutch, use as is)
-
-# Landje Beesd
-
-Een stuk grasland en een populierenbos in de Polder over den Graaf, waar de natuur de ruimte krijgt.
-
-Vroeger liepen hier paarden. Sinds 2021 is het van mij. Het grasland maai ik met de zeis, steeds een stukje, zodat er altijd iets blijft bloeien en dieren kunnen schuilen. Ik graaf poelen voor kikkers en libellen. Het bos laat ik zijn gang gaan.
-
-Mijn doel is een plek met veel inheemse bloemen en een rijk leven van insecten en spinnen. Daar hebben ook kikkers, vogels en andere dieren wat aan.
-
-# Plan text (Dutch, use as is)
-
-# Het plan
-
-## Het doel: veel bloemen en insecten
-Ik wil veel inheemse bloemen en een rijk leven van insecten en spinnen: bijen, hommels, vlinders, libellen, sprinkhanen en meer. Daar profiteren ook kikkers, vogels en andere dieren van. Het gaat me niet om een zo lang mogelijke plantenlijst of een perfect plaatje. Belangrijker is dat er het hele seizoen iets bloeit, en dat er afwisseling is: kort en hoog, nat en droog, open en ruig.
-
-## Maaien met de zeis, stukje voor stukje
-Van half mei tot en met september maai ik de hogere delen van het grasland, elke week een stuk. Zo krijgen bloemen meer licht en blijft er altijd ergens iets staan. Met een zeis kan ik om een mooie plant heen maaien.
-
-## De natte delen met rust laten
-In de lage, natte stroken maai ik niet. Daar groeien moerasspirea, valeriaan en kattenstaart, en vinden dieren beschutting.
-
-## Poelen graven
-In de lage delen graaf ik poelen, met diepe en ondiepe stukken. Inmiddels zijn er vier. In een droge zomer is het diepste deel een toevluchtsoord voor kikkers en andere waterdieren.
-
-## Hopen laten liggen
-Van het gemaaide gras maak ik grote hopen. Dat ziet er rommelig uit, maar in 2026 zat er een nest boomhommels in.
-
-## Nieuwe bloemen een kans geven
-In een dichte grasmat kan zaad moeilijk kiemen. Daarom maak ik hier en daar een klein stukje grond open en zaai ik het in, het liefst met zaad van het land zelf. Met knoopkruid is dat al gelukt.
-
-## Het bos zijn gang laten gaan
-In het populierenbos doe ik niets. Ik ben benieuwd wat er vanzelf gebeurt.
-
-## Geduld
-Dit gaat jaren duren, en soms ziet het er vooral rommelig uit. Dat hoort erbij. Ik houd bij welke soorten ik tegenkom, en zo zie ik langzaam wat er verandert.
