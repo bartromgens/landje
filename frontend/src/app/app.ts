@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Auth } from './auth';
+import { Meadow } from './meadow/meadow';
 
 @Component({
   imports: [
@@ -23,6 +24,7 @@ import { Auth } from './auth';
     MatIconModule,
     MatMenuModule,
     MatToolbarModule,
+    Meadow,
   ],
   selector: 'app-root',
   styleUrl: './app.scss',

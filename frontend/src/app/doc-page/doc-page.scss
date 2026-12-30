@@ -15,7 +15,7 @@ h3 {
 }
 
 h1 {
-  padding-top: 16px;
+  padding-top: 32px;
   font: var(--mat-sys-headline-large);
 }
 
@@ -36,12 +36,14 @@ h3:focus {
 
 a,
 .text ::ng-deep a {
-  color: var(--mat-sys-primary);
+  color: var(--flower);
 }
 
 nav ul {
   margin: 16px 0 0;
-  padding: 0;
+  padding: 12px 20px;
+  background: var(--mat-sys-surface-container-high);
+  border-radius: var(--corner);
   list-style: none;
 }
 
@@ -85,5 +87,10 @@ nav a {
     border-bottom: 1px solid var(--mat-sys-outline-variant);
     text-align: left;
     vertical-align: top;
+  }
+
+  th {
+    color: var(--forest);
+    border-bottom: 2px solid var(--forest);
   }
 }

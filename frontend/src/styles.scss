@@ -13,10 +13,46 @@ html {
         primary: mat.$green-palette,
         tertiary: mat.$cyan-palette,
       ),
-      typography: Roboto,
+      typography: (
+        brand-family: "'Young Serif', Georgia, serif",
+        plain-family: "'Nunito Sans', system-ui, sans-serif",
+      ),
       density: 0,
     )
   );
+  // Calmer and darker than the generated colours. See docs/style.md.
+  @include mat.theme-overrides(
+    (
+      primary: #1f5a38,
+      on-primary: #fff,
+      secondary-container: #dcead0,
+      on-secondary-container: #17402a,
+      surface: #f6f9f1,
+      surface-container: #fff,
+      surface-container-high: #e6eedb,
+      on-surface: #1c2b21,
+      on-surface-variant: #4c5d50,
+      outline-variant: #cfdcc4,
+    )
+  );
+
+  --forest: #17402a;
+  // Kattenstaart and thistle, for links. Readable as text on the page and on white.
+  --flower: #97307f;
+  // The butterfly in the logo.
+  --sun: #f9b233;
+  // The corners of photos and cards.
+  --corner: 4px;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--forest);
+}
+
+a {
+  text-underline-offset: 3px;
 }
 
 body {
@@ -40,5 +76,5 @@ body {
 // The full-screen photo viewer: a dialog without the usual margins and rounded corners.
 .photo-viewer-panel {
   --mat-dialog-container-shape: 0;
-  --mat-dialog-container-color: #000;
+  --mat-dialog-container-color: #0a1710;
 }

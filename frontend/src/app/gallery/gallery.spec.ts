@@ -48,6 +48,8 @@ describe('Gallery', () => {
     await settle(fixture);
     const titles = Array.from(element.querySelectorAll('h2'), (title) => title.textContent);
     expect(titles).toEqual(['Lente 2026', 'Zomer 2024', 'Zonder datum']);
+    // The style gives each season its own colour.
+    expect(element.querySelector('h2')?.dataset['season']).toBe('Lente');
 
     element.querySelectorAll<HTMLButtonElement>('li button')[2].click();
     const { photos, index } = open.mock.calls[0][1]?.data as {

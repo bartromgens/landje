@@ -5,7 +5,18 @@
 }
 
 mat-toolbar {
+  // Light text on the dark green bar, for the buttons in it too.
+  --mat-toolbar-container-background-color: var(--forest);
+  --mat-toolbar-container-text-color: #f3f8ec;
+  --mat-icon-button-icon-color: #f3f8ec;
+  --mat-sys-primary: #f3f8ec;
+
   flex: none;
+
+  :focus-visible {
+    outline: 2px solid var(--sun);
+    outline-offset: 2px;
+  }
 }
 
 .brand {
@@ -22,10 +33,8 @@ nav {
   margin-left: 24px;
 
   .active {
-    // Buttons in a toolbar take their label colour from the toolbar.
-    --mat-toolbar-container-text-color: var(--mat-sys-primary);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+    text-decoration: underline var(--sun);
+    text-decoration-thickness: 3px;
     text-underline-offset: 6px;
   }
 }
@@ -47,8 +56,19 @@ nav {
 
 main {
   flex: 1;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   overflow: auto;
+}
+
+// Pushes the meadow to the bottom of the screen on a short page.
+.content {
+  flex: 1 0 auto;
+}
+
+app-meadow {
+  flex: none;
 }
 
 // Wide enough for all the pages the brief plans; below this they are in the menu.
