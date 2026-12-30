@@ -2,7 +2,7 @@
   "photos": [
     {
       "id": "d8854c39263f5e11",
-      "caption": "Gele bloemen tussen het riet",
+      "caption": "Grote wederik tussen het riet",
       "alt": "Close-up van een plant met trossen gele, stervormige bloemen en donkergroen blad",
       "date": "2022-07-22",
       "location": {
@@ -34,7 +34,7 @@
     },
     {
       "id": "37eed5bbbb8f418b",
-      "caption": "Een gestreepte rups",
+      "caption": "Een rups van de sint-jacobsvlinder",
       "alt": "Rups met zwarte en oranjegele strepen op een groene stengel",
       "date": "2022-07-22",
       "location": {
@@ -66,7 +66,7 @@
     },
     {
       "id": "36facf874b0954c6",
-      "caption": "Drijvende bladeren op het water",
+      "caption": "Gele plomp in de sloot",
       "alt": "Grote ronde, groene bladeren en een gele bloem op donker water, met gras langs de oever",
       "date": "2024-06-22",
       "location": {
@@ -98,8 +98,8 @@
     },
     {
       "id": "4a31f310c5eee8a3",
-      "caption": "Druk bezoek op een distel",
-      "alt": "Paarse distelbloem met een hommel en een kleiner, geel met zwart gestreept insect erop",
+      "caption": "Druk bezoek op een speerdistel",
+      "alt": "Paarse speerdistelbloem met een hommel en een kleiner, geel met zwart gestreept insect erop",
       "date": "2024-06-22",
       "location": {
         "lon": 5.16472,
@@ -162,7 +162,7 @@
     },
     {
       "id": "6f16453f863518d1",
-      "caption": "Bloemen in het hoge gras",
+      "caption": "Bloemen in het hoge gras: speerdistel, echte berenklauw, reukeloze kamille, jakobskruiskruid en late guldenroede",
       "alt": "Ruig grasland met paarse, gele en witte bloemen onder een bewolkte lucht, met bomen en een huis op de achtergrond",
       "date": "2024-07-13",
       "location": {
@@ -194,7 +194,7 @@
     },
     {
       "id": "68b4ff07ab88106d",
-      "caption": "Geel en wit door elkaar",
+      "caption": "Reukeloze kamille en late guldenroede",
       "alt": "Hoge gele bloemen en witte bloemen met een geel hart in het gras, met een schuurtje erachter",
       "date": "2024-07-13",
       "location": {
@@ -226,7 +226,7 @@
     },
     {
       "id": "41728a70333138f0",
-      "caption": "Bloemen in een natte strook",
+      "caption": "Moerasspirea langs de sloot",
       "alt": "Roomwitte bloempluimen tussen hoog groen, met daarachter een kort weiland en bomen",
       "date": "2024-07-13",
       "location": null,
@@ -412,7 +412,7 @@
     },
     {
       "id": "5e7c4c188feb7908",
-      "caption": "Het gereedschap hangt klaar",
+      "caption": "Het gereedschap hangt het hele jaar onder een boom",
       "alt": "Twee houten zeisstelen hangen met een oranje band aan een dikke boomstam, met ander gereedschap ernaast",
       "date": "2025-08-29",
       "location": {
@@ -444,7 +444,7 @@
     },
     {
       "id": "8e358078a12856c2",
-      "caption": "Een salamander onder een blad",
+      "caption": "Een kleine watersalamander onder een blad",
       "alt": "Bruine salamander met donkere vlekjes op de grond, half onder een dor blad",
       "date": "2025-09-26",
       "location": null,
@@ -473,7 +473,7 @@
     },
     {
       "id": "3f39cd1c2e9af21a",
-      "caption": "Nachtelijk bezoek voor de wildcamera",
+      "caption": "Nachtelijk bezoek van een bosuil (?) voor de wildcamera",
       "alt": "Zwart-witfoto in het donker: de bewogen vleugels van een vogel vlak voor de camera, boven het gras",
       "date": "2026-04-26",
       "location": null,
@@ -531,7 +531,7 @@
     },
     {
       "id": "aa468d3387dc98b0",
-      "caption": "Een vlinder op gele bloemen",
+      "caption": "Een klein geaderd witje op gele bloemen",
       "alt": "Witte vlinder met donkere aders op de vleugels, op een gele bloem",
       "date": "2026-05-08",
       "location": {
@@ -563,7 +563,7 @@
     },
     {
       "id": "b4133ef083428791",
-      "caption": "Witte bloemen langs het bos",
+      "caption": "Fluitenkruid langs het bos",
       "alt": "Witte bloemschermen in het hoge gras, met rijen populieren erachter",
       "date": "2026-05-08",
       "location": {
@@ -595,7 +595,7 @@
     },
     {
       "id": "07774c2fa06a9f7f",
-      "caption": "De eerste distelbloem gaat open",
+      "caption": "De eerste kale jonker bloem gaat open",
       "alt": "Close-up van een distel met een open paarse bloem en veel dichte knoppen",
       "date": "2026-05-08",
       "location": {
@@ -627,7 +627,7 @@
     },
     {
       "id": "4f315b099a64396c",
-      "caption": "Rood in het grasland",
+      "caption": "Veldzuring in het grasland",
       "alt": "Roodbruine planten in groen grasland, met een rij populieren onder een bewolkte lucht",
       "date": "2026-05-16",
       "location": {
@@ -691,7 +691,7 @@
     },
     {
       "id": "813bbf899bab5e8b",
-      "caption": "Witte bloemen in de avondzon",
+      "caption": "Reukeloze kamille in de avondzon",
       "alt": "Witte bloemen met een geel hart tussen lang, geel gras in laag zonlicht",
       "date": "2026-07-11",
       "location": {
@@ -819,7 +819,7 @@
     },
     {
       "id": "43aec0821994ab55",
-      "caption": "Een distel voor het bos",
+      "caption": "Een speerdistel voor het bos",
       "alt": "Grote distel met paarse bloemen en veel knoppen in groen gras, met het populierenbos erachter",
       "date": "2026-07-19",
       "location": {
@@ -915,7 +915,7 @@
     },
     {
       "id": "c4cbd7216562ad5e",
-      "caption": "Geel in het droge gras",
+      "caption": "Jakobskruiskruid in het droge gras",
       "alt": "Plant met gele bloemen in droog, kort gras, met distels en roodbruine planten eromheen",
       "date": "2026-07-19",
       "location": {
@@ -947,7 +947,7 @@
     },
     {
       "id": "10e37974b75b0e35",
-      "caption": "Bloemen onder een wolkenlucht",
+      "caption": "Reukeloze kamille en akkerdistel",
       "alt": "Grasland met witte bloemen, paarse distels en distelpluis, onder een blauwe lucht met witte wolken",
       "date": "2026-07-19",
       "location": {
@@ -979,7 +979,7 @@
     },
     {
       "id": "1898ebeca987a15d",
-      "caption": "Een vlinder in de ochtendzon",
+      "caption": "Een bruin blauwtje in de ochtendzon",
       "alt": "Kleine bruine vlinder met oranje vlekken langs de vleugelrand, op een witte bloem met een geel hart",
       "date": "2026-09-06",
       "location": {
@@ -1011,7 +1011,7 @@
     },
     {
       "id": "0e873bf42bf45bda",
-      "caption": "Een kikker in de klei",
+      "caption": "Een groene kikker in de klei",
       "alt": "Groene kikker met een lichte streep over de rug, half verscholen tussen brokken grijze klei",
       "date": "2026-09-06",
       "location": null,
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "bb35a9eecdbf09e2",
-      "caption": "Vier kikkers in het water",
+      "caption": "Vier groene kikkers in het water",
       "alt": "Vier groene kikkers in ondiep water tussen dunne stengels, een ervan zit op de kant",
       "date": "2026-09-18",
       "location": null,
@@ -1101,7 +1101,7 @@
     },
     {
       "id": "2a0b569f64a25166",
-      "caption": "Een hommel op een distel",
+      "caption": "Een steenhommel op een speerdistel",
       "alt": "Zwarte hommel met een oranjerood achterlijf op een paarse distelbloem",
       "date": "2026-10-30",
       "location": null,
@@ -1159,7 +1159,7 @@
     },
     {
       "id": "e33609f8d4128a88",
-      "caption": "Het gras op een hoop",
+      "caption": "Het gezeiste gras op een hoop",
       "alt": "Grote hoop droog gras in het grasland, met een rij hoge populieren in herfstkleuren erachter",
       "date": "2026-10-30",
       "location": null,
@@ -1188,7 +1188,7 @@
     },
     {
       "id": "972a888419460070",
-      "caption": "Een poel in de herfst",
+      "caption": "Een gegraven poel in de herfst",
       "alt": "Kleine poel met donker water waarin de lucht weerspiegelt, met gras en gevallen blad eromheen",
       "date": "2026-10-30",
       "location": {
