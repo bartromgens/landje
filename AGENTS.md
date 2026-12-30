@@ -5,6 +5,7 @@ Only rules you cannot discover from the repository. Lint, format and type rules 
 ## The project
 
 - Read [docs/brief.md](docs/brief.md) before you start: what the site is for, the rules for texts, photos and locations, and the milestones. Build only the milestone that was asked for.
+- Background on the land, in Dutch: [docs/beheerplan.md](docs/beheerplan.md) (goal and management), [docs/bodem.md](docs/bodem.md) (soil) and [docs/water.md](docs/water.md) (water and ponds). `[BART: ...]` marks an open question: do not fill it in yourself.
 - Site text is Dutch; code, commits and PRs are English. Never invent facts, texts, species, dates or shapes: ask, or leave the part out and list it in the PR.
 - This is Bart's own site about his own land. Simple facts he gives, such as what he did there or how many ponds there are, can go straight on the site and in the brief. No source, issue or proof is needed: do not ask for one, and do not block a PR over it.
 - A photo location that is outside the parcel, or switched off with "show on map", never reaches a committed file, a public file or an API response.

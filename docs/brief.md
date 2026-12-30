@@ -32,7 +32,7 @@ Content lives in the repo. I put source material in `content-in/` (gitignored): 
 3. **"Het plan"** (/plan).
    - The plan text below, from a Markdown file, in short sections, each with a photo when I supply one.
    - The sections on mowing, wet parts, ponds and forest link to that zone on "Kaart" once it exists.
-   - If I supply content-in/beheerplan.md, show it at /plan/beheerplan with a table of contents and tables that work on a phone, linked at the bottom of /plan. Without that file, show no link.
+   - Show docs/beheerplan.md at /plan/beheerplan with a table of contents and tables that work on a phone, linked at the bottom of /plan.
 4. **"Kaart"** (/kaart).
    - Aerial photo with zones and ponds from GeoJSON. Tapping one shows its name, a photo and a short text.
    - Photos with a location appear as markers, grouped when close together. Tapping one opens the photo.
@@ -69,14 +69,14 @@ Een stuk grasland en een populierenbos in de Polder over den Graaf, waar de natu
 
 Vroeger liepen hier paarden. Sinds 2021 is het van mij. Het grasland maai ik met de zeis, steeds een stukje, zodat er altijd iets blijft bloeien en dieren kunnen schuilen. Ik graaf poelen voor kikkers en libellen. Het bos laat ik zijn gang gaan.
 
-Mijn doel is een plek waar zoveel mogelijk verschillende planten en dieren zich thuis voelen.
+Mijn doel is een plek met veel inheemse bloemen en een rijk leven van insecten en spinnen. Daar hebben ook kikkers, vogels en andere dieren wat aan.
 
 # Plan text (Dutch, use as is)
 
 # Het plan
 
-## Het doel: zoveel mogelijk soorten leven
-Ik mik niet op één bijzondere plant of een perfect plaatje. Ik wil dat er zoveel mogelijk verschillende planten en dieren kunnen leven. Daarvoor is vooral afwisseling nodig: kort en hoog, nat en droog, open en ruig.
+## Het doel: veel bloemen en insecten
+Ik wil veel inheemse bloemen en een rijk leven van insecten en spinnen: bijen, hommels, vlinders, libellen, sprinkhanen en meer. Daar profiteren ook kikkers, vogels en andere dieren van. Het gaat me niet om een zo lang mogelijke plantenlijst of een perfect plaatje. Belangrijker is dat er het hele seizoen iets bloeit, en dat er afwisseling is: kort en hoog, nat en droog, open en ruig.
 
 ## Maaien met de zeis, stukje voor stukje
 Van half mei tot en met september maai ik de hogere delen van het grasland, elke week een stuk. Zo krijgen bloemen meer licht en blijft er altijd ergens iets staan. Met een zeis kan ik om een mooie plant heen maaien.

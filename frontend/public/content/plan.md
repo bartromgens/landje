@@ -1,10 +1,10 @@
 # Het plan
 
-## Het doel: zoveel mogelijk soorten leven
+## Het doel: veel bloemen en insecten
 
 ![Kort, hoog en ruig bij elkaar](41a8649140ffeff8)
 
-Ik mik niet op één bijzondere plant of een perfect plaatje. Ik wil dat er zoveel mogelijk verschillende planten en dieren kunnen leven. Daarvoor is vooral afwisseling nodig: kort en hoog, nat en droog, open en ruig.
+Ik wil veel inheemse bloemen en een rijk leven van insecten en spinnen: bijen, hommels, vlinders, libellen, sprinkhanen en meer. Daar profiteren ook kikkers, vogels en andere dieren van. Het gaat me niet om een zo lang mogelijke plantenlijst of een perfect plaatje. Belangrijker is dat er het hele seizoen iets bloeit, en dat er afwisseling is: kort en hoog, nat en droog, open en ruig.
 
 ## Maaien met de zeis, stukje voor stukje
 
