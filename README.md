@@ -44,6 +44,22 @@ uv --directory backend run python manage.py import_photos
 
 The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`.
 
+## Adding a logbook entry
+
+Write a Markdown file named after the date in `content/logboek/`, such as `2026-10-30.md`; that name is also the address, `/logboek/2026-10-30`. For a second entry on one day, add a word: `2026-10-30-avond.md`.
+
+```markdown
+# Title
+
+What I did, in a few sentences. An empty line starts a new paragraph.
+
+![](IMG_1234.jpg)
+
+![](IMG_1250.jpg)
+```
+
+The photos are file names from `content-in/photos/`, in the order you want; captions and descriptions come from `photos.toml`. The first photo also shows in the list and in link previews. A photo without a date of its own, such as one saved from Strava, gets the date of the entry. Run `import_photos` as above: it stops when a photo does not exist. The repository is public, so keep drafts in `content-in/`.
+
 ## The plan
 
 The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.

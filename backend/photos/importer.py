@@ -12,10 +12,11 @@ import json
 import re
 import tomllib
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, time
 from pathlib import Path
 from typing import Any
 
+from photos.logbook import LogbookError, LogEntry, read_logbook
 from photos.parcel import Parcel, ParcelError
 from photos.processing import (
     Location,
@@ -49,6 +50,8 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
     files = _photo_files(photos_folder, report)
     settings = _read_settings(source / "photos.toml", files)
     parcel = _read_parcel(source / "parcel.geojson", report)
+    visited = _read_logbook(source / "logboek", {file.name for file in files})
+    visit_dates = {name: entry.date for entry in visited for name in entry.photos}
 
     images: dict[str, bytes] = {}
     largest: dict[str, WebImage] = {}
@@ -68,7 +71,11 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
 
         chosen = settings.get(file.name, {})
         location = _public_location(file.name, photo, chosen, parcel, report)
-        if photo.taken_at is None:
+        taken_at = photo.taken_at
+        if taken_at is None and file.name in visit_dates:
+            # Apps such as Strava remove the date from a photo; the logbook still knows it.
+            taken_at = datetime.combine(visit_dates[file.name], time())
+        if taken_at is None:
             report.warnings.append(f"{file.name}: no date taken")
         largest[photo_id] = photo.images[-1]
         sizes = []
@@ -80,11 +87,11 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
             "id": photo_id,
             "caption": chosen.get("caption", ""),
             "alt": chosen.get("alt", ""),
-            "date": photo.taken_at.date().isoformat() if photo.taken_at else None,
+            "date": taken_at.date().isoformat() if taken_at else None,
             "location": location,
             "images": sizes,
         }
-        entries.append((photo.taken_at or datetime.min, entry))
+        entries.append((taken_at or datetime.min, entry))
         report.photos += 1
         report.on_map += location is not None
 
@@ -92,12 +99,28 @@ def import_photos(photos_folder: Path, source: Path, output: Path) -> Report:
     photos = [entry for _, entry in entries]
     ids = {name: photo_id for photo_id, name in names.items()}
     home = _read_home(source / "home.toml", ids, report)
+    logbook = [
+        {
+            "slug": visit.slug,
+            "date": visit.date.isoformat(),
+            "title": visit.title,
+            "paragraphs": visit.paragraphs,
+            "photos": [ids[name] for name in visit.photos],
+        }
+        for visit in visited
+    ]
     shown = {home["overview"], *home["highlights"]}
     for photo_entry in photos:
         if photo_entry["id"] in shown and not (photo_entry["alt"] or photo_entry["caption"]):
             report.warnings.append(f"{names[photo_entry['id']]}: on home without alt or caption")
     preview = preview_image(largest[home["overview"]]) if home["overview"] else None
+    entry_previews = {
+        f"{entry['slug']}.jpg": preview_image(largest[entry["photos"][0]])
+        for entry in logbook
+        if entry["photos"]
+    }
     report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
+    _write_logbook(output, logbook, entry_previews)
     return report
 
 
@@ -165,6 +188,18 @@ def _read_home(path: Path, ids: dict[str, str], report: Report) -> dict[str, Any
     }
 
 
+def _read_logbook(folder: Path, names: set[str]) -> list[LogEntry]:
+    try:
+        entries = read_logbook(folder)
+    except (LogbookError, UnicodeDecodeError) as error:
+        raise ImportFailed(f"{folder.name}: {error}") from error
+    for entry in entries:
+        for name in entry.photos:
+            if name not in names:
+                raise ImportFailed(f'{entry.slug}.md: there is no photo named "{name}"')
+    return entries
+
+
 def _read_parcel(path: Path, report: Report) -> Parcel | None:
     if not path.is_file():
         report.warnings.append(f"no {path.name}, so no photo locations are published")
@@ -204,8 +239,7 @@ def _write(
     folder.mkdir(parents=True, exist_ok=True)
     for name, data in images.items():
         (folder / name).write_bytes(data)
-    data_file = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
-    (output / "photos.json").write_text(data_file, encoding="utf-8")
+    _write_json(output / "photos.json", content)
     # index.html names this file for link previews.
     if preview:
         (output / "preview.jpg").write_bytes(preview)
@@ -219,3 +253,19 @@ def _write(
     for file in stale:
         file.unlink()
     return len(stale)
+
+
+def _write_logbook(output: Path, entries: list[dict[str, Any]], previews: dict[str, bytes]) -> None:
+    _write_json(output / "logboek.json", {"entries": entries})
+    # Images for link previews, named by api/link_previews.py.
+    folder = output / "logboek"
+    folder.mkdir(exist_ok=True)
+    for name, data in previews.items():
+        (folder / name).write_bytes(data)
+    for file in folder.glob("*.jpg"):
+        if file.name not in previews:
+            file.unlink()
+
+
+def _write_json(path: Path, content: dict[str, Any]) -> None:
+    path.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

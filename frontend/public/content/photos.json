@@ -925,6 +925,78 @@
       ]
     },
     {
+      "id": "2a0b569f64a25166",
+      "caption": "Een hommel op een distel",
+      "alt": "Zwarte hommel met een oranjerood achterlijf op een paarse distelbloem",
+      "date": "2026-10-30",
+      "location": null,
+      "images": [
+        {
+          "file": "2a0b569f64a25166-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "2a0b569f64a25166-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "2a0b569f64a25166-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "4a0af02eee5a308e",
+      "caption": "De populieren in de herfst",
+      "alt": "Hoge populieren met groen en geel blad tegen een blauwe lucht, met hoog gras ervoor",
+      "date": "2026-10-30",
+      "location": null,
+      "images": [
+        {
+          "file": "4a0af02eee5a308e-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "4a0af02eee5a308e-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "4a0af02eee5a308e-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "e33609f8d4128a88",
+      "caption": "Het gras op een hoop",
+      "alt": "Grote hoop droog gras in het grasland, met een rij hoge populieren in herfstkleuren erachter",
+      "date": "2026-10-30",
+      "location": null,
+      "images": [
+        {
+          "file": "e33609f8d4128a88-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "e33609f8d4128a88-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "e33609f8d4128a88-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
       "id": "972a888419460070",
       "caption": "Een poel in de herfst",
       "alt": "Kleine poel met donker water waarin de lucht weerspiegelt, met gras en gevallen blad eromheen",

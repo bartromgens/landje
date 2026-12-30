@@ -2,6 +2,8 @@ import json
 import re
 from pathlib import Path
 
+from photos.logbook import read_logbook
+
 # Photos of amphibians: vulnerable species, so "show on map" is off (docs/brief.md).
 WITHHELD_IDS = {"8e358078a12856c2", "0e873bf42bf45bda", "bb35a9eecdbf09e2"}
 
@@ -28,3 +30,25 @@ def test_every_photo_in_the_plan_exists() -> None:
     used = re.findall(r"!\[.*\]\((.+)\)", plan)
     assert used
     assert {photo["id"] for photo in json.loads(PHOTOS_JSON.read_text())["photos"]} >= set(used)
+
+
+def test_the_committed_logbook_matches_its_source() -> None:
+    entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
+    source = read_logbook(PHOTOS_JSON.parents[3] / "content/logboek")
+    # Run import_photos when this fails.
+    assert [
+        (entry["slug"], entry["date"], entry["title"], entry["paragraphs"], len(entry["photos"]))
+        for entry in entries
+    ] == [
+        (entry.slug, entry.date.isoformat(), entry.title, entry.paragraphs, len(entry.photos))
+        for entry in source
+    ]
+
+
+def test_every_photo_in_the_logbook_exists() -> None:
+    entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
+    ids = {photo["id"] for photo in json.loads(PHOTOS_JSON.read_text())["photos"]}
+    for entry in entries:
+        assert ids >= set(entry["photos"])
+        if entry["photos"]:
+            assert PHOTOS_JSON.with_name("logboek").joinpath(f"{entry['slug']}.jpg").is_file()

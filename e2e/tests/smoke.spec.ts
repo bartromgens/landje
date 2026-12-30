@@ -72,6 +72,35 @@ test('gallery opens for visitors', { tag: '@smoke' }, async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('the logbook opens for visitors, and so does its newest entry', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/');
+  await page.locator('mat-toolbar').getByRole('link', { name: 'Logboek' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Logboek' })).toBeVisible();
+  // Entries, or the message that there are none yet.
+  await expect(page.locator('app-logbook article, app-logbook > p').first()).toBeVisible();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+
+  const link = page.locator('app-logbook article a').first();
+  if (await link.count()) {
+    const title = (await link.textContent())!;
+    await link.click();
+    await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeVisible();
+    await expect(page).toHaveTitle(`${title} · Landje Beesd`);
+
+    // The link preview is in the HTML itself, for apps that run no scripts.
+    const html = await (await page.request.get(page.url())).text();
+    const preview = await page.evaluate((source) => {
+      const served = new DOMParser().parseFromString(source, 'text/html');
+      const content = (name: string) => served.querySelector(`meta[property="og:${name}"]`)?.getAttribute('content');
+      return { title: content('title'), url: content('url'), image: content('image') };
+    }, html);
+    expect(preview.title).toBe(title);
+    expect(new URL(preview.url!).pathname).toBe(new URL(page.url()).pathname);
+    const image = await page.request.get(new URL(preview.image!).pathname);
+    expect(image.headers()['content-type']).toBe('image/jpeg');
+  }
+});
+
 test('status page shows a healthy backend', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/status');
   const health = page.getByTestId('health');
@@ -125,7 +154,7 @@ test('log in and out', { tag: '@smoke' }, async ({ page }) => {
 
 test('fits a 360 px wide phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/', '/plan', '/plan/beheerplan', '/plan/bodem', '/plan/water', '/fotos', '/status', '/login']) {
+  for (const path of ['/', '/plan', '/plan/beheerplan', '/plan/bodem', '/plan/water', '/logboek', '/logboek/2026-10-30', '/fotos', '/status', '/login']) {
     await page.goto(path);
     await expect(page.locator('main h1, main mat-card').first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);

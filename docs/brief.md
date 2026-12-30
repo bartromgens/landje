@@ -22,6 +22,7 @@ All content lives in this repository, not in a database: photos, captions, texts
 
 Each text has one copy, so there is nothing to keep in sync. These are my words: change them only when I ask.
 - Home text: `frontend/src/app/home/home.html`.
+- Log entries: one Markdown file per visit in `content/logboek/`, explained in the README.
 - Plan for visitors: `frontend/public/content/plan.md`.
 - Management plan, soil and water: `beheerplan.md`, `bodem.md` and `water.md` in `docs/`.
 
@@ -35,17 +36,9 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - **Home** (/): one large overview photo with the title, the home text, and a grid of highlight photos, and nothing else besides the navigation. Highlights are flowers, animals, and overviews of the grassland and the forest; I choose them and their order in `content/home.toml`.
 - **"Het plan"** (/plan): the plan in short sections, each with a photo when I supply one. The management plan, soil and water documents are at /plan/beheerplan, /plan/bodem and /plan/water.
 - **"Foto's"** (/fotos): all photos by year and season, with captions and full-screen swiping.
+- **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
 - **Photo import**: the `import_photos` command, explained in the README.
 - **Status** (/status): the health card, not in the navigation.
-
-# Milestone 1: "Logboek" (/logboek)
-What I did on a visit, in a few sentences with a few photos.
-
-1. **Entries.** One Markdown file per entry: date, title, short text, and its photos in order. The photos go through the existing import, so they also appear on "Foto's". The build or a test fails when an entry names a photo that does not exist.
-2. **Pages.** A list, newest first, with the first photo of each entry, and a page per entry with its own address. Log entries don't appear on home.
-3. **Link previews per entry.** Title, description and first photo in the served HTML, escaped.
-
-I supply the texts. You may tidy up my notes, but add nothing I didn't say.
 
 # Milestone 2: "Kaart" (/kaart)
 1. **Aerial photo, parcel outline and photo markers.** Photos with a published location appear as markers, grouped when close together. Tapping one opens the photo. A photo with a location links to its spot on the map. Check the background map's licence and show its attribution.

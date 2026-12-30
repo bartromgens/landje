@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+h1,
+p,
+time {
+  display: block;
+  margin: 0;
+  padding: 16px 16px 0;
+}
+
+h1 {
+  font: var(--mat-sys-headline-large);
+  overflow-wrap: anywhere;
+}
+
+time {
+  padding-top: 4px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+p {
+  font: var(--mat-sys-body-large);
+}
+
+app-photo-grid {
+  display: block;
+  padding-top: 16px;
+}
+
+a {
+  color: var(--mat-sys-primary);
+}

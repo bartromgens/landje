@@ -1,0 +1,25 @@
+<h1>Logboek</h1>
+
+@if (entries(); as entries) {
+  @for (entry of entries; track entry.slug) {
+    <article>
+      @if (photos.find(entry.photos[0]); as photo) {
+        <img
+          [src]="src(photo)"
+          [srcset]="srcset(photo)"
+          sizes="(min-width: 720px) 720px, 100vw"
+          [alt]="alt(photo)"
+          loading="lazy"
+        />
+      }
+      <time [attr.datetime]="entry.date">{{ longDate(entry.date) }}</time>
+      <h2>
+        <a [routerLink]="['/logboek', entry.slug]">{{ entry.title }}</a>
+      </h2>
+    </article>
+  } @empty {
+    <p>Er staat nog niets in het logboek.</p>
+  }
+} @else if (entries() === null) {
+  <p role="alert">Het logboek kon niet worden geladen.</p>
+}

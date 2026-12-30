@@ -1,6 +1,11 @@
-import { ResolveFn, Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
+import { map } from 'rxjs';
 import { Gallery } from './gallery/gallery';
 import { Home } from './home/home';
+import { LogEntry } from './log-entry/log-entry';
+import { Logbook } from './logbook/logbook';
+import { LogbookEntries } from './logbook-entries';
 import { Login } from './login/login';
 import { Plan } from './plan/plan';
 import { Status } from './status/status';
@@ -25,6 +30,15 @@ export const routes: Routes = [
   docPage('plan/water', 'Water en poelen', () =>
     import('../../../docs/water.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),
+  { path: 'logboek', component: Logbook, title: 'Logboek · Landje Beesd' },
+  {
+    path: 'logboek/:slug',
+    component: LogEntry,
+    title: (route: ActivatedRouteSnapshot) =>
+      inject(LogbookEntries)
+        .title(route.params['slug'] as string)
+        .pipe(map((title) => `${title} · Landje Beesd`)),
+  },
   { path: 'fotos', component: Gallery, title: "Foto's · Landje Beesd" },
   // Not linked from the navigation: visitors never need these two.
   { path: 'status', component: Status, title: 'Status · Landje Beesd' },
