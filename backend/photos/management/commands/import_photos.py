@@ -11,17 +11,18 @@ REPOSITORY = Path(settings.BASE_DIR).parent
 
 
 class Command(BaseCommand):
-    help = "Make web images and a data file from the photos in content-in/."
+    help = "Make web images and a data file from the original photos."
 
     def add_arguments(self, parser: ArgumentParser) -> None:
-        parser.add_argument("--source", type=Path, default=REPOSITORY / "content-in")
+        parser.add_argument("--photos", type=Path, default=REPOSITORY / "content-in" / "photos")
+        parser.add_argument("--source", type=Path, default=REPOSITORY / "content")
         parser.add_argument(
             "--output", type=Path, default=REPOSITORY / "frontend" / "public" / "content"
         )
 
     def handle(self, *args: Any, **options: Any) -> None:
         try:
-            report = import_photos(options["source"], options["output"])
+            report = import_photos(options["photos"], options["source"], options["output"])
         except ImportFailed as error:
             raise CommandError(f"{error}. Nothing was changed.") from error
         except OSError as error:

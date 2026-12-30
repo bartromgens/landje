@@ -1,0 +1,172 @@
+# Captions (caption), descriptions for people who cannot see the photo (alt) and map settings.
+# "Soort?" is a guess from the photo, not used on the site. Put the name in the caption if it is right.
+
+["20220722_171151.jpg"]
+# Soort? grote wederik
+caption = "Gele bloemen tussen het riet"
+alt = "Close-up van een plant met trossen gele, stervormige bloemen en donkergroen blad"
+
+["20220722_173037.jpg"]
+# Soort? rups van de sint-jacobsvlinder
+caption = "Een gestreepte rups"
+alt = "Rups met zwarte en oranjegele strepen op een groene stengel"
+
+["20240622_160450.jpg"]
+# Soort? gele plomp
+caption = "Drijvende bladeren op het water"
+alt = "Grote ronde, groene bladeren en een gele bloem op donker water, met gras langs de oever"
+
+["20240622_161345.jpg"]
+# Soort? speerdistel, met een hommel en een zweefvlieg
+caption = "Druk bezoek op een distel"
+alt = "Paarse distelbloem met een hommel en een kleiner, geel met zwart gestreept insect erop"
+
+["20240622_175445.jpg"]
+caption = "Een zee van geel"
+alt = "Brede strook met gele bloemen, daarachter een grote boom, grasland en een rij hoge bomen"
+
+["20240713_144513.jpg"]
+caption = "Bloemen in het hoge gras"
+alt = "Ruig grasland met paarse, gele en witte bloemen onder een bewolkte lucht, met bomen en een huis op de achtergrond"
+
+["20240713_144551.jpg"]
+# Soort? jakobskruiskruid en reukeloze kamille
+caption = "Geel en wit door elkaar"
+alt = "Hoge gele bloemen en witte bloemen met een geel hart in het gras, met een schuurtje erachter"
+
+["20240713_163239.jpg"]
+# Soort? moerasspirea
+caption = "Bloemen in een natte strook"
+alt = "Roomwitte bloempluimen tussen hoog groen, met daarachter een kort weiland en bomen"
+
+["20250502_163749.jpg"]
+caption = "Een populier in het voorjaar"
+alt = "Hoge boom met jong blad in groen grasland, onder een strakblauwe lucht"
+
+["20250502_164453.jpg"]
+caption = "Het grasland in mei"
+alt = "Metalen hek tussen hoog gras en bloemen, met daarachter het grasland en een rij populieren onder een blauwe lucht"
+
+["20250516_155335.jpg"]
+caption = "Het populierenbos in mei"
+alt = "Rijen hoge populieren met fris groen blad, met zonlicht op het gras ervoor"
+
+["20250704_133811.jpg"]
+caption = "Knoopkruid in bloei"
+alt = "Veel paarse bloemen en bruine knoppen van knoopkruid, met bomen op de achtergrond"
+
+["20250711_151945.jpg"]
+# Soort? grote kaardebol
+caption = "Twee hommels op een kaardenbol"
+alt = "Stekelige bloembol met een ring van paarse bloemetjes, met aan elke kant een hommel"
+
+["20250829_141110.jpg"]
+caption = "Het gereedschap hangt klaar"
+alt = "Twee houten zeisstelen hangen met een oranje band aan een dikke boomstam, met ander gereedschap ernaast"
+
+["20250926_134510.jpg"]
+# Soort? kleine watersalamander
+caption = "Een salamander onder een blad"
+alt = "Bruine salamander met donkere vlekjes op de grond, half onder een dor blad"
+show_on_map = false
+
+["20260508_121100.jpg"]
+# Soort? klein geaderd witje
+caption = "Een vlinder op gele bloemen"
+alt = "Witte vlinder met donkere aders op de vleugels, op een gele bloem"
+
+["20260508_124134.jpg"]
+# Soort? fluitenkruid
+caption = "Witte bloemen langs het bos"
+alt = "Witte bloemschermen in het hoge gras, met rijen populieren erachter"
+
+["20260508_134935.jpg"]
+# Soort? kale jonker
+caption = "De eerste distelbloem gaat open"
+alt = "Close-up van een distel met een open paarse bloem en veel dichte knoppen"
+
+["20260516_093741-EDIT.jpg"]
+# Soort? veldzuring
+caption = "Rood in het grasland"
+alt = "Roodbruine planten in groen grasland, met een rij populieren onder een bewolkte lucht"
+
+["20260711_172851.jpg"]
+caption = "Kattenstaart langs de sloot"
+alt = "Hoge paarse bloemen van de kattenstaart langs een smalle sloot, met een weiland en een lange schuur in de verte"
+
+["20260711_202537.jpg"]
+# Soort? reukeloze kamille
+caption = "Witte bloemen in de avondzon"
+alt = "Witte bloemen met een geel hart tussen lang, geel gras in laag zonlicht"
+
+["20260711_203402.jpg"]
+caption = "Avondlicht op de populieren"
+alt = "Hoge populieren in warm avondlicht, met gras en een pluk paarse bloemen ervoor"
+
+["20260719_114625.jpg"]
+caption = "Grasland en bos in juli"
+alt = "Grasland vol uitgebloeide distels met een pluk paarse bloemen, voor een rij hoge populieren"
+
+["20260719_115222.jpg"]
+# Soort? speerdistel
+caption = "Een distel voor het bos"
+alt = "Grote distel met paarse bloemen en veel knoppen in groen gras, met het populierenbos erachter"
+
+["20260719_143157.jpg"]
+caption = "Kattenstaart tussen het hoge gras"
+alt = "Paarse bloemen van de kattenstaart in hoog gras, met pluizige uitgebloeide distels erachter"
+
+["20260719_143912.jpg"]
+caption = "Kort, hoog en ruig bij elkaar"
+alt = "Fris groen gras vooraan, daarachter hogere planten en geel gras, met de bosrand onder witte wolken"
+
+["20260719_145139.jpg"]
+# Soort? jakobskruiskruid
+caption = "Geel in het droge gras"
+alt = "Plant met gele bloemen in droog, kort gras, met distels en roodbruine planten eromheen"
+
+["20260719_145205.jpg"]
+caption = "Bloemen onder een wolkenlucht"
+alt = "Grasland met witte bloemen, paarse distels en distelpluis, onder een blauwe lucht met witte wolken"
+
+["20260906_102247~2.jpg"]
+# Soort? bruin blauwtje.
+caption = "Een vlinder in de ochtendzon"
+alt = "Kleine bruine vlinder met oranje vlekken langs de vleugelrand, op een witte bloem met een geel hart"
+
+["20260906_143907.jpg"]
+# Soort? groene kikker
+caption = "Een kikker in de klei"
+alt = "Groene kikker met een lichte streep over de rug, half verscholen tussen brokken grijze klei"
+show_on_map = false
+
+["20260918_142203.jpg"]
+# Soort? groene kikkers
+caption = "Vier kikkers in het water"
+alt = "Vier groene kikkers in ondiep water tussen dunne stengels, een ervan zit op de kant"
+show_on_map = false
+
+["20260918_142720.jpg"]
+caption = "Het grasland in september"
+alt = "Ruig grasland met bruine, uitgebloeide planten en graspollen, met bomen en een huis in de verte"
+
+["20261030_121316.jpg"]
+caption = "Een poel in de herfst"
+alt = "Kleine poel met donker water waarin de lucht weerspiegelt, met gras en gevallen blad eromheen"
+
+["20261030_154422.jpg"]
+caption = "Herfstkleuren rond het grasland"
+alt = "Grasland met een klein stuk water en hopen aarde in laag zonlicht, met oranje bomen en een huis in de verte"
+
+["DSCF0013.JPG"]
+# Soort? A bird, maybe an owl.
+caption = "Nachtelijk bezoek voor de wildcamera"
+alt = "Zwart-witfoto in het donker: de bewogen vleugels van een vogel vlak voor de camera, boven het gras"
+
+["DSCF0019.JPG"]
+caption = "Een ree in het bos"
+alt = "Ree met de kop omlaag in het gras, met rijen populieren erachter"
+
+["image-6e91da7e-a378-4a57-b240-cd1b78a68a798842998887897683659.jpg"]
+caption = "Kattenstaart in bloei"
+alt = "Hoge paarse bloemen van de kattenstaart in een ruig veld, met een grote boom erachter"
