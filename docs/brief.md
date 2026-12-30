@@ -17,7 +17,7 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 # Where the content lives
 All content lives in this repository, not in a database: photos, captions, texts, log entries and shapes. I am the only author, and Git gives history and a backup.
 - I put original photos in `content-in/photos/` (gitignored). The photo captions and settings, the home page selection and the parcel outline are in `content/`, which is committed. A command turns both into the web images and data files that are committed.
-- The repository is public, branches and PRs included. Drafts, original photos and raw GPX tracks stay in `content-in/` and are never committed.
+- The repository is public, branches and PRs included. Drafts and original photos stay in `content-in/` and are never committed.
 - Changing the size or quality of the web images rewrites all of them and makes the repository grow for good, so do that rarely.
 
 Each text has one copy, so there is nothing to keep in sync. These are my words: change them only when I ask.
@@ -31,13 +31,13 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - The resized web images themselves contain no metadata; the site uses the stored data.
 - Publish a location only if it is inside the parcel outline. Otherwise keep the photo, leave out the location and warn me. Without an outline, publish no locations.
 - Each photo has a "show on map" setting, on by default. I turn it off for the heikikker (moor frog) and other vulnerable species. When it is off, the location is in no public file or API response.
-- A GPX track is only published as a heatmap: squares of 4 metres inside the parcel outline, in five shades. Never the track itself, the route, times of day or how long I was somewhere. Heart rate and other body data in a GPX are never used or stored.
+- GPX tracks of my work on the land may be public, with their route and times of day, in the repository and on the site. Leave out any part outside the parcel outline, such as the way there. Heart rate and other body data in a GPX are never used, committed or published.
 
 # What exists
 - **Home** (/): one large overview photo with the title, the home text, and a grid of highlight photos, and nothing else besides the navigation. Highlights are flowers, animals, and overviews of the grassland and the forest; I choose them and their order in `content/home.toml`.
 - **"Het plan"** (/plan): the plan in short sections, each with a photo when I supply one. The management plan, soil and water documents are at /plan/beheerplan, /plan/bodem and /plan/water.
 - **"Foto's"** (/fotos): all photos by year and season, with captions and full-screen swiping.
-- **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry can have a small heatmap of where I worked, made from my GPX track. Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
+- **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry can have a small heatmap of where I worked, made from my GPX track: squares of 4 metres in five shades. Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
 - **Photo import**: the `import_photos` command, explained in the README.
 - **Status** (/status): the health card, not in the navigation.
 
@@ -51,7 +51,6 @@ Species cards with photo, Dutch and scientific name, and why it is special here.
 # Milestone 4: mowing map. Don't build yet, but don't block it
 - I supply GPX tracks of areas I scythed. They become polygons that I check and can correct before publishing.
 - Visitors pick a year, play through the season, see areas coloured by month, and see how often each spot was mowed.
-- Never expose raw tracks or times of day.
 - Still open: whether tracks follow the edge of an area or the mowing itself, and whether this needs a database. Ask me for sample files first.
 
 # Later, only if I ask
