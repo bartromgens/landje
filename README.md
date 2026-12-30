@@ -48,6 +48,10 @@ The web images contain no metadata. A location is only published when it is insi
 
 The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.
 
+## The documents
+
+`/plan/beheerplan`, `/plan/bodem` and `/plan/water` show the files in `docs/` themselves: edit the Markdown and the page follows with the next deploy. Paragraphs written as `[BART: ...]` are open questions and stay off the page. A new document needs a route in `frontend/src/app/app.routes.ts` and its name in the `Dockerfile`.
+
 ## Checks
 
 ```bash

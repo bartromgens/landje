@@ -38,7 +38,7 @@ Content lives in the repo. I put source material in `content-in/` (gitignored): 
 3. **"Het plan"** (/plan).
    - The plan text, from a Markdown file, in short sections, each with a photo when I supply one.
    - The sections on mowing, wet parts, ponds and forest link to that zone on "Kaart" once it exists.
-   - Show docs/beheerplan.md at /plan/beheerplan with a table of contents and tables that work on a phone, linked at the bottom of /plan.
+   - Show docs/beheerplan.md at /plan/beheerplan, and the soil and water documents it links to at /plan/bodem and /plan/water, with a table of contents and tables that work on a phone, linked at the bottom of /plan.
 4. **"Kaart"** (/kaart).
    - Aerial photo with zones and ponds from GeoJSON. Tapping one shows its name, a photo and a short text.
    - Photos with a location appear as markers, grouped when close together. Tapping one opens the photo.

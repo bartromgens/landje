@@ -1,12 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
 import { parsePlan } from './sections';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-plan',
   styleUrl: './plan.scss',
   templateUrl: './plan.html',

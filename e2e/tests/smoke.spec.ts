@@ -17,6 +17,23 @@ test('the plan opens from the menu', { tag: '@smoke' }, async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('the management plan opens from the plan, and its links work', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/plan');
+  await page.getByRole('link', { name: 'Lees het hele beheerplan' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /^Beheerplan/ })).toBeVisible();
+  await expect(page.getByRole('table').first()).toBeVisible();
+  await expect(page.getByText('[BART:')).toHaveCount(0);
+
+  const contents = page.getByRole('navigation', { name: 'Inhoud' });
+  await contents.getByRole('link').last().click();
+  await expect(page.getByRole('heading', { level: 2 }).last()).toBeInViewport();
+
+  await page.locator('app-doc-page a[href="/plan/water"]').first().click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Water en poelen' })).toBeInViewport();
+  await page.goto('/plan/bodem');
+  await expect(page.getByRole('heading', { level: 1, name: 'Bodem' })).toBeVisible();
+});
+
 test('gallery opens for visitors', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/fotos');
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
@@ -73,7 +90,7 @@ test('log in and out', { tag: '@smoke' }, async ({ page }) => {
 
 test('fits a 360 px wide phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/', '/plan', '/fotos', '/status', '/login']) {
+  for (const path of ['/', '/plan', '/plan/beheerplan', '/plan/bodem', '/plan/water', '/fotos', '/status', '/login']) {
     await page.goto(path);
     await expect(page.locator('main h1, main mat-card').first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);

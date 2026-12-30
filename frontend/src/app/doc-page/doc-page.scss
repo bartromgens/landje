@@ -1,0 +1,89 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  font: var(--mat-sys-body-large);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  padding-top: 16px;
+  font: var(--mat-sys-headline-large);
+}
+
+h2 {
+  padding-top: 40px;
+  font: var(--mat-sys-headline-small);
+}
+
+h3 {
+  padding-top: 24px;
+  font: var(--mat-sys-title-large);
+}
+
+h2:focus,
+h3:focus {
+  outline: none;
+}
+
+a,
+.text ::ng-deep a {
+  color: var(--mat-sys-primary);
+}
+
+nav ul {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: block;
+  padding: 6px 0;
+}
+
+// The text is HTML made from Markdown, which component styles do not reach by themselves.
+.text ::ng-deep {
+  p,
+  ul,
+  ol {
+    margin: 12px 0 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 24px;
+  }
+
+  li {
+    margin-top: 4px;
+  }
+
+  .table {
+    margin-top: 16px;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font: var(--mat-sys-body-medium);
+  }
+
+  th,
+  td {
+    min-width: 88px;
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+    text-align: left;
+    vertical-align: top;
+  }
+}
