@@ -8,8 +8,7 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 - Pictures first: a page should work for someone who only looks at the photos.
 - Visitor pages and their API endpoints are public and read-only. Only I log in, via Django admin. No login link in the navigation.
 - `noindex` for now.
-- Never invent facts, texts, species, dates or shapes. Ask me, or leave the part out and list it in the PR. I am a valid source: "Source: Bart" in the PR description is enough for a fact I gave, and that fact may be added to this brief.
-- Nothing about neighbours, and no recognisable people without their consent.
+- Never invent facts, texts, species, dates or shapes. Ask me, or leave the part out and list it in the PR.- Nothing about neighbours, and no recognisable people without their consent.
 - Usable at 360 px wide and by keyboard, with alt text on images.
 - No PostGIS: store shapes as GeoJSON.
 - Every visitor page gets a logged-out smoke test that also passes when there is no content.
