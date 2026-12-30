@@ -85,7 +85,7 @@ Van half mei tot en met september maai ik de hogere delen van het grasland, elke
 In de lage, natte stroken maai ik niet. Daar groeien moerasspirea, valeriaan en kattenstaart, en vinden dieren beschutting.
 
 ## Poelen graven
-In de lage delen graaf ik poelen, met diepe en ondiepe stukken. Inmiddels zijn er vier. In een droge zomer is het diepste deel een toevluchtsoord voor kikkers en andere waterdieren.
+In de lage delen graaf ik poelen, met diepe en ondiepe stukken. In een droge zomer is het diepste deel een toevluchtsoord voor kikkers en andere waterdieren.
 
 ## Hopen laten liggen
 Van het gemaaide gras maak ik grote hopen. Dat ziet er rommelig uit, maar in 2026 zat er een nest boomhommels in.

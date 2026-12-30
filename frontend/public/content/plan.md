@@ -22,7 +22,7 @@ In de lage, natte stroken maai ik niet. Daar groeien moerasspirea, valeriaan en 
 
 ![Een poel in de herfst](972a888419460070)
 
-In de lage delen graaf ik poelen, met diepe en ondiepe stukken. Inmiddels zijn er vier. In een droge zomer is het diepste deel een toevluchtsoord voor kikkers en andere waterdieren.
+In de lage delen graaf ik poelen, met diepe en ondiepe stukken. In een droge zomer is het diepste deel een toevluchtsoord voor kikkers en andere waterdieren.
 
 ## Hopen laten liggen
 
