@@ -59,7 +59,7 @@ test('home with photos fits a 360 px wide phone', async ({ page }) => {
 test('the gallery shows all photos, starting at the top', async ({ page }) => {
   await page.getByTestId('highlights').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('link', { name: "Foto's" }).click();
+  await page.getByRole('menuitem', { name: "Foto's" }).click();
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeInViewport();
   await expect(page.locator('app-photo-grid').getByRole('button')).toHaveCount(3);
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -67,13 +67,13 @@ test('the gallery shows all photos, starting at the top', async ({ page }) => {
 });
 
 test('going back returns to the same spot, and forward too', async ({ page }) => {
-  const content = page.locator('mat-sidenav-content');
+  const content = page.locator('main');
   const scrollTop = () => content.evaluate((element) => element.scrollTop);
   await page.getByTestId('highlights').scrollIntoViewIfNeeded();
   const before = await scrollTop();
   expect(before).toBeGreaterThan(100);
   await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('link', { name: "Foto's" }).click();
+  await page.getByRole('menuitem', { name: "Foto's" }).click();
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
   await expect.poll(scrollTop).toBe(0);
   await page.goBack();
