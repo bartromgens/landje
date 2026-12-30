@@ -8,12 +8,42 @@ test('home shows the title and text', { tag: '@smoke' }, async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
-test('the plan opens from the menu', { tag: '@smoke' }, async ({ page }) => {
+test('the toolbar leads to each page, shows the current one, and leads home', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('link', { name: 'Het plan' }).click();
+  const toolbar = page.locator('mat-toolbar');
+  const plan = toolbar.getByRole('link', { name: 'Het plan' });
+  const gallery = toolbar.getByRole('link', { name: "Foto's" });
+  await expect(toolbar.getByRole('button', { name: 'Menu' })).toBeHidden();
+  await expect(toolbar.locator('[aria-current]')).toHaveCount(0);
+
+  await gallery.click();
+  await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
+  await expect(gallery).toHaveAttribute('aria-current', 'page');
+  await expect(plan).not.toHaveAttribute('aria-current');
+
+  // A page below the plan still belongs to the plan.
+  await page.goto('/plan/water');
+  await expect(plan).toHaveAttribute('aria-current', 'page');
+
+  await toolbar.getByRole('link', { name: 'Landje Beesd' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Landje Beesd' })).toBeVisible();
+  await expect(page).toHaveURL('/');
+});
+
+test('the plan opens from the menu on a phone', { tag: '@smoke' }, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await expect(page.locator('mat-toolbar').getByRole('link', { name: 'Het plan' })).toBeHidden();
+  const menu = page.getByRole('button', { name: 'Menu' });
+  await menu.click();
+  await page.getByRole('menuitem', { name: 'Het plan' }).click();
+  await expect(page.getByRole('menu')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1, name: 'Het plan' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: 'Poelen graven' })).toBeVisible();
+  await menu.click();
+  await expect(page.getByRole('menuitem', { name: 'Het plan' })).toHaveAttribute('aria-current', 'page');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
@@ -52,8 +82,7 @@ test('status page shows a healthy backend', { tag: '@smoke' }, async ({ page }) 
 test('visitors get no login link, and search engines no index', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Het plan' })).toBeVisible();
   await expect(page.locator('a[href*="login"]')).toHaveCount(0);
 });
 
@@ -83,6 +112,12 @@ test('log in and out', { tag: '@smoke' }, async ({ page }) => {
   await page.getByLabel('Wachtwoord').fill(password);
   await page.getByRole('button', { name: 'Inloggen' }).click();
   await expect(page.getByTestId('user')).toHaveText(username);
+
+  // The toolbar also fits a phone when logged in.
+  await page.setViewportSize({ width: 360, height: 740 });
+  await expect(page.getByRole('button', { name: 'Uitloggen' })).toBeInViewport({ ratio: 1 });
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(360);
 
   await page.getByRole('button', { name: 'Uitloggen' }).click();
   await expect(page.getByTestId('user')).toHaveCount(0);

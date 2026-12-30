@@ -1,53 +1,45 @@
 <mat-toolbar>
-  <button matIconButton type="button" aria-label="Menu" (click)="menu.toggle()">
+  <button
+    matIconButton
+    class="menu-button"
+    type="button"
+    aria-label="Menu"
+    [matMenuTriggerFor]="menu"
+  >
     <mat-icon>menu</mat-icon>
   </button>
-  <span>Landje Beesd</span>
+  <mat-menu #menu="matMenu">
+    @for (item of navigation; track item.path) {
+      <a
+        mat-menu-item
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >{{ item.label }}</a
+      >
+    }
+  </mat-menu>
+  <a class="brand" routerLink="/">
+    <img src="favicon.svg" alt="" width="32" height="32" />
+    Landje Beesd
+  </a>
+  <nav aria-label="Hoofdmenu">
+    @for (item of navigation; track item.path) {
+      <a
+        matButton
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >{{ item.label }}</a
+      >
+    }
+  </nav>
   <span class="spacer"></span>
   @if (auth.user(); as user) {
     <span class="user" data-testid="user">{{ user.username }}</span>
     <button matButton type="button" (click)="logout()">Uitloggen</button>
   }
 </mat-toolbar>
-<mat-sidenav-container>
-  <mat-sidenav #menu mode="over">
-    <mat-nav-list>
-      <a
-        mat-list-item
-        routerLink="/"
-        routerLinkActive
-        #home="routerLinkActive"
-        [routerLinkActiveOptions]="{ exact: true }"
-        [activated]="home.isActive"
-        ariaCurrentWhenActive="page"
-        (click)="menu.close()"
-        >Home</a
-      >
-      <a
-        mat-list-item
-        routerLink="/plan"
-        routerLinkActive
-        #plan="routerLinkActive"
-        [activated]="plan.isActive"
-        ariaCurrentWhenActive="page"
-        (click)="menu.close()"
-        >Het plan</a
-      >
-      <a
-        mat-list-item
-        routerLink="/fotos"
-        routerLinkActive
-        #gallery="routerLinkActive"
-        [activated]="gallery.isActive"
-        ariaCurrentWhenActive="page"
-        (click)="menu.close()"
-        >Foto's</a
-      >
-    </mat-nav-list>
-  </mat-sidenav>
-  <mat-sidenav-content>
-    <main>
-      <router-outlet />
-    </main>
-  </mat-sidenav-content>
-</mat-sidenav-container>
+<main #page>
+  <router-outlet />
+</main>

@@ -1,4 +1,4 @@
-import { afterNextRender, Component, inject, Injector, viewChild } from '@angular/core';
+import { afterNextRender, Component, ElementRef, inject, Injector, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   NavigationEnd,
@@ -10,8 +10,7 @@ import {
 } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
-import { MatSidenavContent, MatSidenavModule } from '@angular/material/sidenav';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Auth } from './auth';
 
@@ -22,8 +21,7 @@ import { Auth } from './auth';
     RouterLinkActive,
     MatButtonModule,
     MatIconModule,
-    MatListModule,
-    MatSidenavModule,
+    MatMenuModule,
     MatToolbarModule,
   ],
   selector: 'app-root',
@@ -31,9 +29,14 @@ import { Auth } from './auth';
   templateUrl: './app.html',
 })
 export class App {
+  /** The pages in the toolbar, and in the menu on phones. */
+  protected readonly navigation = [
+    { path: '/plan', label: 'Het plan' },
+    { path: '/fotos', label: "Foto's" },
+  ];
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);
-  private readonly page = viewChild(MatSidenavContent);
+  private readonly page = viewChild<ElementRef<HTMLElement>>('page');
 
   /** Where each visited page was scrolled to, by navigation ID. */
   private readonly positions = new Map<number, number>();
@@ -41,7 +44,7 @@ export class App {
   private target = 0;
 
   constructor() {
-    // The page scrolls inside the sidenav, so the router cannot manage the position itself:
+    // The page scrolls inside <main>, so the router cannot manage the position itself:
     // a new page starts at the top, and going back returns to where the visitor was.
     const injector = inject(Injector);
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
@@ -64,7 +67,7 @@ export class App {
   }
 
   private scrollElement(): HTMLElement | undefined {
-    return this.page()?.getElementRef().nativeElement;
+    return this.page()?.nativeElement;
   }
 
   protected async logout(): Promise<void> {

@@ -1,5 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { App } from './app';
 import { Auth } from './auth';
 import { settle, testProviders } from './testing';
@@ -15,6 +16,21 @@ describe('App', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('a[href*="login"]')).toBeNull();
     expect(element.querySelector('[data-testid="user"]')).toBeNull();
+  });
+
+  it('links the brand to home, and highlights the current page', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('.brand')?.getAttribute('href')).toBe('/');
+    expect(element.querySelector('[aria-current]')).toBeNull();
+
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: '**', children: [] }]);
+    await router.navigateByUrl('/plan/water');
+    await fixture.whenStable();
+    const current = Array.from(element.querySelectorAll('nav [aria-current="page"]'));
+    expect(current.map((link) => link.textContent.trim())).toEqual(['Het plan']);
   });
 
   it('shows the username when logged in, and logs out', async () => {
