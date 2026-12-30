@@ -38,7 +38,12 @@ describe('App', () => {
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
     const links = Array.from(element.querySelectorAll('nav a'));
-    expect(links.map((link) => link.textContent.trim())).toEqual(['Het plan', "Foto's", 'Logboek']);
+    expect(links.map((link) => link.textContent.trim())).toEqual([
+      'Het plan',
+      "Foto's",
+      'Logboek',
+      'Wie woont hier',
+    ]);
   });
 
   it('shows the username when logged in, and logs out', async () => {

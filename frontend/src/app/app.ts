@@ -34,6 +34,7 @@ export class App {
     { path: '/plan', label: 'Het plan' },
     { path: '/fotos', label: "Foto's" },
     { path: '/logboek', label: 'Logboek' },
+    { path: '/bewoners', label: 'Wie woont hier' },
   ];
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);

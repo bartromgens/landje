@@ -8,6 +8,7 @@ import { Logbook } from './logbook/logbook';
 import { LogbookEntries } from './logbook-entries';
 import { Login } from './login/login';
 import { Plan } from './plan/plan';
+import { Residents } from './residents/residents';
 import { Status } from './status/status';
 
 /** A page for a document in `docs/`. The page and the text load only when someone opens it. */
@@ -40,6 +41,7 @@ export const routes: Routes = [
         .pipe(map((title) => `${title} · Landje Beesd`)),
   },
   { path: 'fotos', component: Gallery, title: "Foto's · Landje Beesd" },
+  { path: 'bewoners', component: Residents, title: 'Wie woont hier · Landje Beesd' },
   // Not linked from the navigation: visitors never need these two.
   { path: 'status', component: Status, title: 'Status · Landje Beesd' },
   { path: 'login', component: Login, title: 'Inloggen · Landje Beesd' },
