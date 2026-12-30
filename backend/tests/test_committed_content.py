@@ -62,3 +62,12 @@ def test_every_photo_in_the_logbook_exists() -> None:
         assert ids >= set(entry["photos"])
         if entry["photos"]:
             assert PHOTOS_JSON.with_name("logboek").joinpath(f"{entry['slug']}.jpg").is_file()
+
+
+def test_the_committed_work_maps_hold_nothing_but_squares() -> None:
+    entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
+    for work_map in [entry["map"] for entry in entries if entry["map"]]:
+        assert work_map.keys() == {"width", "height", "outlines", "cell", "cells"}
+        # Sorted by place, so the order says nothing about the route.
+        assert work_map["cells"] == sorted(work_map["cells"])
+        assert all(1 <= level <= 5 for _, _, level in work_map["cells"])

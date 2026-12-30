@@ -29,6 +29,10 @@ class Parcel:
             raise ParcelError("the outline contains no polygon")
         return cls(polygons)
 
+    @property
+    def outlines(self) -> list[Ring]:
+        return [outer for outer, *_ in self._polygons]
+
     def contains(self, location: Location) -> bool:
         return any(
             _in_ring(location, outer) and not any(_in_ring(location, hole) for hole in holes)

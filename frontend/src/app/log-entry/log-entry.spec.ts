@@ -13,6 +13,7 @@ const entry = {
   title: 'Gras geharkt',
   paragraphs: ['Eén.', '<b>Twee</b>.'],
   photos: ['b', 'gone', 'a'],
+  map: null as object | null,
 };
 
 describe('LogEntry', () => {
@@ -45,6 +46,16 @@ describe('LogEntry', () => {
     const alts = Array.from(element.querySelectorAll('img'), (img) => img.getAttribute('alt'));
     expect(alts).toEqual(['Bijschrift b', 'Bijschrift a']);
     expect(element.querySelector('a[href="/logboek"]')).not.toBeNull();
+  });
+
+  it('shows a map only when the entry has one', async () => {
+    const map = { width: 4, height: 4, outlines: [], cell: 4, cells: [[0, 0, 5]] };
+    const other = { ...entry, slug: '2026-05-01', map };
+    const element = await open('/logboek/2026-10-30', { entries: [entry, other] });
+    expect(element.querySelector('app-work-map')).toBeNull();
+    TestBed.resetTestingModule();
+    const mapped = await open('/logboek/2026-05-01', { entries: [entry, other] });
+    expect(mapped.querySelectorAll('app-work-map rect')).toHaveLength(1);
   });
 
   it('says so when the entry does not exist', async () => {

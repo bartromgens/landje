@@ -1,0 +1,23 @@
+<figure>
+  <svg
+    [attr.viewBox]="viewBox()"
+    role="img"
+    aria-label="Kaartje van het land, met vlakken op de plekken waar ik aan het werk was"
+  >
+    @for (outline of outlines(); track $index) {
+      <polygon [attr.points]="outline" />
+    }
+    @for (cell of map().cells; track $index) {
+      <rect
+        [attr.x]="cell[0] * map().cell"
+        [attr.y]="cell[1] * map().cell"
+        [attr.width]="map().cell"
+        [attr.height]="map().cell"
+        [attr.fill-opacity]="cell[2] / 5"
+      />
+    }
+  </svg>
+  <figcaption>
+    Waar ik aan het werk was: hoe donkerder, hoe langer. Het noorden is boven.
+  </figcaption>
+</figure>

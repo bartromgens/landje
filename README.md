@@ -60,6 +60,8 @@ What I did, in a few sentences. An empty line starts a new paragraph.
 
 The photos are file names from `content-in/photos/`, in the order you want; captions and descriptions come from `photos.toml`. The first photo also shows in the list and in link previews. A photo without a date of its own, such as one saved from Strava, gets the date of the entry. Run `import_photos` as above: it stops when a photo does not exist. The repository is public, so keep drafts in `content-in/`.
 
+To show where you worked, put the GPX track of the visit in `content-in/tracks/` and add `![](2026-10-30_raking.gpx)` to the entry. The site then shows a small map with darker squares where you were longest. Only the squares inside the outline of the land are published, never the track or its times. The import uses only positions and times, but a GPX can also hold your heart rate: remove that before you share the file with anyone.
+
 ## The plan
 
 The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.

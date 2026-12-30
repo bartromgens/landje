@@ -1,7 +1,7 @@
 """Import the original photos into the web images and data file that the site serves.
 
-The settings in `content/` are committed. The photos in `content-in/photos/` are not: they
-contain exact locations.
+The settings in `content/` are committed. The photos in `content-in/photos/` and the GPS
+tracks in `content-in/tracks/` are not: they contain exact locations and times.
 
 Everything written here is public. Anything that could publish a location by mistake, such
 as a typo in a file name or setting, stops the import before a file is written.
@@ -26,6 +26,7 @@ from photos.processing import (
     preview_image,
     process_photo,
 )
+from photos.work_map import TrackError, work_map
 
 PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 SETTINGS: dict[str, type] = {"caption": str, "alt": str, "show_on_map": bool}
@@ -47,7 +48,12 @@ class Report:
 
 
 def import_photos(
-    photos_folder: Path, source: Path, output: Path, *, convert_all: bool = False
+    photos_folder: Path,
+    tracks_folder: Path,
+    source: Path,
+    output: Path,
+    *,
+    convert_all: bool = False,
 ) -> Report:
     """Convert the new photos, or all of them, and write the data of every photo again."""
     report = Report()
@@ -55,6 +61,7 @@ def import_photos(
     settings = _read_settings(source / "photos.toml", files)
     parcel = _read_parcel(source / "parcel.geojson", report)
     visited = _read_logbook(source / "logboek", {file.name for file in files})
+    maps = {entry.slug: _work_map(entry, tracks_folder, parcel) for entry in visited}
     visit_dates = {name: entry.date for entry in visited for name in entry.photos}
 
     converted = {} if convert_all else _converted_images(output)
@@ -105,13 +112,14 @@ def import_photos(
     photos = [entry for _, entry in entries]
     ids = {name: photo_id for photo_id, name in names.items()}
     home = _read_home(source / "home.toml", ids, report)
-    logbook = [
+    logbook: list[dict[str, Any]] = [
         {
             "slug": visit.slug,
             "date": visit.date.isoformat(),
             "title": visit.title,
             "paragraphs": visit.paragraphs,
             "photos": [ids[name] for name in visit.photos],
+            "map": maps[visit.slug],
         }
         for visit in visited
     ]
@@ -219,6 +227,20 @@ def _read_logbook(folder: Path, names: set[str]) -> list[LogEntry]:
             if name not in names:
                 raise ImportFailed(f'{entry.slug}.md: there is no photo named "{name}"')
     return entries
+
+
+def _work_map(entry: LogEntry, folder: Path, parcel: Parcel | None) -> dict[str, Any] | None:
+    if entry.track is None:
+        return None
+    file = folder / entry.track
+    if not file.is_file():
+        raise ImportFailed(f'{entry.slug}.md: there is no track named "{entry.track}"')
+    if parcel is None:
+        raise ImportFailed(f"{entry.slug}.md: a track needs the outline in parcel.geojson")
+    try:
+        return work_map(file.read_bytes(), parcel)
+    except TrackError as error:
+        raise ImportFailed(f"{entry.track}: {error}") from error
 
 
 def _read_parcel(path: Path, report: Report) -> Parcel | None:

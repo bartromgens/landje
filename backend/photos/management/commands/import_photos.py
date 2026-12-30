@@ -15,6 +15,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser: ArgumentParser) -> None:
         parser.add_argument("--photos", type=Path, default=REPOSITORY / "content-in" / "photos")
+        parser.add_argument("--tracks", type=Path, default=REPOSITORY / "content-in" / "tracks")
         parser.add_argument("--source", type=Path, default=REPOSITORY / "content")
         parser.add_argument(
             "--output", type=Path, default=REPOSITORY / "frontend" / "public" / "content"
@@ -29,6 +30,7 @@ class Command(BaseCommand):
         try:
             report = import_photos(
                 options["photos"],
+                options["tracks"],
                 options["source"],
                 options["output"],
                 convert_all=options["all"],
