@@ -12,9 +12,39 @@ p {
 }
 
 h1 {
+  padding-top: 32px;
   font: var(--mat-sys-headline-large);
 }
 
 h2 {
-  font: var(--mat-sys-title-large);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 32px;
+  font: var(--mat-sys-headline-small);
+
+  // A small leaf in the colour of the season.
+  &::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 2px 12px;
+    background: var(--season, var(--mat-sys-outline));
+  }
+
+  &[data-season='Lente'] {
+    --season: #86b93b;
+  }
+
+  &[data-season='Zomer'] {
+    --season: var(--sun);
+  }
+
+  &[data-season='Herfst'] {
+    --season: #c4541a;
+  }
+
+  &[data-season='Winter'] {
+    --season: #6d93a8;
+  }
 }

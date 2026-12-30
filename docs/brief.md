@@ -34,7 +34,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - GPX tracks of my work on the land may be public, with their route and times of day, in the repository and on the site. Leave out any part outside the parcel outline, such as the way there. Heart rate and other body data in a GPX are never used, committed or published.
 
 # What exists
-- **Home** (/): one large overview photo with the title, the home text, and a grid of highlight photos, and nothing else besides the navigation. Highlights are flowers, animals, and overviews of the grassland and the forest; I choose them and their order in `content/home.toml`.
+- **Home** (/): one large overview photo with the title, the home text, and a grid of highlight photos, and nothing else besides the navigation and the drawn meadow at the bottom of every page. Highlights are flowers, animals, and overviews of the grassland and the forest; I choose them and their order in `content/home.toml`.
 - **"Het plan"** (/plan): the plan in short sections, each with a photo when I supply one. The management plan, soil and water documents are at /plan/beheerplan, /plan/bodem and /plan/water.
 - **"Foto's"** (/fotos): all photos by year and season, with captions and full-screen swiping.
 - **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry can have a small heatmap of where I worked, made from my GPX track: squares of 4 metres in five shades. Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.

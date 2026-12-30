@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  margin-top: 48px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  min-height: 130px;
+  border-bottom: 24px solid var(--forest);
+}
+
+.far {
+  fill: #d5e3c8;
+}
+
+.middle {
+  fill: #7fa56f;
+}
+
+.near {
+  fill: var(--forest);
+}
+
+.stem {
+  fill: none;
+  stroke: #3f7049;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.leaf {
+  fill: #3f7049;
+}
+
+.purple {
+  fill: var(--flower);
+}
+
+.violet {
+  fill: #b455b8;
+}
+
+.white {
+  fill: #fff;
+}
+
+.yellow {
+  fill: var(--sun);
+}
+
+.brown {
+  fill: #94705a;
+}

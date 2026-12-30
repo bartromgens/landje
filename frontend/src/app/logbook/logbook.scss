@@ -12,12 +12,18 @@ p {
 }
 
 h1 {
+  padding-top: 32px;
   font: var(--mat-sys-headline-large);
 }
 
 article {
   position: relative;
-  margin-top: 24px;
+  margin: 24px 16px 0;
+  padding-bottom: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--corner);
 
   &:focus-within {
     outline: 3px solid var(--mat-sys-primary);
@@ -46,7 +52,7 @@ h2 {
 }
 
 a {
-  color: var(--mat-sys-primary);
+  color: var(--flower);
   outline: none;
 
   // The whole entry can be tapped, while screen readers hear one short link.
