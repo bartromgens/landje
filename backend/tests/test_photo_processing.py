@@ -70,11 +70,11 @@ def test_web_images_contain_no_metadata(source: bytes) -> None:
 
 def test_resizes_without_enlarging() -> None:
     sizes = [(i.width, i.height) for i in process_photo(make_photo(size=(1000, 500))).images]
-    assert sizes == [(480, 240), (960, 480), (1000, 500)]
+    assert sizes == [(480, 240), (640, 320), (960, 480), (1000, 500)]
     sizes = [(i.width, i.height) for i in process_photo(make_photo(size=(4000, 3000))).images]
-    assert sizes == [(480, 360), (960, 720), (1920, 1440)]
+    assert sizes == [(480, 360), (640, 480), (960, 720), (1920, 1440)]
     sizes = [(i.width, i.height) for i in process_photo(make_photo(size=(3000, 4000))).images]
-    assert sizes == [(480, 640), (960, 1280), (1440, 1920)]
+    assert sizes == [(480, 640), (640, 853), (960, 1280), (1440, 1920)]
     sizes = [(i.width, i.height) for i in process_photo(make_photo(size=(300, 200))).images]
     assert sizes == [(300, 200)]
 
