@@ -121,7 +121,6 @@ describe('Home', () => {
       ["Foto's", '/fotos'],
       ['Logboek', '/logboek'],
       ['Het plan', '/plan'],
-      ['Wie woont hier', '/bewoners'],
     ]);
     expect(pills[0].classList).toContain('filled');
     expect(pills[1].classList).not.toContain('filled');

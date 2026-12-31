@@ -28,7 +28,6 @@ export class Home {
     { path: '/fotos', label: "Foto's" },
     { path: '/logboek', label: 'Logboek' },
     { path: '/plan', label: 'Het plan' },
-    { path: '/bewoners', label: 'Wie woont hier' },
   ];
 
   private readonly wide = toSignal(
