@@ -45,7 +45,7 @@ section {
     align-items: center;
     padding-top: 48px;
 
-    &:nth-of-type(even) img {
+    &:nth-of-type(even) .frame {
       order: 1;
     }
 
@@ -58,10 +58,6 @@ section {
   }
 }
 
-img {
-  display: block;
-  width: 100%;
+.frame {
   aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--corner);
 }

@@ -10,6 +10,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from api.link_previews import entry_page
+from api.preload import home_page
 from api.serializers import (
     ClientConfigSerializer,
     LoginSerializer,
@@ -80,3 +81,12 @@ def log_entry(request: HttpRequest, slug: str) -> HttpResponse | FileResponse:
     """The page of a logbook entry: index.html with a link preview of its own."""
     page = entry_page(settings.FRONTEND_DIST, slug)
     return spa_index(request) if page is None else HttpResponse(page)
+
+
+def home(request: HttpRequest) -> HttpResponse | FileResponse:
+    """The home page: index.html that preloads the large photo."""
+    page = home_page(settings.FRONTEND_DIST)
+    response = spa_index(request) if page is None else HttpResponse(page)
+    # It changes under the same name, so as short as the other static files.
+    response["Cache-Control"] = "max-age=60, public"
+    return response

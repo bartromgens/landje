@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import { FadeIn } from '../fade-in';
 import { SeasonOfYear, seasonOfYear } from '../gallery/seasons';
 import { LogbookEntries, longDate } from '../logbook-entries';
 import { PhotoGrid } from '../photo-grid/photo-grid';
@@ -13,7 +14,7 @@ import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '..
 const SEASONS: SeasonOfYear[] = ['Lente', 'Zomer', 'Herfst', 'Winter'];
 
 @Component({
-  imports: [MatButtonModule, MatIconModule, PhotoGrid, RouterLink],
+  imports: [FadeIn, MatButtonModule, MatIconModule, PhotoGrid, RouterLink],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

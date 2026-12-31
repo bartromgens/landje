@@ -3,14 +3,20 @@
   <p><a routerLink="/plan/beheerplan">Lees het hele beheerplan</a></p>
   @for (section of plan.sections; track section.title) {
     <section>
-      @if (photos.find(section.photo); as photo) {
-        <img
-          [src]="src(photo)"
-          [srcset]="srcset(photo)"
-          sizes="(min-width: 1000px) 480px, 100vw"
-          [alt]="alt(photo)"
-          loading="lazy"
-        />
+      @let photo = photos.find(section.photo);
+      @if (section.photo && (photo || !photos.loaded())) {
+        <div class="frame" [style.background-color]="photo?.color">
+          @if (photo) {
+            <img
+              appFadeIn
+              [src]="src(photo)"
+              [srcset]="srcset(photo)"
+              sizes="(min-width: 1000px) 480px, 100vw"
+              [alt]="alt(photo)"
+              loading="lazy"
+            />
+          }
+        </div>
       }
       <div>
         <h2>{{ section.title }}</h2>

@@ -279,3 +279,16 @@ def test_settings_still_apply_to_a_converted_photo(source: Path, output: Path) -
     assert (after["location"], after["caption"]) == (None, "Nieuw")
     assert after["images"] == before["images"]
     assert "52.005" not in (output / "photos.json").read_text()
+
+
+def test_writes_the_average_colour_of_each_photo(source: Path, output: Path) -> None:
+    # A sixteenth is white, the rest black.
+    add(source, "a.jpg", color="black", corner="white")
+    [photo], _ = run(source, output)
+    red, green, blue = bytes.fromhex(photo["color"].removeprefix("#"))
+    assert red == green == blue
+    assert 14 <= red <= 18
+
+    # A second import reads the web images instead of the original, with the same colour.
+    [again], _ = run(source, output)
+    assert again["color"] == photo["color"]

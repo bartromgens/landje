@@ -31,11 +31,9 @@ article {
   }
 }
 
-img {
-  display: block;
-  width: 100%;
+.frame {
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  border-radius: 0;
 }
 
 time {

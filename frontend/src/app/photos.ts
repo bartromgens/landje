@@ -17,6 +17,8 @@ export interface Photo {
   location: { lon: number; lat: number } | null;
   /** False keeps the photo out of the album; it shows where it is placed by name. */
   in_album: boolean;
+  /** The average colour, shown while the photo loads. */
+  color: string;
   /** Narrowest first. */
   images: PhotoImage[];
 }
