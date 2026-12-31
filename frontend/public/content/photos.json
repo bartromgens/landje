@@ -10,6 +10,7 @@
         "lat": 51.91927
       },
       "in_album": true,
+      "color": "#717c37",
       "images": [
         {
           "file": "d8854c39263f5e11-480.webp",
@@ -43,6 +44,7 @@
         "lat": 51.91807
       },
       "in_album": true,
+      "color": "#809335",
       "images": [
         {
           "file": "37eed5bbbb8f418b-480.webp",
@@ -76,6 +78,7 @@
         "lat": 51.91851
       },
       "in_album": true,
+      "color": "#65783d",
       "images": [
         {
           "file": "36facf874b0954c6-480.webp",
@@ -109,6 +112,7 @@
         "lat": 51.919
       },
       "in_album": true,
+      "color": "#557a3e",
       "images": [
         {
           "file": "4a31f310c5eee8a3-480.webp",
@@ -142,6 +146,7 @@
         "lat": 51.91996
       },
       "in_album": true,
+      "color": "#647431",
       "images": [
         {
           "file": "b598ad1b759aa1dc-480.webp",
@@ -175,6 +180,7 @@
         "lat": 51.91966
       },
       "in_album": true,
+      "color": "#6d765a",
       "images": [
         {
           "file": "6f16453f863518d1-480.webp",
@@ -208,6 +214,7 @@
         "lat": 51.91966
       },
       "in_album": true,
+      "color": "#6b6e45",
       "images": [
         {
           "file": "68b4ff07ab88106d-480.webp",
@@ -238,6 +245,7 @@
       "date": "2024-07-13",
       "location": null,
       "in_album": true,
+      "color": "#607542",
       "images": [
         {
           "file": "41728a70333138f0-480.webp",
@@ -271,6 +279,7 @@
         "lat": 51.91892
       },
       "in_album": true,
+      "color": "#618188",
       "images": [
         {
           "file": "df037fb14bc7ee98-480.webp",
@@ -301,6 +310,7 @@
       "date": "2025-05-02",
       "location": null,
       "in_album": true,
+      "color": "#668769",
       "images": [
         {
           "file": "dda57c65495b530c-480.webp",
@@ -334,6 +344,7 @@
         "lat": 51.91906
       },
       "in_album": true,
+      "color": "#627856",
       "images": [
         {
           "file": "c2772cd44b969e7e-480.webp",
@@ -367,6 +378,7 @@
         "lat": 51.91907
       },
       "in_album": true,
+      "color": "#5b6439",
       "images": [
         {
           "file": "257fde2f5aefdf32-480.webp",
@@ -400,6 +412,7 @@
         "lat": 51.91899
       },
       "in_album": true,
+      "color": "#616844",
       "images": [
         {
           "file": "1a4266a10a9b5baf-480.webp",
@@ -433,6 +446,7 @@
         "lat": 51.91885
       },
       "in_album": true,
+      "color": "#716c4f",
       "images": [
         {
           "file": "5e7c4c188feb7908-480.webp",
@@ -463,6 +477,7 @@
       "date": "2025-09-26",
       "location": null,
       "in_album": true,
+      "color": "#7d7561",
       "images": [
         {
           "file": "8e358078a12856c2-480.webp",
@@ -493,6 +508,7 @@
       "date": "2026-04-10",
       "location": null,
       "in_album": true,
+      "color": "#919871",
       "images": [
         {
           "file": "677830123d90d3bb-480.webp",
@@ -523,6 +539,7 @@
       "date": "2026-04-10",
       "location": null,
       "in_album": true,
+      "color": "#777a56",
       "images": [
         {
           "file": "d736cc696fbbf560-480.webp",
@@ -553,6 +570,7 @@
       "date": "2026-04-10",
       "location": null,
       "in_album": true,
+      "color": "#686f3a",
       "images": [
         {
           "file": "e5ec98cad6511eed-480.webp",
@@ -583,6 +601,7 @@
       "date": "2026-04-24",
       "location": null,
       "in_album": true,
+      "color": "#637a73",
       "images": [
         {
           "file": "d32dc3bb2f41d85a-480.webp",
@@ -613,6 +632,7 @@
       "date": "2026-04-24",
       "location": null,
       "in_album": true,
+      "color": "#627435",
       "images": [
         {
           "file": "7fd2b1237d446634-480.webp",
@@ -643,6 +663,7 @@
       "date": "2026-04-24",
       "location": null,
       "in_album": true,
+      "color": "#475829",
       "images": [
         {
           "file": "b891f526cfa7416c-480.webp",
@@ -673,6 +694,7 @@
       "date": "2026-04-24",
       "location": null,
       "in_album": true,
+      "color": "#636847",
       "images": [
         {
           "file": "d1333b5bde9721d8-480.webp",
@@ -703,6 +725,7 @@
       "date": "2026-04-24",
       "location": null,
       "in_album": true,
+      "color": "#565d40",
       "images": [
         {
           "file": "da65a88642e3c0eb-480.webp",
@@ -733,6 +756,7 @@
       "date": "2026-04-26",
       "location": null,
       "in_album": true,
+      "color": "#444444",
       "images": [
         {
           "file": "3f39cd1c2e9af21a-480.webp",
@@ -763,6 +787,7 @@
       "date": "2026-04-28",
       "location": null,
       "in_album": true,
+      "color": "#747a77",
       "images": [
         {
           "file": "6c7731daa885963d-480.webp",
@@ -793,6 +818,7 @@
       "date": "2026-05-08",
       "location": null,
       "in_album": true,
+      "color": "#6f7c49",
       "images": [
         {
           "file": "57c1a06a13b78b99-480.webp",
@@ -823,6 +849,7 @@
       "date": "2026-05-08",
       "location": null,
       "in_album": true,
+      "color": "#7a7f7c",
       "images": [
         {
           "file": "14b019a9ac2f09f5-480.webp",
@@ -853,6 +880,7 @@
       "date": "2026-05-08",
       "location": null,
       "in_album": true,
+      "color": "#687d44",
       "images": [
         {
           "file": "4fa98433c7ad96aa-480.webp",
@@ -886,6 +914,7 @@
         "lat": 51.91883
       },
       "in_album": true,
+      "color": "#5e6a1d",
       "images": [
         {
           "file": "aa468d3387dc98b0-480.webp",
@@ -919,6 +948,7 @@
         "lat": 51.91873
       },
       "in_album": true,
+      "color": "#4c5e35",
       "images": [
         {
           "file": "b4133ef083428791-480.webp",
@@ -952,6 +982,7 @@
         "lat": 51.919
       },
       "in_album": true,
+      "color": "#6d725e",
       "images": [
         {
           "file": "07774c2fa06a9f7f-480.webp",
@@ -982,6 +1013,7 @@
       "date": "2026-05-16",
       "location": null,
       "in_album": true,
+      "color": "#64753a",
       "images": [
         {
           "file": "421a262865bacfb6-480.webp",
@@ -1012,6 +1044,7 @@
       "date": "2026-05-16",
       "location": null,
       "in_album": true,
+      "color": "#9d9080",
       "images": [
         {
           "file": "d29a5ce3737d5622-480.webp",
@@ -1045,6 +1078,7 @@
         "lat": 51.91949
       },
       "in_album": true,
+      "color": "#768354",
       "images": [
         {
           "file": "4f315b099a64396c-480.webp",
@@ -1075,6 +1109,7 @@
       "date": "2026-05-22",
       "location": null,
       "in_album": true,
+      "color": "#a18157",
       "images": [
         {
           "file": "1b9f2982b5d8fa8f-480.webp",
@@ -1105,6 +1140,7 @@
       "date": "2026-05-22",
       "location": null,
       "in_album": true,
+      "color": "#706e4d",
       "images": [
         {
           "file": "634d935587fedda7-480.webp",
@@ -1135,6 +1171,7 @@
       "date": "2026-05-30",
       "location": null,
       "in_album": true,
+      "color": "#808e79",
       "images": [
         {
           "file": "13a796aa5d206a92-480.webp",
@@ -1165,6 +1202,7 @@
       "date": "2026-05-30",
       "location": null,
       "in_album": true,
+      "color": "#6b7358",
       "images": [
         {
           "file": "1fc47253a4975e5c-480.webp",
@@ -1195,6 +1233,7 @@
       "date": "2026-05-30",
       "location": null,
       "in_album": false,
+      "color": "#6a6747",
       "images": [
         {
           "file": "ecf80f22141f1bf1-480.webp",
@@ -1228,6 +1267,7 @@
         "lat": 51.91889
       },
       "in_album": true,
+      "color": "#686b55",
       "images": [
         {
           "file": "7a0ebae679f448ef-480.webp",
@@ -1261,6 +1301,7 @@
         "lat": 51.91914
       },
       "in_album": true,
+      "color": "#6c6336",
       "images": [
         {
           "file": "813bbf899bab5e8b-480.webp",
@@ -1294,6 +1335,7 @@
         "lat": 51.91893
       },
       "in_album": true,
+      "color": "#737043",
       "images": [
         {
           "file": "16a94727e1e49f0b-480.webp",
@@ -1324,6 +1366,7 @@
       "date": "2026-07-19",
       "location": null,
       "in_album": true,
+      "color": "#778358",
       "images": [
         {
           "file": "2c9ceb421b133b87-480.webp",
@@ -1354,6 +1397,7 @@
       "date": "2026-07-19",
       "location": null,
       "in_album": false,
+      "color": "#6c6c55",
       "images": [
         {
           "file": "ee3a7440a925bb9f-480.webp",
@@ -1387,6 +1431,7 @@
         "lat": 51.9193
       },
       "in_album": true,
+      "color": "#6a6752",
       "images": [
         {
           "file": "33e0f946f17ab845-480.webp",
@@ -1420,6 +1465,7 @@
         "lat": 51.91939
       },
       "in_album": true,
+      "color": "#636647",
       "images": [
         {
           "file": "fcbda592ffe5ab5e-480.webp",
@@ -1453,6 +1499,7 @@
         "lat": 51.91924
       },
       "in_album": true,
+      "color": "#5e7340",
       "images": [
         {
           "file": "43aec0821994ab55-480.webp",
@@ -1486,6 +1533,7 @@
         "lat": 51.91948
       },
       "in_album": true,
+      "color": "#6d6b36",
       "images": [
         {
           "file": "9ecd413c1bb54a6a-480.webp",
@@ -1519,6 +1567,7 @@
         "lat": 51.91948
       },
       "in_album": true,
+      "color": "#637447",
       "images": [
         {
           "file": "41a8649140ffeff8-480.webp",
@@ -1552,6 +1601,7 @@
         "lat": 51.91941
       },
       "in_album": true,
+      "color": "#7b7247",
       "images": [
         {
           "file": "c4cbd7216562ad5e-480.webp",
@@ -1585,6 +1635,7 @@
         "lat": 51.91943
       },
       "in_album": true,
+      "color": "#79775a",
       "images": [
         {
           "file": "10e37974b75b0e35-480.webp",
@@ -1615,6 +1666,7 @@
       "date": "2026-07-31",
       "location": null,
       "in_album": true,
+      "color": "#907b17",
       "images": [
         {
           "file": "32ecbbbeda5bfa0c-480.webp",
@@ -1645,6 +1697,7 @@
       "date": "2026-07-31",
       "location": null,
       "in_album": true,
+      "color": "#7c696f",
       "images": [
         {
           "file": "e4c8728c31d82f5d-480.webp",
@@ -1675,6 +1728,7 @@
       "date": "2026-07-31",
       "location": null,
       "in_album": true,
+      "color": "#596931",
       "images": [
         {
           "file": "e910257ca9e21d66-480.webp",
@@ -1705,6 +1759,7 @@
       "date": "2026-08-08",
       "location": null,
       "in_album": true,
+      "color": "#787956",
       "images": [
         {
           "file": "adbe87d96fb88d9c-480.webp",
@@ -1738,6 +1793,7 @@
         "lat": 51.91921
       },
       "in_album": true,
+      "color": "#727559",
       "images": [
         {
           "file": "9d7f71aa9a4b8806-480.webp",
@@ -1771,6 +1827,7 @@
         "lat": 51.91907
       },
       "in_album": false,
+      "color": "#696b3c",
       "images": [
         {
           "file": "3877c232b9b6a112-480.webp",
@@ -1801,6 +1858,7 @@
       "date": "2026-09-06",
       "location": null,
       "in_album": true,
+      "color": "#636a4d",
       "images": [
         {
           "file": "31b2199c16b3ba70-480.webp",
@@ -1831,6 +1889,7 @@
       "date": "2026-09-06",
       "location": null,
       "in_album": true,
+      "color": "#7b847f",
       "images": [
         {
           "file": "7032b29f90d8ea88-480.webp",
@@ -1861,6 +1920,7 @@
       "date": "2026-09-06",
       "location": null,
       "in_album": false,
+      "color": "#878380",
       "images": [
         {
           "file": "a7a7e174e33a1aea-480.webp",
@@ -1894,6 +1954,7 @@
         "lat": 51.91914
       },
       "in_album": true,
+      "color": "#79784f",
       "images": [
         {
           "file": "1898ebeca987a15d-480.webp",
@@ -1924,6 +1985,7 @@
       "date": "2026-09-06",
       "location": null,
       "in_album": true,
+      "color": "#898582",
       "images": [
         {
           "file": "0e873bf42bf45bda-480.webp",
@@ -1954,6 +2016,7 @@
       "date": "2026-09-18",
       "location": null,
       "in_album": false,
+      "color": "#898566",
       "images": [
         {
           "file": "099839cc3eb99665-480.webp",
@@ -1984,6 +2047,7 @@
       "date": "2026-09-18",
       "location": null,
       "in_album": true,
+      "color": "#75744b",
       "images": [
         {
           "file": "57d1fa59bc4be1db-480.webp",
@@ -2014,6 +2078,7 @@
       "date": "2026-09-18",
       "location": null,
       "in_album": true,
+      "color": "#90928e",
       "images": [
         {
           "file": "bb35a9eecdbf09e2-480.webp",
@@ -2047,6 +2112,7 @@
         "lat": 51.91901
       },
       "in_album": true,
+      "color": "#8b8c77",
       "images": [
         {
           "file": "05ceb715b985ee71-480.webp",
@@ -2077,6 +2143,7 @@
       "date": "2026-09-25",
       "location": null,
       "in_album": true,
+      "color": "#646754",
       "images": [
         {
           "file": "10f1fbdafd75e8f9-480.webp",
@@ -2107,6 +2174,7 @@
       "date": "2026-09-25",
       "location": null,
       "in_album": false,
+      "color": "#74715f",
       "images": [
         {
           "file": "324bfd4eded29293-480.webp",
@@ -2137,6 +2205,7 @@
       "date": "2026-09-25",
       "location": null,
       "in_album": true,
+      "color": "#6c7877",
       "images": [
         {
           "file": "7230304790e94a9e-480.webp",
@@ -2167,6 +2236,7 @@
       "date": "2026-10-02",
       "location": null,
       "in_album": true,
+      "color": "#476148",
       "images": [
         {
           "file": "3491e2efeac4a6b8-480.webp",
@@ -2197,6 +2267,7 @@
       "date": "2026-10-02",
       "location": null,
       "in_album": true,
+      "color": "#737259",
       "images": [
         {
           "file": "3e1aa78d9b7e3c16-480.webp",
@@ -2227,6 +2298,7 @@
       "date": "2026-10-02",
       "location": null,
       "in_album": false,
+      "color": "#757b6c",
       "images": [
         {
           "file": "d35abb50628b0fc3-480.webp",
@@ -2257,6 +2329,7 @@
       "date": "2026-10-30",
       "location": null,
       "in_album": true,
+      "color": "#726259",
       "images": [
         {
           "file": "2a0b569f64a25166-480.webp",
@@ -2287,6 +2360,7 @@
       "date": "2026-10-30",
       "location": null,
       "in_album": true,
+      "color": "#686750",
       "images": [
         {
           "file": "4a0af02eee5a308e-480.webp",
@@ -2317,6 +2391,7 @@
       "date": "2026-10-30",
       "location": null,
       "in_album": true,
+      "color": "#716d53",
       "images": [
         {
           "file": "e33609f8d4128a88-480.webp",
@@ -2350,6 +2425,7 @@
         "lat": 51.91903
       },
       "in_album": true,
+      "color": "#737c57",
       "images": [
         {
           "file": "972a888419460070-480.webp",
@@ -2383,6 +2459,7 @@
         "lat": 51.91901
       },
       "in_album": true,
+      "color": "#7a7758",
       "images": [
         {
           "file": "54024747e9b57757-480.webp",

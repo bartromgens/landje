@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
 
-from PIL import ExifTags, Image, ImageCms, ImageOps
+from PIL import ExifTags, Image, ImageCms, ImageOps, ImageStat
 
 # After changing one of these, run `import_photos --all`.
 WIDTHS = (480, 640, 960, 1920)  # 640 is for thumbnails on phones with a very sharp screen
@@ -62,6 +62,13 @@ def preview_image(image: WebImage) -> bytes:
     output = io.BytesIO()
     preview.save(output, "JPEG", quality=80, optimize=True)
     return output.getvalue()
+
+
+def average_colour(image: WebImage) -> str:
+    """The colour to show while the photo loads, such as "#6a7b3c"."""
+    with Image.open(io.BytesIO(image.data)) as source:
+        mean = ImageStat.Stat(source.convert("RGB")).mean
+    return "#" + "".join(f"{round(channel):02x}" for channel in mean)
 
 
 def _taken_at(exif: Mapping[int, object]) -> datetime | None:

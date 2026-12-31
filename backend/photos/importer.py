@@ -24,6 +24,7 @@ from photos.processing import (
     PhotoError,
     ProcessedPhoto,
     WebImage,
+    average_colour,
     preview_image,
     process_photo,
 )
@@ -108,6 +109,7 @@ def import_photos(
             "date": taken_at.date().isoformat() if taken_at else None,
             "location": location,
             "in_album": chosen.get("in_album", True),
+            "color": average_colour(photo.images[0]),
             "images": sizes,
         }
         entries.append((taken_at or datetime.min, entry))

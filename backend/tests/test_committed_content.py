@@ -4,7 +4,7 @@ from pathlib import Path
 
 from photos.logbook import read_logbook
 from photos.parcel import Parcel
-from photos.processing import WIDTHS
+from photos.processing import WIDTHS, WebImage, average_colour
 from photos.track import clean_track, visit_minutes
 from photos.work_map import heatmaps, work_map
 
@@ -30,6 +30,14 @@ def test_every_photo_has_all_sizes() -> None:
         assert widths == [*(width for width in WIDTHS if width < widths[-1]), widths[-1]]
         for image in photo["images"]:
             assert PHOTOS_JSON.with_name("photos").joinpath(image["file"]).is_file()
+
+
+def test_every_photo_has_its_average_colour() -> None:
+    for photo in json.loads(PHOTOS_JSON.read_text())["photos"]:
+        small = photo["images"][0]
+        data = PHOTOS_JSON.with_name("photos").joinpath(small["file"]).read_bytes()
+        image = WebImage(small["width"], small["height"], data)
+        assert photo["color"] == average_colour(image)
 
 
 def test_the_link_preview_image_exists() -> None:
