@@ -40,21 +40,6 @@ header {
   }
 }
 
-// With the pills above it (phones), the text sits as far below them as they sit below the photo.
-@media (max-width: 767.98px) {
-  .pills {
-    padding-bottom: 0;
-  }
-
-  .text {
-    padding-top: 16px;
-
-    p:first-child {
-      margin-top: 0;
-    }
-  }
-}
-
 .pills {
   display: flex;
   flex-wrap: wrap;
@@ -83,6 +68,22 @@ header {
   // The toolbar shows these links from here on.
   @media (min-width: 768px) {
     display: none;
+  }
+}
+
+// With the pills above it (phones), the text sits as far below them as they sit below the photo.
+// After the .pills rule, so that its padding-bottom wins.
+@media (max-width: 767.98px) {
+  .pills {
+    padding-bottom: 0;
+  }
+
+  .text {
+    padding-top: 16px;
+
+    p:first-child {
+      margin-top: 0;
+    }
   }
 }
 
