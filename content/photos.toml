@@ -70,6 +70,36 @@ caption = "Een kleine watersalamander onder een blad"
 alt = "Bruine salamander met donkere vlekjes op de grond, half onder een dor blad"
 show_on_map = false
 
+["20260410_gemaaid.jpg"]
+caption = "Gezeist gras op kleine hopen"
+alt = "Kort groen gras met kleine hopen vers gemaaid gras, met bomen en gebouwen in de verte onder een bewolkte lucht"
+
+["20260410_hek.jpg"]
+caption = "Gele bloemen bij het hek"
+alt = "Veel gele bloemen voor een metalen hek, met daarachter het grasland en een rij nog bijna kale populieren"
+
+["20260410_poel1.jpg"]
+caption = "Het begin van de eerste poel"
+alt = "Kleine, pas gegraven kuil met een laagje water en een hoop klei ernaast, in groen gras met kaardenbollen"
+
+["20260424_bos.jpg"]
+caption = "Jong blad in het populierenbos"
+alt = "Hoge, slanke populieren met fris groen en geel blad, met zon tussen de stammen en lange schaduwen op het gras"
+
+["20260424_glassnijder.jpg"]
+caption = "Een glassnijder in het gras"
+alt = "Zwarte libel met groene en blauwe vlekken en doorzichtige vleugels, op een droge stengel"
+show_on_map = false
+
+["20260424_pinksterbloem.jpg"]
+# Soort? pinksterbloem
+caption = "Pinksterbloemen in het gras"
+alt = "Groep kleine witte bloemen tussen hoog groen gras"
+
+["20260424_spullen.jpg"]
+caption = "De spullen onder de populier"
+alt = "Tassen, kleding en gereedschap bij de stam van een dikke populier, met twee lage stoeltjes verderop in het gras"
+
 ["20260508_121100.jpg"]
 # Soort? klein geaderd witje
 caption = "Een klein geaderd witje op gele bloemen"
@@ -85,10 +115,28 @@ alt = "Witte bloemschermen in het hoge gras, met rijen populieren erachter"
 caption = "De eerste kale jonker bloem gaat open"
 alt = "Close-up van een distel met een open paarse bloem en veel dichte knoppen"
 
+["20260508_kikker.jpg"]
+caption = "Een kikker in de eerste poel"
+alt = "Kikker met lichte strepen, met alleen de kop boven donker water, tussen groene stengels"
+show_on_map = false
+
+["20260508_poel1.jpg"]
+caption = "De eerste poel, een maand later"
+alt = "Smalle poel met donker, spiegelend water in hoog groen gras, met rijen populieren erachter"
+
 ["20260516_093741-EDIT.jpg"]
 # Soort? veldzuring
 caption = "Veldzuring in het grasland"
 alt = "Roodbruine planten in groen grasland, met een rij populieren onder een bewolkte lucht"
+
+["20260516_kikker.jpg"]
+caption = "Een kikker tussen het gras"
+alt = "Bruine kikker met een donkere vlek achter het oog, half verscholen achter brede groene grassprieten"
+show_on_map = false
+
+["20260516_kleine_vuurvlinder.jpg"]
+caption = "Een kleine vuurvlinder op droog gras"
+alt = "Kleine vlinder met oranje voorvleugels met zwarte stippen en donkere achtervleugels, op verdroogd gras"
 
 ["20260522_kikker.jpg"]
 caption = "Een kikker in de tweede poel"
