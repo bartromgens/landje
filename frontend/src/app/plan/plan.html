@@ -1,6 +1,7 @@
 @if (plan(); as plan) {
   <h1>{{ plan.title }}</h1>
   <p><a routerLink="/plan/beheerplan">Lees het hele beheerplan</a></p>
+  <app-land-from-above />
   @for (section of plan.sections; track section.title) {
     <section>
       @if (photos.find(section.photo); as photo) {

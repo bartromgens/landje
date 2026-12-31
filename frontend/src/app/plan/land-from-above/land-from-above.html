@@ -1,0 +1,83 @@
+@if (overview(); as overview) {
+  <section>
+    <h2>Het land van boven</h2>
+    <p>
+      Van boven zie je twee helften: grasland en populierenbos. De hoogtekaart laat zien wat je op
+      de grond bijna niet merkt: vijf greppels lopen over de hele lengte door, ook onder de bomen.
+      Ze liggen 30 tot 40 cm lager dan de ruggen ertussen. De hogere delen maai ik, de natte delen
+      laat ik met rust.
+    </p>
+    <div
+      class="picture"
+      data-testid="picture"
+      [style.aspect-ratio]="overview.width + ' / ' + overview.height"
+      (pointerdown)="slide($event)"
+      (pointermove)="slide($event)"
+    >
+      <img
+        [src]="folder + '/luchtfoto.webp'"
+        [width]="overview.width"
+        [height]="overview.height"
+        alt="Luchtfoto van het land van boven, met de grens van het land als witte lijn"
+        draggable="false"
+      />
+      <div class="height" [style.clip-path]="'inset(0 0 0 ' + position() + '%)'">
+        <img
+          [src]="folder + '/hoogte.webp'"
+          [width]="overview.width"
+          [height]="overview.height"
+          alt="Hoogtekaart van hetzelfde stuk: van laag in blauw via groen naar hoog in oranje en rood"
+          draggable="false"
+        />
+        @if (trees()) {
+          <img
+            class="trees"
+            [src]="folder + '/bomen.webp'"
+            [width]="overview.width"
+            [height]="overview.height"
+            alt="De bomen op de hoogtekaart, in groen"
+            draggable="false"
+          />
+        }
+      </div>
+      <span class="divider" aria-hidden="true" [style.left]="position() + '%'"></span>
+    </div>
+    <div class="slider">
+      <span aria-hidden="true">Luchtfoto</span>
+      <input
+        id="wipe"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        aria-label="Schuif tussen de luchtfoto en de hoogtekaart"
+        [value]="position()"
+        (input)="setPosition($event.target)"
+      />
+      <span aria-hidden="true">Hoogtekaart</span>
+    </div>
+    <label class="trees-toggle">
+      <input type="checkbox" [checked]="trees()" (change)="trees.set(!trees())" />
+      Bomen
+    </label>
+    <div class="legend" data-testid="legend">
+      <p class="caption">Hoogte in meters NAP, van +0,7 en hoger oranje en rood</p>
+      <div class="bar" [style.background]="gradient()"></div>
+      <div class="ticks">
+        @for (tick of ticks(); track tick.at) {
+          <span [style.left]="tick.left + '%'">{{ tick.label }}</span>
+        }
+      </div>
+      @if (trees()) {
+        <p class="tree-key">
+          <span class="swatch" [style.background]="overview.treeColour"></span>
+          Bomen
+        </p>
+      }
+    </div>
+    <p class="credits">
+      Luchtfoto 2026: <a href="https://www.beeldmateriaal.nl">Beeldmateriaal.nl</a> (CC BY 4.0),
+      bewerkt. Hoogte: <a href="https://www.ahn.nl">AHN</a>.
+    </p>
+  </section>
+}
