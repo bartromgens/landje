@@ -147,6 +147,8 @@ header {
 
 .latest {
   flex-direction: column;
+  // A column must not wrap, or the height of the entry is worked out at the wrong width.
+  flex-wrap: nowrap;
   align-items: stretch;
 
   a {

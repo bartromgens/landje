@@ -111,3 +111,46 @@ test('going back returns to the same spot, and forward too', async ({ page }) =>
   await page.goBack();
   await expect.poll(scrollTop).toBe(before);
 });
+
+const latestEntry = (photos: string[]) => ({
+  entries: [
+    {
+      slug: 'test',
+      date: '2026-05-01',
+      title: 'Een logboekregel met een titel die best lang is',
+      paragraphs: [],
+      photos,
+      map: null,
+    },
+  ],
+});
+
+for (const size of [
+  { width: 360, height: 740 },
+  { width: 1300, height: 900 },
+]) {
+  test(`the photo in the latest entry stays clear of the text at ${size.width} px`, async ({ page }) => {
+    await page.route('**/content/logboek.json', (route) => route.fulfill({ json: latestEntry(['a']) }));
+    await page.setViewportSize(size);
+    await page.goto('/');
+    const block = page.getByTestId('latest');
+    await block.scrollIntoViewIfNeeded();
+    const image = block.getByRole('img');
+    await expect(image).toBeVisible();
+    await expect.poll(async () => (await image.boundingBox())?.height ?? 0).toBeGreaterThan(0);
+    const heading = (await block.getByRole('heading').boundingBox())!;
+    const more = (await block.getByRole('link', { name: 'Naar het logboek' }).boundingBox())!;
+    const photo = (await image.boundingBox())!;
+    expect(photo.y).toBeGreaterThanOrEqual(heading.y + heading.height + 15);
+    expect(photo.y + photo.height + 15).toBeLessThanOrEqual(more.y);
+  });
+}
+
+test('the latest entry without a photo shows its text', async ({ page }) => {
+  await page.route('**/content/logboek.json', (route) => route.fulfill({ json: latestEntry([]) }));
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await page.goto('/');
+  const block = page.getByTestId('latest');
+  await expect(block.getByRole('img')).toHaveCount(0);
+  await expect(block.getByRole('link', { name: 'Naar het logboek' })).toBeVisible();
+});
