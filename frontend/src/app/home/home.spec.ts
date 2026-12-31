@@ -28,6 +28,19 @@ describe('Home', () => {
     expect(element.querySelector('img, ul, [role="alert"]')).toBeNull();
   });
 
+  it('says that part of the land is ruigte that is not mowed', async () => {
+    request().flush({ photos: [], home: { overview: null, highlights: [] } });
+    await settle(fixture);
+    const text = (element.textContent ?? '').replace(/\s+/g, ' ');
+    expect(text).toContain(
+      'Een stuk bloemrijk grasland, ruigte en een populierenbos in de Polder over den Graaf, waar de natuur de ruimte krijgt.',
+    );
+    expect(text).toContain(
+      'De hogere delen maai ik met de zeis, steeds een stukje, zodat er altijd iets blijft bloeien en dieren kunnen schuilen. De natte delen laat ik ruig.',
+    );
+    expect(text).not.toContain('Het grasland maai ik');
+  });
+
   it('says so when the photos cannot be loaded', async () => {
     request().flush(null, { status: 500, statusText: 'Server Error' });
     await settle(fixture);
