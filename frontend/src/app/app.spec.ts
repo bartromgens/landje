@@ -39,9 +39,9 @@ describe('App', () => {
     const element = fixture.nativeElement as HTMLElement;
     const links = Array.from(element.querySelectorAll('nav a'));
     expect(links.map((link) => link.textContent.trim())).toEqual([
-      'Het plan',
       "Foto's",
       'Logboek',
+      'Het plan',
       'Wie woont hier',
       'Achtergrond',
     ]);

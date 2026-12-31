@@ -33,9 +33,9 @@ import { Meadow } from './meadow/meadow';
 export class App {
   /** The pages in the toolbar, and in the menu on phones. */
   protected readonly navigation = [
-    { path: '/plan', label: 'Het plan' },
     { path: '/fotos', label: "Foto's" },
     { path: '/logboek', label: 'Logboek' },
+    { path: '/plan', label: 'Het plan' },
     { path: '/bewoners', label: 'Wie woont hier' },
     { path: '/achtergrond', label: 'Achtergrond' },
   ];

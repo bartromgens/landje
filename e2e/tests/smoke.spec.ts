@@ -8,6 +8,30 @@ test('home shows the title and text', { tag: '@smoke' }, async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('home links to the photos and the other pages on a phone', { tag: '@smoke' }, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const pills = page.getByRole('navigation', { name: 'Meer op de site' });
+  for (const name of ["Foto's", 'Logboek', 'Het plan', 'Wie woont hier']) {
+    await expect(pills.getByRole('link', { name })).toBeInViewport();
+  }
+  await expect(page.getByTestId('album')).toHaveAttribute('href', '/fotos');
+  await expect(page.getByRole('link', { name: "Alle foto's", exact: true })).toBeVisible();
+
+  await pills.getByRole('link', { name: 'Logboek' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Logboek' })).toBeVisible();
+  await page.goto('/');
+  await page.getByTestId('album').click();
+  await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
+});
+
+test('home has no pills where the toolbar shows the links', { tag: '@smoke' }, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.getByRole('navigation', { name: 'Meer op de site' })).toBeHidden();
+  await expect(page.locator('mat-toolbar').getByRole('link', { name: "Foto's" })).toBeVisible();
+});
+
 test('the toolbar leads to each page, shows the current one, and leads home', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
   const toolbar = page.locator('mat-toolbar');

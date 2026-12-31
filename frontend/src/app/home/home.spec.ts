@@ -1,7 +1,11 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
+import { of } from 'rxjs';
+import { Entry } from '../logbook-entries';
 import { PhotoViewer } from '../photo-viewer/photo-viewer';
+import { Photo } from '../photos';
 import { settle, testPhoto, testProviders } from '../testing';
 import { Home } from './home';
 
@@ -9,16 +13,52 @@ describe('Home', () => {
   let fixture: ComponentFixture<Home>;
   let element: HTMLElement;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [Home], providers: testProviders });
+  function create(wide = false) {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [Home],
+      providers: [
+        ...testProviders,
+        {
+          provide: BreakpointObserver,
+          useValue: { observe: () => of({ matches: wide, breakpoints: {} }) },
+        },
+      ],
+    });
     fixture = TestBed.createComponent(Home);
     fixture.detectChanges();
     element = fixture.nativeElement as HTMLElement;
-  });
+  }
+
+  beforeEach(() => create());
 
   function request() {
     return TestBed.inject(HttpTestingController).expectOne('/content/photos.json');
   }
+
+  function logbook(entries: Partial<Entry>[]) {
+    TestBed.inject(HttpTestingController).expectOne('/content/logboek.json').flush({ entries });
+  }
+
+  /** `count` highlights h0, h1, ... plus the other photos. */
+  function content(count: number, extra: Photo[] = []) {
+    const highlights = Array.from({ length: count }, (_, i) => testPhoto(`h${i}`, '2026-05-01'));
+    request().flush({
+      photos: [...highlights, ...extra],
+      home: { overview: null, highlights: highlights.map((photo) => photo.id) },
+    });
+  }
+
+  /** What is in the highlights area, in page order. */
+  function layout(): string[] {
+    return Array.from(element.querySelectorAll('[data-testid="highlights"] > *'), (child) =>
+      child.matches('app-photo-grid')
+        ? `grid:${child.querySelectorAll('li').length}`
+        : (child.getAttribute('data-testid') ?? child.className),
+    );
+  }
+
+  const entry = { slug: 'x', date: '2026-05-01', title: 'Maaien', photos: [] };
 
   it('shows the title and text without any photos', async () => {
     request().flush({ photos: [], home: { overview: null, highlights: [] } });
@@ -71,5 +111,152 @@ describe('Home', () => {
         data: { photos: [expect.objectContaining({ id: 'c' }), a], index: 1 },
       }),
     );
+  });
+
+  it('shows pills to the main pages, the first one filled', async () => {
+    request().flush({ photos: [], home: { overview: null, highlights: [] } });
+    await settle(fixture);
+    const pills = Array.from(element.querySelectorAll<HTMLAnchorElement>('.pills a'));
+    expect(pills.map((pill) => [pill.textContent, pill.getAttribute('href')])).toEqual([
+      ["Foto's", '/fotos'],
+      ['Logboek', '/logboek'],
+      ['Het plan', '/plan'],
+      ['Wie woont hier', '/bewoners'],
+    ]);
+    expect(pills[0].classList).toContain('filled');
+    expect(pills[1].classList).not.toContain('filled');
+    // Right below the large photo, before the text.
+    expect(element.querySelector('header + nav.pills + section.text')).not.toBeNull();
+  });
+
+  it('shows the album block with the newest non-highlight photo of each season', async () => {
+    content(1, [
+      testPhoto('old-spring', '2025-04-01'),
+      testPhoto('new-spring', '2026-04-01'),
+      testPhoto('summer', '2025-07-01'),
+      testPhoto('winter', '2026-01-15'),
+      testPhoto('undated'),
+    ]);
+    logbook([]);
+    await settle(fixture);
+    const album = element.querySelector<HTMLAnchorElement>('[data-testid="album"]')!;
+    expect(album.getAttribute('href')).toBe('/fotos');
+    expect(album.querySelector('h2')?.textContent).toBe("Alle foto's");
+    expect(album.textContent).toContain('Bekijk het hele fotoalbum, per jaar en seizoen');
+    const files = Array.from(album.querySelectorAll('img'), (img) => img.getAttribute('src'));
+    // Spring, summer and winter; autumn has no photo and is left out.
+    expect(files).toEqual([
+      '/content/photos/new-spring-960.webp',
+      '/content/photos/summer-960.webp',
+      '/content/photos/winter-960.webp',
+    ]);
+  });
+
+  it('shows the album block without a strip when there are no photos', async () => {
+    request().flush({ photos: [], home: { overview: null, highlights: [] } });
+    logbook([]);
+    await settle(fixture);
+    const album = element.querySelector('[data-testid="album"]')!;
+    expect(album.getAttribute('href')).toBe('/fotos');
+    expect(album.querySelector('img')).toBeNull();
+  });
+
+  it('puts the blocks after the 6th and 12th photo', async () => {
+    content(15);
+    logbook([entry]);
+    await settle(fixture);
+    expect(layout()).toEqual(['grid:6', 'album', 'grid:6', 'latest', 'grid:3', 'all']);
+  });
+
+  it('puts the first block after the 8th photo on a wide screen', async () => {
+    create(true);
+    content(15);
+    logbook([entry]);
+    await settle(fixture);
+    expect(layout()).toEqual(['grid:8', 'album', 'grid:4', 'latest', 'grid:3', 'all']);
+  });
+
+  it('puts the blocks after the last photo when there are fewer than 18', async () => {
+    content(4);
+    logbook([entry]);
+    await settle(fixture);
+    expect(layout()).toEqual(['grid:4', 'album', 'latest', 'all']);
+
+    create();
+    content(9);
+    logbook([entry]);
+    await settle(fixture);
+    expect(layout()).toEqual(['grid:6', 'album', 'grid:3', 'latest', 'all']);
+  });
+
+  it('shows the newest log entry with its first photo, and a link to the logbook', async () => {
+    content(1, [testPhoto('foto', '2026-05-02')]);
+    logbook([
+      {
+        ...entry,
+        slug: '2026-07-11',
+        date: '2026-07-11',
+        title: 'Poel gegraven',
+        photos: ['foto'],
+      },
+      { ...entry, slug: '2026-05-22', date: '2026-05-22', title: 'Gemaaid', photos: ['h0'] },
+    ]);
+    await settle(fixture);
+    const latest = element.querySelector('[data-testid="latest"]')!;
+    expect(latest.querySelector('h2')?.textContent).toBe('Laatst op het land');
+    expect(latest.querySelector('time')?.textContent).toBe('11 juli 2026');
+    const title = latest.querySelector('a.title')!;
+    expect(title.textContent).toBe('Poel gegraven');
+    expect(title.getAttribute('href')).toBe('/logboek/2026-07-11');
+    expect(latest.querySelector('img')?.getAttribute('alt')).toBe('Bijschrift foto');
+    expect(latest.querySelector('a.more')?.getAttribute('href')).toBe('/logboek');
+    expect(latest.querySelector('a.more')?.textContent).toContain('Naar het logboek');
+  });
+
+  it('shows only the date and title when the newest entry has no photo', async () => {
+    content(1);
+    logbook([{ ...entry, date: '2026-07-11', title: 'Poel gegraven' }]);
+    await settle(fixture);
+    const latest = element.querySelector('[data-testid="latest"]')!;
+    expect(latest.querySelector('img')).toBeNull();
+    expect(latest.textContent).toContain('11 juli 2026');
+    expect(latest.textContent).toContain('Poel gegraven');
+  });
+
+  it('leaves out the latest block without log entries, or when they cannot load', async () => {
+    content(1);
+    logbook([]);
+    await settle(fixture);
+    expect(element.querySelector('[data-testid="latest"]')).toBeNull();
+    expect(element.textContent).not.toContain('Laatst op het land');
+
+    create();
+    content(1);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/content/logboek.json')
+      .flush(null, { status: 500, statusText: 'Server Error' });
+    await settle(fixture);
+    expect(element.querySelector('[data-testid="latest"]')).toBeNull();
+  });
+
+  it('ends with a button to all photos', async () => {
+    request().flush({ photos: [], home: { overview: null, highlights: [] } });
+    await settle(fixture);
+    const button = element.querySelector('.all a')!;
+    expect(button.textContent).toBe("Alle foto's");
+    expect(button.getAttribute('href')).toBe('/fotos');
+  });
+
+  it('swipes through all highlights, also when opened from another group', async () => {
+    const open = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue(null!);
+    content(8);
+    logbook([]);
+    await settle(fixture);
+    element.querySelectorAll<HTMLButtonElement>('li button')[7].click();
+    const data = open.mock.calls[0][1]!.data as { photos: Photo[]; index: number };
+    expect(data.photos.map((photo) => photo.id)).toEqual(
+      Array.from({ length: 8 }, (_, i) => `h${i}`),
+    );
+    expect(data.index).toBe(7);
   });
 });
