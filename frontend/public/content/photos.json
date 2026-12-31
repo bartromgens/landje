@@ -754,6 +754,64 @@
       ]
     },
     {
+      "id": "2c9ceb421b133b87",
+      "caption": "Een poel met nog een beetje water",
+      "alt": "Uitgegraven kuil met donkere klei en een laagje troebel water, tussen hoog groen gras en droog maaisel",
+      "date": "2026-07-19",
+      "location": null,
+      "images": [
+        {
+          "file": "2c9ceb421b133b87-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "2c9ceb421b133b87-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "2c9ceb421b133b87-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "2c9ceb421b133b87-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "ee3a7440a925bb9f",
+      "caption": "Kattenstaart tussen de distels",
+      "alt": "Hoge paarse bloemen van de kattenstaart in een veld met uitgebloeide distels, met bomen en een schuur erachter",
+      "date": "2026-07-19",
+      "location": null,
+      "images": [
+        {
+          "file": "ee3a7440a925bb9f-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "ee3a7440a925bb9f-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "ee3a7440a925bb9f-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "ee3a7440a925bb9f-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
       "id": "33e0f946f17ab845",
       "caption": "Kattenstaart in bloei",
       "alt": "Hoge paarse bloemen van de kattenstaart in een ruig veld, met een grote boom erachter",
@@ -972,6 +1030,93 @@
         },
         {
           "file": "10e37974b75b0e35-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "32ecbbbeda5bfa0c",
+      "caption": "Een zweefvlieg op jakobskruiskruid",
+      "alt": "Zweefvlieg met grote donkere ogen en een oranjebruin met zwart achterlijf op een gele bloem",
+      "date": "2026-07-31",
+      "location": null,
+      "images": [
+        {
+          "file": "32ecbbbeda5bfa0c-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "32ecbbbeda5bfa0c-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "32ecbbbeda5bfa0c-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "32ecbbbeda5bfa0c-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "e4c8728c31d82f5d",
+      "caption": "Een bruin blauwtje op kattenstaart",
+      "alt": "Kleine bruine vlinder met zwarte stippen en oranje vlekken op de dichte vleugels, op een paarse bloem",
+      "date": "2026-07-31",
+      "location": null,
+      "images": [
+        {
+          "file": "e4c8728c31d82f5d-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "e4c8728c31d82f5d-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "e4c8728c31d82f5d-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "e4c8728c31d82f5d-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "e910257ca9e21d66",
+      "caption": "Een rode heidelibel in het gras",
+      "alt": "Libel met een rood achterlijf en doorzichtige vleugels op een uitgebloeide plant, tussen brede groene grassprieten",
+      "date": "2026-07-31",
+      "location": null,
+      "images": [
+        {
+          "file": "e910257ca9e21d66-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "e910257ca9e21d66-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "e910257ca9e21d66-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "e910257ca9e21d66-1440.webp",
           "width": 1440,
           "height": 1920
         }
