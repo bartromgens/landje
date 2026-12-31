@@ -42,8 +42,8 @@ In een dichte grasmat kan zaad moeilijk kiemen. Daarom maak ik hier en daar een 
 
 In het populierenbos doe ik niets. Ik ben benieuwd wat er vanzelf gebeurt.
 
-## Geduld
+## Altijd in beweging
 
 ![Grasland en bos in juli](fcbda592ffe5ab5e)
 
-Dit gaat jaren duren, en soms ziet het er vooral rommelig uit. Dat hoort erbij. Ik houd bij welke soorten ik tegenkom, en zo zie ik langzaam wat er verandert.
+Er is geen eindpunt waarop ik zeg: nu is het af. Het land is nu al mooi, en het blijft veranderen. Door de seizoenen, door wat ik doe en door wat vanzelf gebeurt. Voor mij gaat het om ervaren en leren van wat er verandert.
