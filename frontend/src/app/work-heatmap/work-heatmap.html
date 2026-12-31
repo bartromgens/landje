@@ -4,7 +4,7 @@
     <div class="choose">
       <label>
         Jaar
-        <select #yearSelect (change)="pickYear(yearSelect.value)">
+        <select aria-label="Jaar" #yearSelect (change)="pickYear(yearSelect.value)">
           @for (option of years(); track option.year) {
             <option [value]="option.year" [selected]="option.year === year().year">
               {{ option.year }}
@@ -14,7 +14,7 @@
       </label>
       <label>
         Periode
-        <select #monthSelect (change)="pickMonth(monthSelect.value)">
+        <select aria-label="Periode" #monthSelect (change)="pickMonth(monthSelect.value)">
           <option value="" [selected]="month() === null">Het hele jaar</option>
           @for (option of year().months; track option.month) {
             <option [value]="option.month" [selected]="option.month === month()?.month">
