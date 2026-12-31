@@ -6,7 +6,7 @@ from photos.logbook import read_logbook
 from photos.parcel import Parcel
 from photos.processing import WIDTHS
 from photos.track import clean_track
-from photos.work_map import work_map
+from photos.work_map import heatmaps, work_map
 
 # Photos of amphibians: vulnerable species, so "show on map" is off (docs/brief.md).
 WITHHELD_IDS = {"8e358078a12856c2", "0e873bf42bf45bda", "bb35a9eecdbf09e2"}
@@ -87,3 +87,11 @@ def test_the_committed_tracks_are_clean_and_match_their_maps() -> None:
     for entry in read_logbook(content / "logboek"):
         track = entry.track and (content / "tracks" / entry.track).read_bytes()
         assert maps[entry.slug] == (work_map(track, parcel) if track else None)
+
+
+def test_the_committed_heatmaps_match_all_tracks() -> None:
+    content = PHOTOS_JSON.parents[3] / "content"
+    parcel = Parcel.from_geojson((content / "parcel.geojson").read_text())
+    tracks = [file.read_bytes() for file in sorted((content / "tracks").glob("*.gpx"))]
+    committed = json.loads(PHOTOS_JSON.with_name("werk.json").read_text())
+    assert committed == json.loads(json.dumps(heatmaps(tracks, parcel)))

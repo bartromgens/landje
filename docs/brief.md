@@ -37,7 +37,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - **Home** (/): one large overview photo with the title, the home text, and a grid of highlight photos, and nothing else besides the navigation and the drawn meadow at the bottom of every page. Highlights are flowers, animals, and overviews of the grassland and the forest; I choose them and their order in `content/home.toml`.
 - **"Het plan"** (/plan): the plan in short sections, each with a photo when I supply one. The management plan, soil and water documents are at /plan/beheerplan, /plan/bodem and /plan/water.
 - **"Foto's"** (/fotos): all photos by year and season, with captions and full-screen swiping.
-- **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry can have a small heatmap of where I worked, made from my GPX track: squares of 4 metres in five shades. Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
+- **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry can have a small heatmap of where I worked, made from my GPX track: squares of 4 metres in five shades. The top of the page has a heatmap of all tracks, per year or month (milestone 4). Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
 - **"Wie woont hier"** (/bewoners): for now, links to the species list and the photos on Waarneming.nl.
 - **Photo import**: the `import_photos` command, explained in the README.
 - **Status** (/status): the health card, not in the navigation.
@@ -49,10 +49,10 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 # Milestone 3: "Wie woont hier" (/bewoners)
 The page exists, with only the links to Waarneming.nl. Later: species cards with photo, Dutch and scientific name, and why it is special here. Credit photos that aren't mine.
 
-# Milestone 4: mowing map. Don't build yet, but don't block it
-- I supply GPX tracks of areas I scythed. They become polygons that I check and can correct before publishing.
-- Visitors pick a year, play through the season, see areas coloured by month, and see how often each spot was mowed.
-- Still open: whether tracks follow the edge of an area or the mowing itself, and whether this needs a database. Ask me for sample files first.
+# Milestone 4: heatmap of the work (done)
+- At the top of /logboek, "Waar ik heb gewerkt": the parcel outline with squares of 4 metres in five shades, like the map in a log entry. It adds up the time of all clean tracks in `content/tracks/`, whatever the work: mowing, raking and digging.
+- Visitors pick a year (newest first) and then the whole year or one month; only years and months with a track are offered. Months of a year share one scale, the whole year has its own. The scale is capped, so hours of digging on one spot do not make the mowed areas fade.
+- `import_photos` calculates it and writes `frontend/public/content/werk.json`. No polygons, no correcting by hand, no database, no API. Without any track nothing is shown.
 
 # Later, only if I ask
 A longer story page, log entries linked to mowed areas, before/after photos from fixed points, relief map, groundwater readings.

@@ -28,7 +28,7 @@ from photos.processing import (
     process_photo,
 )
 from photos.track import TrackError, clean_track
-from photos.work_map import work_map
+from photos.work_map import heatmaps, work_map
 
 PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 SETTINGS: dict[str, type] = {"caption": str, "alt": str, "show_on_map": bool}
@@ -142,6 +142,7 @@ def import_photos(
     report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
     _write_logbook(output, logbook, entry_previews)
     _write_tracks(source / "tracks", tracks)
+    _write_json(output / "werk.json", _read_heatmaps(source / "tracks", parcel))
     return report
 
 
@@ -251,6 +252,16 @@ def _read_track(
         return copy, work_map(copy, parcel)
     except TrackError as error:
         raise ImportFailed(f"{name}: {error}") from error
+
+
+def _read_heatmaps(folder: Path, parcel: Parcel | None) -> dict[str, Any]:
+    """The heatmaps of all clean tracks, not only those of the log entries."""
+    files = sorted(folder.glob("*.gpx"))
+    if parcel is None:
+        if files:
+            raise ImportFailed("the tracks need the outline in parcel.geojson")
+        return {"map": None, "years": []}
+    return heatmaps([file.read_bytes() for file in files], parcel)
 
 
 def _read_parcel(path: Path, report: Report) -> Parcel | None:

@@ -1,9 +1,5 @@
 <figure>
-  <svg
-    [attr.viewBox]="viewBox()"
-    role="img"
-    aria-label="Kaartje van het land, met vlakken op de plekken waar ik aan het werk was"
-  >
+  <svg [attr.viewBox]="viewBox()" role="img" [attr.aria-label]="description()">
     @for (outline of outlines(); track $index) {
       <polygon [attr.points]="outline" />
     }
