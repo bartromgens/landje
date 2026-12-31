@@ -3,6 +3,8 @@
 }
 
 section {
+  // The picture is at most 65% of the screen high; its width follows from its shape.
+  --picture-width: calc(65svh * var(--ratio));
   padding: 32px 16px 0;
   max-width: 640px;
   margin: 0 auto;
@@ -25,7 +27,8 @@ a {
 .picture {
   position: relative;
   width: 100%;
-  margin-top: 16px;
+  max-width: var(--picture-width);
+  margin: 16px auto 0;
   border-radius: var(--corner);
   overflow: hidden;
   // Dragging sideways moves the slider; up and down still scrolls the page.
@@ -138,4 +141,57 @@ a {
   margin-top: 16px;
   font: var(--mat-sys-body-small);
   opacity: 0.8;
+}
+
+// Picture and text side by side, as in the other sections of the plan.
+@media (min-width: 800px) {
+  section {
+    --picture-width: min(420px, calc(65svh * var(--ratio)));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    // The first and last row share the height left over, which centres the text beside the picture.
+    grid-template-rows: 1fr repeat(5, auto) 1fr auto;
+    column-gap: 40px;
+    max-width: none;
+    padding-top: 48px;
+
+    > * {
+      grid-column: 1;
+    }
+  }
+
+  h2 {
+    grid-row: 2;
+  }
+
+  h2 + p {
+    grid-row: 3;
+  }
+
+  .slider {
+    grid-row: 4;
+  }
+
+  .trees-toggle {
+    grid-row: 5;
+  }
+
+  .legend {
+    grid-row: 6;
+  }
+
+  section > .picture {
+    grid-column: 2;
+    grid-row: 1 / 8;
+    align-self: center;
+    margin-top: 0;
+  }
+
+  section > .credits {
+    grid-column: 2;
+    grid-row: 8;
+    justify-self: center;
+    width: 100%;
+    max-width: var(--picture-width);
+  }
 }

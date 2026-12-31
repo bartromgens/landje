@@ -38,6 +38,35 @@ describe('Plan', () => {
     expect(link?.closest('p')?.previousElementSibling).toBe(element.querySelector('h1'));
   });
 
+  /** The headings in the order of the page, once the land from above has loaded. */
+  async function headings(markdown: string): Promise<string[]> {
+    http.expectOne('/content/plan.md').flush(markdown);
+    http.expectOne('/content/photos.json').flush({ photos: [], home: {} });
+    await settle(fixture);
+    http
+      .expectOne('/content/boven/boven.json')
+      .flush({ width: 800, height: 1000, legend: [], treeColour: '#225930' });
+    await settle(fixture);
+    return Array.from(element.querySelectorAll('h2'), (heading) => heading.textContent);
+  }
+
+  it('shows the land from above after the goal', async () => {
+    expect(await headings('# Het plan\n\n## Doel\n\n## Maaien\n\n## Poelen')).toEqual([
+      'Doel',
+      'Het land van boven',
+      'Maaien',
+      'Poelen',
+    ]);
+  });
+
+  it('shows the land from above after the only section', async () => {
+    expect(await headings('# Het plan\n\n## Doel')).toEqual(['Doel', 'Het land van boven']);
+  });
+
+  it('shows the land from above when there are no sections', async () => {
+    expect(await headings('# Het plan')).toEqual(['Het land van boven']);
+  });
+
   it('says so when the text cannot be loaded', async () => {
     http.expectOne('/content/plan.md').flush('', { status: 500, statusText: 'Server Error' });
     await settle(fixture);

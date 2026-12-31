@@ -1,7 +1,6 @@
 @if (plan(); as plan) {
   <h1>{{ plan.title }}</h1>
   <p><a routerLink="/plan/beheerplan">Lees het hele beheerplan</a></p>
-  <app-land-from-above />
   @for (section of plan.sections; track section.title) {
     <section>
       @if (photos.find(section.photo); as photo) {
@@ -20,6 +19,12 @@
         }
       </div>
     </section>
+    <!-- After the goal: it explains the high and low parts that the next sections are about. -->
+    @if ($first) {
+      <app-land-from-above />
+    }
+  } @empty {
+    <app-land-from-above />
   }
 } @else if (plan() === null) {
   <p role="alert">De tekst kon niet worden geladen.</p>

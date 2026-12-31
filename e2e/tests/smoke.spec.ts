@@ -102,9 +102,9 @@ test('the plan shows the land from above, and the slider and trees work', { tag:
   const height = page.getByRole('img', { name: /^Hoogtekaart/ });
   await expect(aerial).toBeVisible();
   await expect(height).toBeVisible();
-  // Both pictures really loaded, in the same size.
+  // Both pictures really loaded, in the same size. A picture that is still loading is visible too.
   for (const image of [aerial, height]) {
-    expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   }
   expect((await aerial.boundingBox())!.height).toBeCloseTo((await height.boundingBox())!.height, 0);
 

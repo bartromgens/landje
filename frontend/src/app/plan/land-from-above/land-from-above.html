@@ -1,5 +1,5 @@
 @if (overview(); as overview) {
-  <section>
+  <section [style.--ratio]="overview.width / overview.height">
     <h2>Het land van boven</h2>
     <p>
       Van boven zie je twee helften: grasland en populierenbos. De hoogtekaart laat zien wat je op
