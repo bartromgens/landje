@@ -559,6 +559,35 @@
       ]
     },
     {
+      "id": "d32dc3bb2f41d85a",
+      "caption": "Met de zeis in de lucht",
+      "alt": "Bart houdt lachend een zeis boven zijn hoofd in het grasland, met een zeil vol gemaaid gras vooraan",
+      "date": "2026-04-24",
+      "location": null,
+      "images": [
+        {
+          "file": "d32dc3bb2f41d85a-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "d32dc3bb2f41d85a-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "d32dc3bb2f41d85a-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "d32dc3bb2f41d85a-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
       "id": "7fd2b1237d446634",
       "caption": "De spullen onder de populier",
       "alt": "Tassen, kleding en gereedschap bij de stam van een dikke populier, met twee lage stoeltjes verderop in het gras",
@@ -729,6 +758,35 @@
           "file": "6c7731daa885963d-1920.webp",
           "width": 1920,
           "height": 1080
+        }
+      ]
+    },
+    {
+      "id": "57c1a06a13b78b99",
+      "caption": "Graven aan de tweede poel",
+      "alt": "Bart staat lachend met een kluit klei in zijn handen achter een pas gegraven kuil met water, met een schep ernaast",
+      "date": "2026-05-08",
+      "location": null,
+      "images": [
+        {
+          "file": "57c1a06a13b78b99-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "57c1a06a13b78b99-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "57c1a06a13b78b99-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "57c1a06a13b78b99-1440.webp",
+          "width": 1440,
+          "height": 1920
         }
       ]
     },
