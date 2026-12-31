@@ -1,0 +1,37 @@
+{
+  "width": 792,
+  "height": 1076,
+  "bounds": [
+    139589.0,
+    436611.5,
+    139787.0,
+    436880.5
+  ],
+  "legend": [
+    {
+      "height": 0.0,
+      "colour": "#3168ac"
+    },
+    {
+      "height": 0.2,
+      "colour": "#5aaabe"
+    },
+    {
+      "height": 0.4,
+      "colour": "#62a854"
+    },
+    {
+      "height": 0.55,
+      "colour": "#e6d75a"
+    },
+    {
+      "height": 0.7,
+      "colour": "#eb9132"
+    },
+    {
+      "height": 0.9,
+      "colour": "#c83228"
+    }
+  ],
+  "treeColour": "#225930"
+}
