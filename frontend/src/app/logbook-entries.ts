@@ -23,6 +23,8 @@ export interface Entry {
   /** IDs of photos in photos.json. */
   photos: string[];
   map: WorkMapData | null;
+  /** The time between the first and last point of the track; null without a track. */
+  minutes: number | null;
 }
 
 /** The logbook that `manage.py import_photos` wrote to public/content/, newest entry first. */

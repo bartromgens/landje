@@ -5,7 +5,7 @@ from pathlib import Path
 from photos.logbook import read_logbook
 from photos.parcel import Parcel
 from photos.processing import WIDTHS
-from photos.track import clean_track
+from photos.track import clean_track, visit_minutes
 from photos.work_map import heatmaps, work_map
 
 # Photos of amphibians: vulnerable species, so "show on map" is off (docs/brief.md).
@@ -84,9 +84,11 @@ def test_the_committed_tracks_are_clean_and_match_their_maps() -> None:
         assert clean_track(file.read_bytes(), parcel) == file.read_bytes()
     entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
     maps = {entry["slug"]: entry["map"] for entry in entries}
+    lengths = {entry["slug"]: entry["minutes"] for entry in entries}
     for entry in read_logbook(content / "logboek"):
         track = entry.track and (content / "tracks" / entry.track).read_bytes()
         assert maps[entry.slug] == (work_map(track, parcel) if track else None)
+        assert lengths[entry.slug] == (visit_minutes(track) if track else None)
 
 
 def test_the_committed_heatmaps_match_all_tracks() -> None:

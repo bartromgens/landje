@@ -27,7 +27,7 @@ from photos.processing import (
     preview_image,
     process_photo,
 )
-from photos.track import TrackError, clean_track
+from photos.track import TrackError, clean_track, visit_minutes
 from photos.work_map import heatmaps, work_map
 
 PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
@@ -127,6 +127,7 @@ def import_photos(
             "paragraphs": visit.paragraphs,
             "photos": [ids[name] for name in visit.photos],
             "map": tracks[visit.track][1] if visit.track else None,
+            "minutes": visit_minutes(tracks[visit.track][0]) if visit.track else None,
         }
         for visit in visited
     ]

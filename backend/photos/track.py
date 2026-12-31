@@ -36,6 +36,14 @@ def read_track(gpx: bytes) -> list[Segment]:
         raise TrackError(f"cannot read the track: {error}") from error
 
 
+def visit_minutes(gpx: bytes) -> int:
+    """The time between the first and the last point of a track, in whole minutes."""
+    moments = [moment for segment in read_track(gpx) for _, moment in segment]
+    if not moments:
+        raise TrackError("the track has no points")
+    return round((max(moments) - min(moments)).total_seconds() / 60)
+
+
 def clean_track(gpx: bytes, parcel: Parcel) -> bytes:
     """A new file, so nothing unexpected in the original can come along."""
     root = ElementTree.Element("gpx", xmlns=NAMESPACE, version="1.1", creator="landje")

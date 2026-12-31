@@ -1,0 +1,108 @@
+:host {
+  --year-width: 3rem;
+  --count-width: 4.5rem;
+}
+
+section {
+  margin: 24px 0 0;
+  padding: 0 16px 16px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font: var(--mat-sys-headline-small);
+}
+
+.years {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: var(--year-width) 1fr var(--count-width);
+  align-items: center;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.count {
+  text-align: right;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// No viewBox: the dots are measured in pixels, so they have the same size as in the legend.
+.dots {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 0 12px;
+  overflow: visible;
+}
+
+circle {
+  fill: var(--forest);
+  fill-opacity: 0.55;
+  stroke: var(--mat-sys-surface);
+  stroke-width: 1;
+
+  &.open {
+    fill: none;
+    stroke: var(--forest);
+    stroke-width: 1.5;
+  }
+}
+
+a {
+  outline: none;
+
+  &:hover circle:not(.open),
+  &:focus-visible circle:not(.open) {
+    fill-opacity: 0.9;
+  }
+
+  &:hover circle,
+  &:focus-visible circle {
+    stroke: var(--flower);
+    stroke-width: 2;
+  }
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin: 4px calc(var(--count-width) + 12px) 0 calc(var(--year-width) + 12px);
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.short {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}
+
+.tip {
+  min-height: 1.5em;
+  margin: 8px 0 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--mat-sys-on-surface-variant);
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}

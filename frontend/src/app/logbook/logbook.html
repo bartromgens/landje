@@ -1,5 +1,7 @@
 <h1>Logboek</h1>
 
+<app-visit-years [entries]="entries() ?? []" />
+
 <app-work-heatmap />
 
 @if (entries(); as entries) {
