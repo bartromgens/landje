@@ -71,6 +71,22 @@ header {
   }
 }
 
+// With the pills above it (phones), the text sits as far below them as they sit below the photo.
+// After the .pills rule, so that its padding-bottom wins.
+@media (max-width: 767.98px) {
+  .pills {
+    padding-bottom: 0;
+  }
+
+  .text {
+    padding-top: 16px;
+
+    p:first-child {
+      margin-top: 0;
+    }
+  }
+}
+
 // A block between the photos: wide, dark and with an arrow, so it is not taken for a photo.
 .block {
   display: flex;
