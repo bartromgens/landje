@@ -5,7 +5,7 @@ import pytest
 
 from photos.parcel import Parcel
 from photos.track import TrackError, clean_track
-from photos.work_map import METRES_PER_DEGREE, work_map
+from photos.work_map import METRES_PER_DEGREE, heatmaps, work_map
 
 # 40 by 40 metres on the equator, where a degree is equally long both ways.
 SIDE = 40 / METRES_PER_DEGREE
@@ -107,3 +107,73 @@ def test_the_clean_copy_holds_only_positions_inside_and_times() -> None:
 def test_makes_no_copy_of_a_track_outside_the_parcel() -> None:
     with pytest.raises(TrackError, match="no part of the track"):
         clean_track(gpx((80, 80, "10:00:00"), (80, 80, "10:00:05")), PARCEL)
+
+
+def visit(month: str, *spots: tuple[float, float, int], day: str = "01", hour: int = 10) -> bytes:
+    """A track in 2026 that stays some seconds on each spot, with a point every second."""
+    points = []
+    elapsed = 0
+    for x, y, seconds in spots:
+        for _ in range(seconds):
+            elapsed += 1
+            clock = f"{hour + elapsed // 3600}:{elapsed // 60 % 60:02}:{elapsed % 60:02}"
+            points.append((x, y, clock))
+    return gpx(*points).replace(b"2026-05-01", f"2026-{month}-{day}".encode())
+
+
+def level_map(cells: list[list[int]]) -> dict[tuple[int, int], int]:
+    return {(column, row): level for column, row, level in cells}
+
+
+def test_heatmaps_add_up_all_tracks_of_a_period() -> None:
+    result = heatmaps([visit("05", (10, 10, 20)), visit("05", (10, 10, 20), (30, 30, 10))], PARCEL)
+    [year] = result["years"]
+    assert year["year"] == 2026
+    [month] = year["months"]
+    assert month["month"] == 5
+    cells = level_map(month["cells"])
+    assert cells[2, 2] == 5
+    assert 1 <= cells[7, 7] < 5
+    assert result["map"]["cell"] == 4
+    # The same visit twice is twice the time, so the one with a single visit is lighter.
+    single = level_map(
+        heatmaps([visit("05", (10, 10, 20), (30, 30, 10))], PARCEL)["years"][0]["cells"]
+    )
+    assert single[7, 7] > cells[7, 7]
+
+
+def test_months_share_one_scale_and_the_year_has_its_own() -> None:
+    [year] = heatmaps([visit("05", (10, 10, 20)), visit("06", (10, 10, 5))], PARCEL)["years"]
+    may, june = year["months"]
+    assert (may["month"], june["month"]) == (5, 6)
+    assert level_map(may["cells"])[2, 2] == 5
+    assert level_map(june["cells"])[2, 2] < 5  # a quarter of the time of May, not the darkest
+    assert level_map(year["cells"])[2, 2] == 5
+
+
+def test_one_very_busy_spot_does_not_fade_the_rest() -> None:
+    spots = [(4 + 8 * column, 4 + 8 * row, 10) for column in range(4) for row in range(4)]
+    mowing = visit("05", *spots)
+    digging = visit("05", (36, 36, 3600), day="02")  # an hour on one spot
+    [alone] = heatmaps([mowing], PARCEL)["years"]
+    [both] = heatmaps([mowing, digging], PARCEL)["years"]
+    before, after = level_map(alone["cells"]), level_map(both["cells"])
+    assert after[1, 1] == before[1, 1] == 5
+    assert after[9, 9] == 5  # the digging gets the darkest shade, no more
+
+
+def test_a_late_evening_belongs_to_the_local_month() -> None:
+    track = visit("05", (10, 10, 10), day="31", hour=22)
+    [year] = heatmaps([track], PARCEL)["years"]
+    assert [month["month"] for month in year["months"]] == [6]
+
+
+def test_years_come_newest_first_and_only_with_work() -> None:
+    old = visit("05", (10, 10, 10)).replace(b"2026-", b"2024-")
+    outside = visit("08", (80, 80, 10))
+    result = heatmaps([old, visit("07", (10, 10, 10)), outside], PARCEL)
+    assert [(year["year"], [m["month"] for m in year["months"]]) for year in result["years"]] == [
+        (2026, [7]),
+        (2024, [5]),
+    ]
+    assert heatmaps([], PARCEL) == {"map": None, "years": []}

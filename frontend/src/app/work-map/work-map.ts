@@ -10,6 +10,10 @@ import { WorkMapData } from '../logbook-entries';
 })
 export class WorkMap {
   readonly map = input.required<WorkMapData>();
+  /** What the map shows, for people who cannot see it. */
+  readonly description = input(
+    'Kaartje van het land, met vlakken op de plekken waar ik aan het werk was',
+  );
 
   /** With room for the line around the land. */
   protected readonly viewBox = computed(

@@ -104,6 +104,28 @@ def test_shows_a_track_as_squares_and_keeps_a_clean_copy(source: Path, output: P
     assert run(source, output) == [entry]
 
 
+def test_makes_heatmaps_of_all_tracks_even_without_an_entry(source: Path, output: Path) -> None:
+    (source / "parcel.geojson").write_text(json.dumps(PARCEL))
+    run(source, output)
+    assert json.loads((output / "werk.json").read_text()) == {"map": None, "years": []}
+
+    points = "".join(
+        f'<trkpt lon="5.005" lat="52.005"><time>2026-05-01T14:30:{second:02}Z</time></trkpt>'
+        for second in range(10, 20)
+    )
+    (source / "tracks").mkdir()
+    (source / "tracks" / "b.gpx").write_text(f"<gpx><trk><trkseg>{points}</trkseg></trk></gpx>")
+    run(source, output)
+    heatmap = json.loads((output / "werk.json").read_text())
+    [year] = heatmap["years"]
+    assert (year["year"], [month["month"] for month in year["months"]]) == (2026, [5])
+    assert "14:30" not in (output / "werk.json").read_text()
+
+    (source / "parcel.geojson").unlink()
+    with pytest.raises(CommandError, match=r"tracks need the outline"):
+        run(source, output)
+
+
 def test_removes_the_preview_of_a_removed_entry(source: Path, output: Path) -> None:
     write(source, "2026-05-01.md", "# Eerst\n\n![](a.jpg)")
     run(source, output)

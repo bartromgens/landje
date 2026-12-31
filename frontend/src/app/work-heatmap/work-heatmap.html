@@ -1,0 +1,29 @@
+@if (map(); as map) {
+  <section>
+    <h2>Waar ik heb gewerkt</h2>
+    <div class="choose">
+      <label>
+        Jaar
+        <select #yearSelect (change)="pickYear(yearSelect.value)">
+          @for (option of years(); track option.year) {
+            <option [value]="option.year" [selected]="option.year === year().year">
+              {{ option.year }}
+            </option>
+          }
+        </select>
+      </label>
+      <label>
+        Periode
+        <select #monthSelect (change)="pickMonth(monthSelect.value)">
+          <option value="" [selected]="month() === null">Het hele jaar</option>
+          @for (option of year().months; track option.month) {
+            <option [value]="option.month" [selected]="option.month === month()?.month">
+              {{ monthName(option.month) }}
+            </option>
+          }
+        </select>
+      </label>
+    </div>
+    <app-work-map [map]="map" [description]="description()" />
+  </section>
+}
