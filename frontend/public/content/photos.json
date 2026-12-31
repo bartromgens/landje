@@ -978,6 +978,99 @@
       ]
     },
     {
+      "id": "adbe87d96fb88d9c",
+      "caption": "Een poel dieper graven",
+      "alt": "Iemand met een pet en blauwe handschoenen graaft met een schep in een donkere kuil, met een laagje water onderin",
+      "date": "2026-08-08",
+      "location": null,
+      "images": [
+        {
+          "file": "adbe87d96fb88d9c-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "adbe87d96fb88d9c-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "adbe87d96fb88d9c-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "adbe87d96fb88d9c-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "9d7f71aa9a4b8806",
+      "caption": "Kattenstaart en kaardenbol in het droge grasland",
+      "alt": "Verdroogd, geel gras met paarse bloemen van de kattenstaart, bruine kaardenbollen en biezen, met een bosrand erachter",
+      "date": "2026-08-08",
+      "location": {
+        "lon": 5.16415,
+        "lat": 51.91921
+      },
+      "images": [
+        {
+          "file": "9d7f71aa9a4b8806-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "9d7f71aa9a4b8806-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "9d7f71aa9a4b8806-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "9d7f71aa9a4b8806-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "3877c232b9b6a112",
+      "caption": "Een uitgediepte poel, met alleen onderin nog water",
+      "alt": "Diepe, smalle kuil met droge, gebarsten klei en wat water op de bodem, met hoog groen gras eromheen",
+      "date": "2026-08-08",
+      "location": {
+        "lon": 5.1644,
+        "lat": 51.91907
+      },
+      "images": [
+        {
+          "file": "3877c232b9b6a112-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "3877c232b9b6a112-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "3877c232b9b6a112-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "3877c232b9b6a112-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
       "id": "31b2199c16b3ba70",
       "caption": "Een pad naar het bos, door de akkerdistels",
       "alt": "Smal pad door hoge, deels uitgebloeide distels naar een bos met hoge populieren",
