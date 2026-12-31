@@ -9,6 +9,6 @@
 @for (season of seasons(); track season.name) {
   <section>
     <h2 [attr.data-season]="season.name.split(' ')[0]">{{ season.name }}</h2>
-    <app-photo-grid [photos]="season.photos" [series]="photos.all()" />
+    <app-photo-grid [photos]="season.photos" [series]="photos.album()" />
   </section>
 }

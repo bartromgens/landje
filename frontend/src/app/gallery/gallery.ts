@@ -12,5 +12,5 @@ import { bySeason } from './seasons';
 })
 export class Gallery {
   protected readonly photos = inject(Photos);
-  protected readonly seasons = computed(() => bySeason(this.photos.all()));
+  protected readonly seasons = computed(() => bySeason(this.photos.album()));
 }

@@ -15,6 +15,8 @@ export interface Photo {
   alt: string;
   date: string | null;
   location: { lon: number; lat: number } | null;
+  /** False keeps the photo out of the album; it shows where it is placed by name. */
+  in_album: boolean;
   /** Narrowest first. */
   images: PhotoImage[];
 }
@@ -42,6 +44,8 @@ export class Photos {
   readonly all = computed(() =>
     [...(this.content()?.photos ?? [])].reverse().sort((a, b) => compareDates(b.date, a.date)),
   );
+  /** The photos of the album: all, except those set to stay out of it. */
+  readonly album = computed(() => this.all().filter((photo) => photo.in_album));
   readonly loaded = computed(() => this.content() !== undefined);
   readonly failed = computed(() => this.content() === null);
   readonly overview = computed(() => this.byId().get(this.content()?.home.overview ?? ''));

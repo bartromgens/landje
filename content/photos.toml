@@ -162,6 +162,7 @@ alt = "Lang gemaaid gras op de grond met een hoop hooi in het midden, voor een r
 ["20260530_poel3.jpg"]
 caption = "De derde poel krijgt vorm"
 alt = "Ondiepe kuil met natte klei en een strook bruin water, naast een hoop droog gras en met populieren erachter"
+in_album = false
 
 ["20260530_zeisen.jpg"]
 caption = "Zeisen in het hoge gras"
@@ -209,6 +210,7 @@ alt = "Grasland met witte bloemen, paarse distels en distelpluis, onder een blau
 ["20260719_kattenstaart.jpg"]
 caption = "Kattenstaart tussen de distels"
 alt = "Hoge paarse bloemen van de kattenstaart in een veld met uitgebloeide distels, met bomen en een schuur erachter"
+in_album = false
 
 ["20260719_poel.jpg"]
 caption = "Een poel met nog een beetje water"
@@ -240,6 +242,7 @@ alt = "Verdroogd, geel gras met paarse bloemen van de kattenstaart, bruine kaard
 ["20260808_162730.jpg"]
 caption = "Een uitgediepte poel, met alleen onderin nog water"
 alt = "Diepe, smalle kuil met droge, gebarsten klei en wat water op de bodem, met hoog groen gras eromheen"
+in_album = false
 
 ["20260906_102247~2.jpg"]
 # Soort? bruin blauwtje.
@@ -255,6 +258,7 @@ show_on_map = false
 ["20260906_hak.jpg"]
 caption = "De hak in de vrijgemaakte grond"
 alt = "Hak met een korte houten steel in kale, losgehakte grond met resten stro en gras"
+in_album = false
 
 ["20260906_hoop.jpg"]
 caption = "Het geharkte gras op een hoop"
@@ -281,6 +285,7 @@ alt = "Afgegraven rand van donkere klei rond een kleine poel met planten, met ee
 ["20260918_poel3_rand.jpg"]
 caption = "De nieuwe rand van de derde poel"
 alt = "Afgegraven strook klei naast een poel met een beetje water en groene planten"
+in_album = false
 
 ["20260925_gezeist.jpg"]
 caption = "Een gezeiste strook, met de zeis er nog bij"
@@ -293,10 +298,12 @@ alt = "Diepe kuil met planten en losse aarde in het gras, met een stoeltje ernaa
 ["20260925_poel4.jpg"]
 caption = "Het begin van de vierde poel"
 alt = "Langwerpige, ondiepe kuil in gemaaid gras met een zeis over de rand, met bomen en een huis in de verte"
+in_album = false
 
 ["20261002_gezeist.jpg"]
 caption = "Een pas gezeist stuk grasland"
 alt = "Grasland met gemaaid gras en afgesneden blad op de grond, met bomen en gebouwen in de verte onder een blauwe lucht"
+in_album = false
 
 ["20261002_poel4.jpg"]
 caption = "De eerste laag van de vierde poel is eruit"
