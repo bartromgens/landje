@@ -88,7 +88,7 @@ test('the logbook opens for visitors, and so does its newest entry', { tag: '@sm
   // The heatmap of the work is there as soon as there is a track, and absent without one.
   if (await page.getByRole('heading', { level: 2, name: 'Waar ik heb gewerkt' }).count()) {
     await expect(page.locator('app-work-heatmap svg[role="img"]')).toBeVisible();
-    await expect(page.getByLabel('Jaar')).toBeVisible();
+    await expect(page.getByLabel('Jaar', { exact: true })).toBeVisible();
   }
 
   const link = page.locator('app-logbook article a').first();
