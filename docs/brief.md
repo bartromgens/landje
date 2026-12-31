@@ -25,6 +25,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - Log entries: one Markdown file per visit in `content/logboek/`, explained in the README.
 - Plan for visitors: `frontend/public/content/plan.md`.
 - Management plan, soil and water: `beheerplan.md`, `bodem.md` and `water.md` in `docs/`.
+- Background page: `achtergrond.md` in `docs/`. It only introduces and links; the details stay in the three documents above.
 
 # Photos and location
 - Read location and date taken from each photo's EXIF and keep them as data, so photos can appear on the map.
@@ -40,6 +41,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry can have a small heatmap of where I worked, made from my GPX track: squares of 4 metres in five shades. The top of the page has a heatmap of all tracks, per year or month (milestone 4). Log entries don't appear on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
 - **"Wie woont hier"** (/bewoners): for now, links to the species list and the photos on Waarneming.nl.
 - **Photo import**: the `import_photos` command, explained in the README.
+- **"Achtergrond"** (/achtergrond, last item in the menu): a short overview for visitors who want to know more, with links to the management plan, soil and water pages and to other sites. Its text is `docs/achtergrond.md`.
 - **Status** (/status): the health card, not in the navigation.
 
 # Milestone 2: "Kaart" (/kaart)

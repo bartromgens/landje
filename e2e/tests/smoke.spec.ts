@@ -122,6 +122,19 @@ test('the species page opens for visitors, and links to Waarneming.nl', { tag: '
   await expect(page.locator('app-residents a[href^="https://waarneming.nl/"]')).toHaveCount(2);
 });
 
+test('the background page opens from the menu, and links to the other pages', { tag: '@smoke' }, async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('mat-toolbar').getByRole('link', { name: 'Achtergrond' });
+  await expect(link).toBeInViewport({ ratio: 1 });
+  await link.click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Achtergrond' })).toBeVisible();
+  await expect(page.getByText('[BART:')).toHaveCount(0);
+  // Only the links themselves: whether other sites are up says nothing about this site.
+  await expect(page.locator('app-doc-page a[href^="https://"]').first()).toBeVisible();
+  await page.locator('app-doc-page a[href="/plan/bodem"]').click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Bodem' })).toBeVisible();
+});
+
 test('status page shows a healthy backend', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/status');
   const health = page.getByTestId('health');
@@ -175,7 +188,7 @@ test('log in and out', { tag: '@smoke' }, async ({ page }) => {
 
 test('fits a 360 px wide phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/', '/plan', '/plan/beheerplan', '/plan/bodem', '/plan/water', '/logboek', '/logboek/2026-10-30', '/fotos', '/bewoners', '/status', '/login']) {
+  for (const path of ['/', '/plan', '/plan/beheerplan', '/plan/bodem', '/plan/water', '/achtergrond', '/logboek', '/logboek/2026-10-30', '/fotos', '/bewoners', '/status', '/login']) {
     await page.goto(path);
     await expect(page.locator('main h1, main mat-card').first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);

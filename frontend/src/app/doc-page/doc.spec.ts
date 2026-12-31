@@ -1,3 +1,4 @@
+import achtergrond from '../../../../docs/achtergrond.md' with { loader: 'text' };
 import beheerplan from '../../../../docs/beheerplan.md' with { loader: 'text' };
 import bodem from '../../../../docs/bodem.md' with { loader: 'text' };
 import water from '../../../../docs/water.md' with { loader: 'text' };
@@ -39,7 +40,7 @@ describe('parseDoc', () => {
 
   it('shows the real documents without open questions or dead links', () => {
     const pages = routes.map((route) => `/${route.path}`);
-    for (const markdown of [beheerplan, bodem, water]) {
+    for (const markdown of [achtergrond, beheerplan, bodem, water]) {
       expect(parseDoc(markdown).title).not.toBe('');
       const text = html(markdown);
       expect(text).not.toContain('[BART:');

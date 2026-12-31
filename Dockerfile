@@ -9,7 +9,7 @@ COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
 # The documents that the site shows; app.routes.ts imports them.
-COPY docs/beheerplan.md docs/bodem.md docs/water.md /docs/
+COPY docs/achtergrond.md docs/beheerplan.md docs/bodem.md docs/water.md /docs/
 RUN npx ng build --source-map
 
 # build.yml exports this stage to upload source maps to Sentry.
