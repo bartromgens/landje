@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { FadeIn } from '../fade-in';
 import { LogbookEntries, longDate } from '../logbook-entries';
 import { VisitYears } from '../visit-years/visit-years';
 import { WorkHeatmap } from '../work-heatmap/work-heatmap';
@@ -7,7 +8,7 @@ import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '..
 
 /** All logbook entries, newest first. */
 @Component({
-  imports: [RouterLink, VisitYears, WorkHeatmap],
+  imports: [FadeIn, RouterLink, VisitYears, WorkHeatmap],
   selector: 'app-logbook',
   styleUrl: './logbook.scss',
   templateUrl: './logbook.html',

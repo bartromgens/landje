@@ -1,11 +1,9 @@
 header {
   position: relative;
 
-  img {
-    display: block;
-    width: 100%;
+  .frame {
     height: 74vh;
-    object-fit: cover;
+    border-radius: 0;
   }
 
   h1 {
@@ -140,21 +138,18 @@ header {
   gap: 8px;
   order: 1;
 
-  img {
-    display: block;
+  .frame {
     flex: 1 1 0;
     min-width: 0;
     max-width: 96px;
     aspect-ratio: 1;
-    object-fit: cover;
-    border-radius: var(--corner);
   }
 
   @media (min-width: 600px) {
     flex: none;
     order: 0;
 
-    img {
+    .frame {
       flex: none;
       width: 64px;
     }
@@ -177,12 +172,10 @@ header {
     align-items: center;
     gap: 16px;
 
-    img {
+    .frame {
       flex: none;
       width: min(40%, 240px);
       aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: var(--corner);
     }
 
     time {

@@ -43,7 +43,9 @@ Then run this, read the warnings and commit your changes in `content/` and the r
 uv --directory backend run python manage.py import_photos
 ```
 
-The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`. Photos that were converted before are not converted again; after changing the size or quality of the web images, add `--all`.
+The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`. Photos that were converted before are not converted again; after changing the size or quality of the web images, add `--all`. Browsers keep a web image for a year under its name, which holds the photo and the width but not the quality, so a visitor may keep seeing the old quality.
+
+The import also writes the average colour of each photo to `photos.json`; the site shows it while the photo loads. The HTML of `/` preloads `photos.json` and the overview photo (`backend/api/preload.py`).
 
 ## Adding a logbook entry
 

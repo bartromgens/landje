@@ -7,14 +7,20 @@
 @if (entries(); as entries) {
   @for (entry of entries; track entry.slug) {
     <article>
-      @if (photos.find(entry.photos[0]); as photo) {
-        <img
-          [src]="src(photo)"
-          [srcset]="srcset(photo)"
-          sizes="(min-width: 720px) 720px, 100vw"
-          [alt]="alt(photo)"
-          loading="lazy"
-        />
+      @let photo = photos.find(entry.photos[0]);
+      @if (entry.photos.length && (photo || !photos.loaded())) {
+        <div class="frame" [style.background-color]="photo?.color">
+          @if (photo) {
+            <img
+              appFadeIn
+              [src]="src(photo)"
+              [srcset]="srcset(photo)"
+              sizes="(min-width: 720px) 720px, 100vw"
+              [alt]="alt(photo)"
+              loading="lazy"
+            />
+          }
+        </div>
       }
       <time [attr.datetime]="entry.date">{{ longDate(entry.date) }}</time>
       <h2>

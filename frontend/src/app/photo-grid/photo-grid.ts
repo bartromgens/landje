@@ -1,11 +1,12 @@
 import { Component, inject, input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { FadeIn } from '../fade-in';
 import { PhotoViewer, ViewerData } from '../photo-viewer/photo-viewer';
 import { largestImage, Photo, photoAlt, photoSrcset, photoUrl } from '../photos';
 
 /** Square photos with captions. Tapping one opens it full screen. */
 @Component({
-  imports: [],
+  imports: [FadeIn],
   selector: 'app-photo-grid',
   styleUrl: './photo-grid.scss',
   templateUrl: './photo-grid.html',

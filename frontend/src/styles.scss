@@ -73,6 +73,37 @@ body {
   height: 100%;
 }
 
+// A space of a fixed shape that a photo fills. Its background is the colour of the photo.
+.frame {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--corner);
+
+  > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// See fade-in.ts.
+img.loading {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  img.fade-in {
+    animation: fade-in 0.3s ease-in;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 // The full-screen photo viewer: a dialog without the usual margins and rounded corners.
 .photo-viewer-panel {
   --mat-dialog-container-shape: 0;

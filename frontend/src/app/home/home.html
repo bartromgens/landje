@@ -1,13 +1,20 @@
-<header [class.with-photo]="photos.overview()">
-  @if (photos.overview(); as photo) {
-    <img
-      [src]="src(photo)"
-      [srcset]="srcset(photo)"
-      sizes="100vw"
-      [alt]="alt(photo)"
-      fetchpriority="high"
-      data-testid="overview"
-    />
+<!-- The space of the large photo is there before it is known which photo it is. -->
+<header [class.with-photo]="photos.overview() || !photos.loaded()">
+  @if (photos.overview() || !photos.loaded()) {
+    <div class="frame" [style.background-color]="photos.overview()?.color">
+      @if (photos.overview(); as photo) {
+        <!-- backend/api/preload.py preloads it with the same srcset and sizes. -->
+        <img
+          appFadeIn
+          [src]="src(photo)"
+          [srcset]="srcset(photo)"
+          sizes="100vw"
+          [alt]="alt(photo)"
+          fetchpriority="high"
+          data-testid="overview"
+        />
+      }
+    </div>
   }
   <h1>Landje Beesd</h1>
 </header>
@@ -56,7 +63,16 @@
     @if (seasonPhotos().length) {
       <div class="strip">
         @for (photo of seasonPhotos(); track photo.id) {
-          <img [src]="src(photo)" [srcset]="srcset(photo)" sizes="64px" alt="" loading="lazy" />
+          <span class="frame" [style.background-color]="photo.color">
+            <img
+              appFadeIn
+              [src]="src(photo)"
+              [srcset]="srcset(photo)"
+              sizes="64px"
+              alt=""
+              loading="lazy"
+            />
+          </span>
         }
       </div>
     }
@@ -71,14 +87,19 @@
     <section class="block latest" data-testid="latest" aria-labelledby="latest-title">
       <h2 id="latest-title">Laatst op het land</h2>
       <div class="entry">
-        @if (latestPhoto(); as photo) {
-          <img
-            [src]="src(photo)"
-            [srcset]="srcset(photo)"
-            sizes="(min-width: 600px) 240px, 40vw"
-            [alt]="alt(photo)"
-            loading="lazy"
-          />
+        @if (entry.photos.length && (latestPhoto() || !photos.loaded())) {
+          <div class="frame" [style.background-color]="latestPhoto()?.color">
+            @if (latestPhoto(); as photo) {
+              <img
+                appFadeIn
+                [src]="src(photo)"
+                [srcset]="srcset(photo)"
+                sizes="(min-width: 600px) 240px, 40vw"
+                [alt]="alt(photo)"
+                loading="lazy"
+              />
+            }
+          </div>
         }
         <div>
           <time [attr.datetime]="entry.date">{{ longDate(entry.date) }}</time>
