@@ -1100,6 +1100,93 @@
       ]
     },
     {
+      "id": "3491e2efeac4a6b8",
+      "caption": "Een spinnenweb vol druppels",
+      "alt": "Groot spinnenweb met glinsterende druppels tussen uitgebloeide stengels, met groen gras erachter",
+      "date": "2026-10-02",
+      "location": null,
+      "images": [
+        {
+          "file": "3491e2efeac4a6b8-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "3491e2efeac4a6b8-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "3491e2efeac4a6b8-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "3491e2efeac4a6b8-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "3e1aa78d9b7e3c16",
+      "caption": "De eerste laag van de vierde poel is eruit",
+      "alt": "Langwerpige, ondiepe kuil met donkere klei in het gras, met een schep, een stoeltje en hoge bomen erachter",
+      "date": "2026-10-02",
+      "location": null,
+      "images": [
+        {
+          "file": "3e1aa78d9b7e3c16-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "3e1aa78d9b7e3c16-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "3e1aa78d9b7e3c16-960.webp",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "3e1aa78d9b7e3c16-1440.webp",
+          "width": 1440,
+          "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "d35abb50628b0fc3",
+      "caption": "Een pas gezeist stuk grasland",
+      "alt": "Grasland met gemaaid gras en afgesneden blad op de grond, met bomen en gebouwen in de verte onder een blauwe lucht",
+      "date": "2026-10-02",
+      "location": null,
+      "images": [
+        {
+          "file": "d35abb50628b0fc3-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "d35abb50628b0fc3-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "d35abb50628b0fc3-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "d35abb50628b0fc3-1920.webp",
+          "width": 1920,
+          "height": 1440
+        }
+      ]
+    },
+    {
       "id": "2a0b569f64a25166",
       "caption": "Een steenhommel op een speerdistel",
       "alt": "Zwarte hommel met een oranjerood achterlijf op een paarse distelbloem",
