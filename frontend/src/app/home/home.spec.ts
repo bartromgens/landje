@@ -152,6 +152,19 @@ describe('Home', () => {
     ]);
   });
 
+  it('leaves photos that are not in the album out of the album block', async () => {
+    content(1, [
+      testPhoto('hidden', '2026-05-01', false),
+      testPhoto('shown', '2026-04-01'),
+      testPhoto('only-hidden', '2025-07-01', false),
+    ]);
+    logbook([]);
+    await settle(fixture);
+    const album = element.querySelector('[data-testid="album"]')!;
+    const files = Array.from(album.querySelectorAll('img'), (img) => img.getAttribute('src'));
+    expect(files).toEqual(['/content/photos/shown-960.webp']);
+  });
+
   it('shows the album block without a strip when there are no photos', async () => {
     request().flush({ photos: [], home: { overview: null, highlights: [] } });
     logbook([]);

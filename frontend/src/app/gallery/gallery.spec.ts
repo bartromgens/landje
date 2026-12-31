@@ -60,4 +60,24 @@ describe('Gallery', () => {
     expect(photos.map((photo) => photo.id)).toEqual(['late', 'early', 'old', 'undated']);
     expect(index).toBe(2);
   });
+
+  it('leaves out photos that are not in the album, and a season with only those', async () => {
+    const open = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue(null!);
+    request().flush({
+      photos: [
+        testPhoto('shown', '2026-05-08'),
+        testPhoto('hidden', '2026-05-09', false),
+        testPhoto('only-hidden', '2024-07-01', false),
+      ],
+      home: { overview: null, highlights: [] },
+    });
+    await settle(fixture);
+    const titles = Array.from(element.querySelectorAll('h2'), (title) => title.textContent);
+    expect(titles).toEqual(['Lente 2026']);
+    expect(element.querySelectorAll('li button')).toHaveLength(1);
+
+    element.querySelector<HTMLButtonElement>('li button')!.click();
+    const { photos } = open.mock.calls[0][1]?.data as { photos: { id: string }[] };
+    expect(photos.map((photo) => photo.id)).toEqual(['shown']);
+  });
 });

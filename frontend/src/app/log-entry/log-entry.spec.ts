@@ -18,7 +18,11 @@ const entry = {
 
 describe('LogEntry', () => {
   /** Opens a page through the real routes. The page title waits for the logbook. */
-  async function open(path: string, content: object | null): Promise<HTMLElement> {
+  async function open(
+    path: string,
+    content: object | null,
+    photos = [testPhoto('a'), testPhoto('b')],
+  ): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter(routes)],
     });
@@ -29,7 +33,7 @@ describe('LogEntry', () => {
     request.flush(content, content ? {} : { status: 500, statusText: 'Error' });
     await navigation;
     http.expectOne('/content/photos.json').flush({
-      photos: [testPhoto('a'), testPhoto('b')],
+      photos,
       home: { overview: null, highlights: [] },
     });
     await harness.fixture.whenStable();
@@ -46,6 +50,15 @@ describe('LogEntry', () => {
     const alts = Array.from(element.querySelectorAll('img'), (img) => img.getAttribute('alt'));
     expect(alts).toEqual(['Bijschrift b', 'Bijschrift a']);
     expect(element.querySelector('a[href="/logboek"]')).not.toBeNull();
+  });
+
+  it('shows a photo that is not in the album', async () => {
+    const element = await open('/logboek/2026-10-30', { entries: [entry] }, [
+      testPhoto('a'),
+      testPhoto('b', null, false),
+    ]);
+    const alts = Array.from(element.querySelectorAll('img'), (img) => img.getAttribute('alt'));
+    expect(alts).toEqual(['Bijschrift b', 'Bijschrift a']);
   });
 
   it('shows a map only when the entry has one', async () => {
