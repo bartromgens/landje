@@ -31,7 +31,7 @@ from photos.track import TrackError, clean_track
 from photos.work_map import heatmaps, work_map
 
 PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
-SETTINGS: dict[str, type] = {"caption": str, "alt": str, "show_on_map": bool}
+SETTINGS: dict[str, type] = {"caption": str, "alt": str, "show_on_map": bool, "in_album": bool}
 WEB_IMAGE_NAME = re.compile(r"[0-9a-f]{16}-\d+\.webp")
 LOCATION_DECIMALS = 5  # about a metre
 
@@ -107,6 +107,7 @@ def import_photos(
             "alt": chosen.get("alt", ""),
             "date": taken_at.date().isoformat() if taken_at else None,
             "location": location,
+            "in_album": chosen.get("in_album", True),
             "images": sizes,
         }
         entries.append((taken_at or datetime.min, entry))

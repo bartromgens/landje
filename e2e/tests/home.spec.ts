@@ -7,6 +7,7 @@ const photo = (id: string, caption: string) => ({
   alt: '',
   date: null,
   location: null,
+  in_album: true,
   images: [{ file: `${id}-480.webp`, width: 480, height: 360 }],
 });
 

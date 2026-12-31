@@ -52,7 +52,7 @@ export class Home {
   protected readonly seasonPhotos = computed(() => {
     const highlights = new Set(this.photos.highlights().map((photo) => photo.id));
     const newest = new Map<SeasonOfYear, Photo>();
-    for (const photo of this.photos.all()) {
+    for (const photo of this.photos.album()) {
       const season = seasonOfYear(photo.date);
       if (season && !highlights.has(photo.id) && !newest.has(season)) {
         newest.set(season, photo);

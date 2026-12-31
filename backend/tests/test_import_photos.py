@@ -85,6 +85,17 @@ def test_show_on_map_off_leaves_out_the_location(source: Path, output: Path) -> 
     assert "52.005" not in (output / "photos.json").read_text()
 
 
+def test_in_album_is_on_unless_set_off(source: Path, output: Path) -> None:
+    add(source, "a.jpg", color="red")
+    add(source, "b.jpg", color="blue")
+    add(source, "c.jpg", color="green")
+    (source / "photos.toml").write_text('["a.jpg"]\nin_album = false\n["b.jpg"]\nin_album = true\n')
+    photos, _ = run(source, output)
+    assert sorted(photo["in_album"] for photo in photos) == [False, True, True]
+    [hidden] = [photo for photo in photos if not photo["in_album"]]
+    assert hidden["images"]  # still converted, for the log entries
+
+
 def test_stops_without_the_settings_file(source: Path, output: Path) -> None:
     (source / "photos.toml").unlink()
     add(source, "a.jpg", location=INSIDE)
@@ -138,6 +149,7 @@ def test_a_second_import_removes_old_images_only(source: Path, output: Path) -> 
         ('["b.jpg"]\nshow_on_map = false\n', 'no photo named "b.jpg"'),
         ('["a.jpg"]\nshow_on_mpa = false\n', 'unknown setting "show_on_mpa"'),
         ('["a.jpg"]\nshow_on_map = "false"\n', "must be true or false"),
+        ('["a.jpg"]\nin_album = "false"\n', "in_album for a.jpg must be true or false"),
         ('["a.jpg"]\ncaption = 3\n', "must be text in quotes"),
         ('"a.jpg" = "Een bloem"\n', "above the settings"),
         ("[a.jpg", "photos.toml"),

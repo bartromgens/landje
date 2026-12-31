@@ -27,6 +27,7 @@ Put the original photos (JPEG, PNG or WebP) in `content-in/photos/`. Git ignores
 caption = "A short caption, in Dutch"
 alt = "What the photo shows, for people who cannot see it"
 show_on_map = false   # leaves the location out, for vulnerable species
+in_album = false      # keeps the photo out of the album (/fotos), not out of log entries or the home page
 ```
 
 The photos on the home page go in `content/home.toml`, in the order you want:
