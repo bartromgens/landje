@@ -66,7 +66,6 @@ test('the pills show below the large photo on a 390 by 844 phone, and wrap', asy
   }
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(390);
-  await page.keyboard.press('Tab');
   await links.first().focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
