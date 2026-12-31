@@ -94,6 +94,36 @@ test('the management plan opens from the plan, and its links work', { tag: '@smo
   await expect(page.getByRole('heading', { level: 1, name: 'Bodem' })).toBeVisible();
 });
 
+test('the plan shows the land from above, and the slider and trees work', { tag: '@smoke' }, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/plan');
+  await expect(page.getByRole('heading', { level: 2, name: 'Het land van boven' })).toBeVisible();
+  const aerial = page.getByRole('img', { name: /^Luchtfoto van het land/ });
+  const height = page.getByRole('img', { name: /^Hoogtekaart/ });
+  await expect(aerial).toBeVisible();
+  await expect(height).toBeVisible();
+  // Both pictures really loaded, in the same size.
+  for (const image of [aerial, height]) {
+    expect(await image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  expect((await aerial.boundingBox())!.height).toBeCloseTo((await height.boundingBox())!.height, 0);
+
+  const slider = page.getByRole('slider', { name: 'Schuif tussen de luchtfoto en de hoogtekaart' });
+  await expect(slider).toHaveValue('50');
+  await slider.focus();
+  await page.keyboard.press('End');
+  await expect(slider).toHaveValue('100');
+
+  const trees = page.getByRole('checkbox', { name: 'Bomen' });
+  await expect(trees).not.toBeChecked();
+  await expect(page.getByRole('img', { name: /^De bomen/ })).toHaveCount(0);
+  await trees.check();
+  await expect(page.getByRole('img', { name: /^De bomen/ })).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'AHN' })).toHaveAttribute('href', 'https://www.ahn.nl');
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(360);
+});
+
 test('gallery opens for visitors', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/fotos');
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();

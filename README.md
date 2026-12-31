@@ -71,6 +71,21 @@ The top of `/logboek` also has a heatmap, "Waar ik heb gewerkt", made from all t
 
 The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.
 
+## The land from above
+
+The first section of `/plan`, "Het land van boven", has an aerial photo and a height map in the same crop, a slider between them and a checkbox for the trees. One command downloads the source data and writes the web images, so the site itself loads nothing from other servers:
+
+```bash
+uv --directory backend run python manage.py fetch_relief
+```
+
+It crops to the outline in `content/parcel.geojson` plus 10 metres, in RD New (EPSG:28992), and writes `luchtfoto.webp`, `hoogte.webp`, `bomen.webp` (transparent) and `boven.json` (size and legend colours) to `frontend/public/content/boven/`. Commit them. The data comes from PDOK:
+
+- the aerial photo, from the WMS `https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0`, layer `2026_orthoHR` (8 cm);
+- the ground level without trees and buildings (`dtm_05m`) and the surface with them (`dsm_05m`), from the AHN WCS `https://service.pdok.nl/rws/ahn/wcs/v1_0`.
+
+The height map goes from blue (about 0 m NAP) through green (+0.4) to orange and red (+0.7 and higher), with light hill shading; the colours are `LEGEND` in `backend/photos/relief.py` and the page reads them from `boven.json`. A cell is a tree when the surface is more than 2 metres above the ground and it is inside the outline; small gaps in the ground level under the trees are filled first. Everything outside the outline is faded, with a thin white line along it. The command changes nothing when a download fails. Run it again when a newer aerial photo or AHN is out: change `WMS_LAYER` in `relief.py` for a new year, and the credit in `land-from-above.html`.
+
 ## The documents
 
 `/achtergrond` is the page that leads to those three and to other sites; add links by editing `docs/achtergrond.md`. `/achtergrond`, `/plan/beheerplan`, `/plan/bodem` and `/plan/water` show the files in `docs/` themselves: edit the Markdown and the page follows with the next deploy. Paragraphs written as `[BART: ...]` are open questions and stay off the page. A new document needs a route in `frontend/src/app/app.routes.ts` and its name in the `Dockerfile`.
