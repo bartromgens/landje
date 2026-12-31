@@ -1,0 +1,62 @@
+@if (rows().length) {
+  <section>
+    <h2>Wanneer ik er was</h2>
+    <ol class="years">
+      @for (row of rows(); track row.year) {
+        <li>
+          <span class="year">{{ row.year }}</span>
+          <svg class="dots" [attr.height]="longest * 2 + 4">
+            @for (dot of row.dots; track dot.slug) {
+              <a
+                [routerLink]="['/logboek', dot.slug]"
+                [attr.aria-label]="dot.text"
+                (mouseenter)="active.set(dot.text)"
+                (mouseleave)="active.set(null)"
+                (focus)="active.set(dot.text)"
+                (blur)="active.set(null)"
+              >
+                <circle
+                  [class.open]="dot.open"
+                  [attr.cx]="dot.x + '%'"
+                  [attr.cy]="longest + 2"
+                  [attr.r]="dot.radius"
+                />
+              </a>
+            }
+          </svg>
+          <span class="count">{{ row.count }} keer</span>
+        </li>
+      }
+    </ol>
+    <div class="axis" aria-hidden="true">
+      @for (month of months; track month) {
+        <span>
+          <span class="long">{{ month }}</span>
+          <span class="short">{{ month[0] }}</span>
+        </span>
+      }
+    </div>
+    <p class="tip" aria-hidden="true">{{ active() }}</p>
+    <div class="legend" aria-hidden="true">
+      @for (item of legend; track item.text) {
+        <span>
+          <svg [attr.width]="item.radius * 2" [attr.height]="item.radius * 2">
+            <circle [attr.cx]="item.radius" [attr.cy]="item.radius" [attr.r]="item.radius" />
+          </svg>
+          {{ item.text }}
+        </span>
+      }
+      <span>
+        <svg [attr.width]="openRadius * 2 + 2" [attr.height]="openRadius * 2 + 2">
+          <circle
+            class="open"
+            [attr.cx]="openRadius + 1"
+            [attr.cy]="openRadius + 1"
+            [attr.r]="openRadius"
+          />
+        </svg>
+        geen track
+      </span>
+    </div>
+  </section>
+}

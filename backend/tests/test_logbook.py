@@ -59,6 +59,7 @@ def test_imports_entries_newest_first(source: Path, output: Path) -> None:
         "paragraphs": ["Regel een regel twee.", "Na."],
         "photos": [photo["id"]],
         "map": None,
+        "minutes": None,
     }
     assert (oldest["title"], oldest["photos"]) == ("Eerst", [])
     assert [file.name for file in (output / "logboek").iterdir()] == ["2026-10-30-avond.jpg"]
@@ -92,6 +93,7 @@ def test_shows_a_track_as_squares_and_keeps_a_clean_copy(source: Path, output: P
     (source / "originals" / "a.gpx").write_text(track)
     [entry] = run(source, output)
     assert (len(entry["map"]["cells"]), entry["photos"]) == (9, [])
+    assert entry["minutes"] == 0
     public = (output / "logboek.json").read_text()
     for detail in ("14:30", "5.005", "52.005", "123", "a.gpx"):
         assert detail not in public
@@ -102,6 +104,29 @@ def test_shows_a_track_as_squares_and_keeps_a_clean_copy(source: Path, output: P
     # The next import needs only the copy.
     (source / "originals" / "a.gpx").unlink()
     assert run(source, output) == [entry]
+
+
+def test_the_length_of_a_visit_runs_from_the_first_to_the_last_point(
+    source: Path, output: Path
+) -> None:
+    (source / "parcel.geojson").write_text(json.dumps(PARCEL))
+    (source / "originals").mkdir()
+    # Two segments with a gap between them: the length is not the time spent moving.
+    segments = "".join(
+        "<trkseg>"
+        + "".join(
+            f'<trkpt lon="5.005" lat="52.005"><time>2026-05-01T{time}Z</time></trkpt>'
+            for time in times
+        )
+        + "</trkseg>"
+        for times in (("09:00:00", "09:10:00"), ("11:00:00", "11:30:20"))
+    )
+    (source / "originals" / "a.gpx").write_text(f"<gpx><trk>{segments}</trk></gpx>")
+    write(source, "2026-05-01.md", "# A\n\n![](a.gpx)")
+    write(source, "2026-05-02.md", "# B")
+    without_track, with_track = run(source, output)
+    assert with_track["minutes"] == 150
+    assert without_track["minutes"] is None
 
 
 def test_makes_heatmaps_of_all_tracks_even_without_an_entry(source: Path, output: Path) -> None:
