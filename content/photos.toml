@@ -140,6 +140,18 @@ caption = "Een groene kikker in de klei"
 alt = "Groene kikker met een lichte streep over de rug, half verscholen tussen brokken grijze klei"
 show_on_map = false
 
+["20260906_hak.jpg"]
+caption = "De hak in de vrijgemaakte grond"
+alt = "Hak met een korte houten steel in kale, losgehakte grond met resten stro en gras"
+
+["20260906_hoop.jpg"]
+caption = "Het geharkte gras op een hoop"
+alt = "Grote hoop droog gras met een gele hark ertegenaan, in ruig grasland onder een blauwe lucht met wolken"
+
+["20260906_pad.jpg"]
+caption = "Een pad naar het bos, door de akkerdistels"
+alt = "Smal pad door hoge, deels uitgebloeide distels naar een bos met hoge populieren"
+
 ["20260918_142203.jpg"]
 # Soort? groene kikkers
 caption = "Vier groene kikkers in het water"
