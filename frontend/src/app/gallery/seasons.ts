@@ -15,6 +15,23 @@ export function bySeason(photos: Photo[]): Season[] {
   return Array.from(seasons, ([name, group]) => ({ name, photos: group }));
 }
 
+export type SeasonOfYear = 'Lente' | 'Zomer' | 'Herfst' | 'Winter';
+
+/** Which season of the year a date is in, whatever the year; undefined without a date. */
+export function seasonOfYear(date: string | null): SeasonOfYear | undefined {
+  if (!date) {
+    return undefined;
+  }
+  const month = Number(date.split('-')[1]);
+  if (month >= 3 && month <= 5) {
+    return 'Lente';
+  }
+  if (month >= 6 && month <= 8) {
+    return 'Zomer';
+  }
+  return month >= 9 && month <= 11 ? 'Herfst' : 'Winter';
+}
+
 function seasonName(date: string | null): string {
   if (!date) {
     return 'Zonder datum';

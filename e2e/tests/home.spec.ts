@@ -56,6 +56,33 @@ test('home with photos fits a 360 px wide phone', async ({ page }) => {
   expect(width).toBeLessThanOrEqual(360);
 });
 
+test('the pills show below the large photo on a 390 by 844 phone, and wrap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const pills = page.getByRole('navigation', { name: 'Meer op de site' });
+  const links = pills.getByRole('link');
+  await expect(links).toHaveCount(4);
+  for (const link of await links.all()) {
+    await expect(link).toBeInViewport({ ratio: 1 });
+  }
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(390);
+  await page.keyboard.press('Tab');
+  await links.first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
+});
+
+test('the album block is a wide link, and a highlight swipes through all highlights', async ({ page }) => {
+  const album = page.getByTestId('album');
+  await expect(album).toBeVisible();
+  const box = (await album.boundingBox())!;
+  expect(box.width).toBeGreaterThan(300);
+  await page.getByTestId('highlights').getByRole('button').last().click();
+  const viewer = page.getByRole('dialog', { name: 'Foto bekijken' });
+  await viewer.press('ArrowLeft');
+  await expect(viewer.getByRole('img', { name: 'Kikker' })).toBeVisible();
+});
+
 test('the gallery shows all photos, starting at the top', async ({ page }) => {
   await page.getByTestId('highlights').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Menu' }).click();
