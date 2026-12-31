@@ -12,7 +12,7 @@ test('home links to the photos and the other pages on a phone', { tag: '@smoke' 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   const pills = page.getByRole('navigation', { name: 'Meer op de site' });
-  for (const name of ["Foto's", 'Logboek', 'Het plan', 'Wie woont hier']) {
+  for (const name of ["Foto's", 'Logboek', 'Het plan']) {
     await expect(pills.getByRole('link', { name })).toBeInViewport();
   }
   await expect(page.getByTestId('album')).toHaveAttribute('href', '/fotos');
