@@ -31,6 +31,9 @@ export const routes: Routes = [
   docPage('plan/water', 'Water en poelen', () =>
     import('../../../docs/water.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),
+  docPage('achtergrond', 'Achtergrond', () =>
+    import('../../../docs/achtergrond.md', { with: { loader: 'text' } }).then((m) => m.default),
+  ),
   { path: 'logboek', component: Logbook, title: 'Logboek · Landje Beesd' },
   {
     path: 'logboek/:slug',

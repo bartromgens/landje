@@ -43,6 +43,7 @@ describe('App', () => {
       "Foto's",
       'Logboek',
       'Wie woont hier',
+      'Achtergrond',
     ]);
   });
 

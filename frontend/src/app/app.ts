@@ -37,6 +37,7 @@ export class App {
     { path: '/fotos', label: "Foto's" },
     { path: '/logboek', label: 'Logboek' },
     { path: '/bewoners', label: 'Wie woont hier' },
+    { path: '/achtergrond', label: 'Achtergrond' },
   ];
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);

@@ -8,6 +8,7 @@ describe('document pages', () => {
     ['/plan/beheerplan', 'Beheerplan Land Kooiweg'],
     ['/plan/bodem', 'Bodem'],
     ['/plan/water', 'Water en poelen'],
+    ['/achtergrond', 'Achtergrond'],
   ])('%s shows the document from docs/', async (path, title) => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     const harness = await RouterTestingHarness.create(path);
