@@ -329,3 +329,53 @@ Vliegt al in april en mei. Steken kan hij niet, al denken veel mensen dat.
 ![Grijsbruine mug met heel lange poten op een groene stengel](adc800b6f4dd4b5c)
 
 Vliegt in het najaar. De larven heten emelten, en zijn voedsel voor vogels.
+
+## Sprinkhanen
+
+### Grote groene sabelsprinkhaan
+
+*Tettigonia viridissima*
+
+![Grote, felgroene sprinkhaan tussen droog gras](569a85a3f1fb5483)
+
+De grootste sprinkhaan van het land. Zingt op zomeravonden urenlang vanuit het hoge gras.
+
+### Gewoon spitskopje
+
+*Conocephalus dorsalis*
+
+![Felgroene sprinkhaan met korte bruine vleugels, lange sprieten en een gebogen bruine legboor, tussen groene bladeren](3d45ff51f345892b)
+
+Houdt van natte, dichte ruigte, en verstopt zich graag achter een stengel.
+
+### Kustsprinkhaan
+
+*Chorthippus albomarginatus*
+
+![Strokleurige sprinkhaan met een lichte streep langs de vleugel, tussen droog gras](c47b259c68925708)
+
+Leeft ondanks zijn naam in het hele land. Te herkennen aan de lichte streep langs de vleugel.
+
+### Bruine sprinkhaan
+
+*Chorthippus brunneus*
+
+![Lichtbruine sprinkhaan met een oranje punt aan het achterlijf, op een groen blad](12b13d48c7c78e83)
+
+Houdt van kale, warme plekken. Hij vliegt goed, en is er snel bij als ergens grond open ligt.
+
+### Ratelaar
+
+*Chorthippus biguttulus*
+
+![Grijsbruine sprinkhaan, nauwelijks te zien tussen droog gras](3943c4f1499b3c81)
+
+Genoemd naar zijn geluid: een ratel die steeds harder wordt.
+
+### Krasser
+
+*Pseudochorthippus parallelus*
+
+![Lichtbruine sprinkhaan met groene flanken op een groot groen blad](28f9296fdf0a14b0)
+
+Maakt een krassend geluid door zijn poten langs zijn vleugels te wrijven. De meeste kunnen niet vliegen.

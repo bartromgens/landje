@@ -281,6 +281,37 @@
       ]
     },
     {
+      "id": "28f9296fdf0a14b0",
+      "caption": "Een krasser op een blad",
+      "alt": "Lichtbruine sprinkhaan met groene flanken op een groot groen blad",
+      "date": "2022-07-22",
+      "location": null,
+      "in_album": false,
+      "color": "#7a8743",
+      "images": [
+        {
+          "file": "28f9296fdf0a14b0-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "28f9296fdf0a14b0-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "28f9296fdf0a14b0-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "28f9296fdf0a14b0-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "a00703e01ac1a890",
       "caption": "Een smaragdlibel in de zon",
       "alt": "Glanzend groene en bronskleurige libel met groene ogen, op een groot groen blad",
@@ -337,6 +368,37 @@
         },
         {
           "file": "d151a45f65a866c7-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "569a85a3f1fb5483",
+      "caption": "Een grote groene sabelsprinkhaan in het maaisel",
+      "alt": "Grote, felgroene sprinkhaan tussen droog gras",
+      "date": "2023-08-11",
+      "location": null,
+      "in_album": true,
+      "color": "#8f835d",
+      "images": [
+        {
+          "file": "569a85a3f1fb5483-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "569a85a3f1fb5483-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "569a85a3f1fb5483-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "569a85a3f1fb5483-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -1109,6 +1171,37 @@
       ]
     },
     {
+      "id": "12b13d48c7c78e83",
+      "caption": "Een bruine sprinkhaan op een grasblad",
+      "alt": "Lichtbruine sprinkhaan met een oranje punt aan het achterlijf, op een groen blad",
+      "date": "2025-07-18",
+      "location": null,
+      "in_album": true,
+      "color": "#707247",
+      "images": [
+        {
+          "file": "12b13d48c7c78e83-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "12b13d48c7c78e83-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "12b13d48c7c78e83-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "12b13d48c7c78e83-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "5e7c4c188feb7908",
       "caption": "Het gereedschap hangt het hele jaar onder een boom",
       "alt": "Twee houten zeisstelen hangen met een oranje band aan een dikke boomstam, met ander gereedschap ernaast",
@@ -1169,6 +1262,32 @@
         {
           "file": "c2a9cf178984e1d8-1000.webp",
           "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "c47b259c68925708",
+      "caption": "Een kustsprinkhaan, goed verstopt in het maaisel",
+      "alt": "Strokleurige sprinkhaan met een lichte streep langs de vleugel, tussen droog gras",
+      "date": "2025-08-29",
+      "location": null,
+      "in_album": true,
+      "color": "#7d796a",
+      "images": [
+        {
+          "file": "c47b259c68925708-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "c47b259c68925708-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "c47b259c68925708-750.webp",
+          "width": 750,
           "height": 1000
         }
       ]
@@ -2787,6 +2906,37 @@
       ]
     },
     {
+      "id": "3d45ff51f345892b",
+      "caption": "Een gewoon spitskopje tussen het groen",
+      "alt": "Felgroene sprinkhaan met korte bruine vleugels, lange sprieten en een gebogen bruine legboor, tussen groene bladeren",
+      "date": "2026-07-31",
+      "location": null,
+      "in_album": true,
+      "color": "#667d40",
+      "images": [
+        {
+          "file": "3d45ff51f345892b-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "3d45ff51f345892b-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "3d45ff51f345892b-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "3d45ff51f345892b-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "adbe87d96fb88d9c",
       "caption": "Een poel dieper graven",
       "alt": "Iemand met een pet en blauwe handschoenen graaft met een schep in een donkere kuil, met een laagje water onderin",
@@ -2942,6 +3092,37 @@
         },
         {
           "file": "8094e87c39107bbe-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "3943c4f1499b3c81",
+      "caption": "Een ratelaar in het droge gras",
+      "alt": "Grijsbruine sprinkhaan, nauwelijks te zien tussen droog gras",
+      "date": "2026-08-08",
+      "location": null,
+      "in_album": false,
+      "color": "#776653",
+      "images": [
+        {
+          "file": "3943c4f1499b3c81-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "3943c4f1499b3c81-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "3943c4f1499b3c81-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "3943c4f1499b3c81-1000.webp",
           "width": 1000,
           "height": 1000
         }
