@@ -588,6 +588,48 @@ Genoemd naar zijn geluid: een ratel die steeds harder wordt.
 
 Maakt een krassend geluid door zijn poten langs zijn vleugels te wrijven. De meeste kunnen niet vliegen.
 
+## Spinnen
+
+### Wespspin
+
+*Argiope bruennichi*
+
+![Spin met een geel, wit en zwart gestreept achterlijf en gestreepte poten, tussen het gras](2c03e62ed3ca38c4)
+
+Geel met zwart gestreept, als een wesp. Maakt haar web laag in het hoge gras.
+
+### Rietkruisspin
+
+*Larinioides cornutus*
+
+![Behaarde spin met een bol, wit en grijs getekend achterlijf op kluiten klei](41b9d32fd395b35d)
+
+Houdt van riet en hoog gras bij het water. Overdag verstopt ze zich, 's avonds zit ze in haar web.
+
+### Moeraskrabspin
+
+*Xysticus ulmi*
+
+![Kleine, brede, lichtbruine spin met gebogen voorpoten op een groen blad](4a5347850686a76a)
+
+Maakt geen web, maar wacht op een plant tot er iets langskomt.
+
+### Kraamwebspin
+
+*Pisaura mirabilis*
+
+![Lichtbruine spin met lange, gespreide poten en een lichte streep over de kop, op groen mos](7ba37c9a1d89f56a)
+
+Spint een tentje voor haar jongen. Het mannetje brengt een ingepakt insect mee als cadeau.
+
+### Wolfspin
+
+*Pardosa*
+
+![Donkerbruine spin met lange poten op een lichtgroen blad](a4bec16c866074ee)
+
+Jaagt rennend over de grond, zonder web. De jongen reizen mee op de rug van hun moeder.
+
 ## Amfibieën
 
 ### Gewone pad
