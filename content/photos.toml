@@ -2,376 +2,460 @@
 # "Soort?" is a guess from the photo, not used on the site. Put the name in the caption if it is right.
 
 ["20220722_171151.jpg"]
+id = "d8854c39263f5e11"
 # Soort? grote wederik
 caption = "Grote wederik tussen het riet"
 alt = "Close-up van een plant met trossen gele, stervormige bloemen en donkergroen blad"
 
 ["20220722_173037.jpg"]
+id = "37eed5bbbb8f418b"
 # Soort? rups van de sint-jacobsvlinder
 caption = "Een rups van de sint-jacobsvlinder"
 alt = "Rups met zwarte en oranjegele strepen op een groene stengel"
 
 ["20240622_160450.jpg"]
+id = "36facf874b0954c6"
 # Soort? gele plomp
 caption = "Gele plomp in de sloot"
 alt = "Grote ronde, groene bladeren en een gele bloem op donker water, met gras langs de oever"
 
 ["20240622_161345.jpg"]
+id = "4a31f310c5eee8a3"
 # Soort? speerdistel, met een hommel en een zweefvlieg
 caption = "Druk bezoek op een speerdistel"
 alt = "Paarse speerdistelbloem met een hommel en een kleiner, geel met zwart gestreept insect erop"
 
 ["20240622_175445.jpg"]
+id = "b598ad1b759aa1dc"
 caption = "Een zee van geel"
 alt = "Brede strook met gele bloemen, daarachter een grote boom, grasland en een rij hoge bomen"
 
 ["20240713_144513.jpg"]
+id = "6f16453f863518d1"
 caption = "Bloemen in het hoge gras: speerdistel, echte berenklauw, reukeloze kamille, jakobskruiskruid en late guldenroede"
 alt = "Ruig grasland met paarse, gele en witte bloemen onder een bewolkte lucht, met bomen en een huis op de achtergrond"
 
 ["20240713_144551.jpg"]
+id = "68b4ff07ab88106d"
 # Soort? jakobskruiskruid en reukeloze kamille
 caption = "Reukeloze kamille en late guldenroede"
 alt = "Hoge gele bloemen en witte bloemen met een geel hart in het gras, met een schuurtje erachter"
 
 ["20240713_163239.jpg"]
+id = "41728a70333138f0"
 # Soort? moerasspirea
 caption = "Moerasspirea langs de sloot"
 alt = "Roomwitte bloempluimen tussen hoog groen, met daarachter een kort weiland en bomen"
 
 ["20250502_163749.jpg"]
+id = "df037fb14bc7ee98"
 caption = "Een populier in het voorjaar"
 alt = "Hoge boom met jong blad in groen grasland, onder een strakblauwe lucht"
 
 ["20250502_164453.jpg"]
+id = "dda57c65495b530c"
 caption = "Het grasland in mei"
 alt = "Metalen hek tussen hoog gras en bloemen, met daarachter het grasland en een rij populieren onder een blauwe lucht"
 
 ["20250516_155335.jpg"]
+id = "c2772cd44b969e7e"
 caption = "Het populierenbos in mei"
 alt = "Rijen hoge populieren met fris groen blad, met zonlicht op het gras ervoor"
 
 ["20250704_133811.jpg"]
+id = "257fde2f5aefdf32"
 caption = "Knoopkruid in bloei"
 alt = "Veel paarse bloemen en bruine knoppen van knoopkruid, met bomen op de achtergrond"
 
 ["20250711_151945.jpg"]
+id = "1a4266a10a9b5baf"
 # Soort? grote kaardebol
 caption = "Twee hommels op een kaardenbol"
 alt = "Stekelige bloembol met een ring van paarse bloemetjes, met aan elke kant een hommel"
 
 ["20250829_141110.jpg"]
+id = "5e7c4c188feb7908"
 caption = "Het gereedschap hangt het hele jaar onder een boom"
 alt = "Twee houten zeisstelen hangen met een oranje band aan een dikke boomstam, met ander gereedschap ernaast"
 
 ["20250926_134510.jpg"]
+id = "8e358078a12856c2"
 # Soort? kleine watersalamander
 caption = "Een kleine watersalamander onder een blad"
 alt = "Bruine salamander met donkere vlekjes op de grond, half onder een dor blad"
 show_on_map = false
 
 ["20260410_gemaaid.jpg"]
+id = "677830123d90d3bb"
 caption = "Gezeist gras op kleine hopen"
 alt = "Kort groen gras met kleine hopen vers gemaaid gras, met bomen en gebouwen in de verte onder een bewolkte lucht"
 
 ["20260410_hek.jpg"]
+id = "d736cc696fbbf560"
 caption = "Gele bloemen bij het hek"
 alt = "Veel gele bloemen voor een metalen hek, met daarachter het grasland en een rij nog bijna kale populieren"
 
 ["20260410_poel1.jpg"]
+id = "e5ec98cad6511eed"
 caption = "Het begin van de eerste poel"
 alt = "Kleine, pas gegraven kuil met een laagje water en een hoop klei ernaast, in groen gras met kaardenbollen"
 
 ["20260424_bos.jpg"]
+id = "da65a88642e3c0eb"
 caption = "Jong blad in het populierenbos"
 alt = "Hoge, slanke populieren met fris groen en geel blad, met zon tussen de stammen en lange schaduwen op het gras"
 
 ["20260424_glassnijder.jpg"]
+id = "d1333b5bde9721d8"
 caption = "Een glassnijder in het gras"
 alt = "Zwarte libel met groene en blauwe vlekken en doorzichtige vleugels, op een droge stengel"
 show_on_map = false
 
 ["20260424_pinksterbloem.jpg"]
+id = "b891f526cfa7416c"
 # Soort? pinksterbloem
 caption = "Pinksterbloemen in het gras"
 alt = "Groep kleine witte bloemen tussen hoog groen gras"
 
 ["20260424_spullen.jpg"]
+id = "7fd2b1237d446634"
 caption = "De spullen onder de populier"
 alt = "Tassen, kleding en gereedschap bij de stam van een dikke populier, met twee lage stoeltjes verderop in het gras"
 
 ["20260424_zeis.jpg"]
+id = "d32dc3bb2f41d85a"
 caption = "Met de zeis in de lucht"
 alt = "Bart houdt lachend een zeis boven zijn hoofd in het grasland, met een zeil vol gemaaid gras vooraan"
 
 ["20260508_121100.jpg"]
+id = "aa468d3387dc98b0"
 # Soort? klein geaderd witje
 caption = "Een klein geaderd witje op gele bloemen"
 alt = "Witte vlinder met donkere aders op de vleugels, op een gele bloem"
 
 ["20260508_124134.jpg"]
+id = "b4133ef083428791"
 # Soort? fluitenkruid
 caption = "Fluitenkruid langs het bos"
 alt = "Witte bloemschermen in het hoge gras, met rijen populieren erachter"
 
 ["20260508_134935.jpg"]
+id = "07774c2fa06a9f7f"
 # Soort? kale jonker
 caption = "De eerste kale jonker bloem gaat open"
 alt = "Close-up van een distel met een open paarse bloem en veel dichte knoppen"
 
 ["20260508_kikker.jpg"]
+id = "14b019a9ac2f09f5"
 caption = "Een kikker in de eerste poel"
 alt = "Kikker met lichte strepen, met alleen de kop boven donker water, tussen groene stengels"
 show_on_map = false
 
 ["20260508_poel1.jpg"]
+id = "4fa98433c7ad96aa"
 caption = "De eerste poel, een maand later"
 alt = "Smalle poel met donker, spiegelend water in hoog groen gras, met rijen populieren erachter"
 
 ["20260508_poel2.jpg"]
+id = "57c1a06a13b78b99"
 caption = "Graven aan de tweede poel"
 alt = "Bart staat lachend met een kluit klei in zijn handen achter een pas gegraven kuil met water, met een schep ernaast"
 
 ["20260516_093741-EDIT.jpg"]
+id = "4f315b099a64396c"
 # Soort? veldzuring
 caption = "Veldzuring in het grasland"
 alt = "Roodbruine planten in groen grasland, met een rij populieren onder een bewolkte lucht"
 
 ["20260516_kikker.jpg"]
+id = "421a262865bacfb6"
 caption = "Een kikker tussen het gras"
 alt = "Bruine kikker met een donkere vlek achter het oog, half verscholen achter brede groene grassprieten"
 show_on_map = false
 
 ["20260516_kleine_vuurvlinder.jpg"]
+id = "d29a5ce3737d5622"
 caption = "Een kleine vuurvlinder op droog gras"
 alt = "Kleine vlinder met oranje voorvleugels met zwarte stippen en donkere achtervleugels, op verdroogd gras"
 
 ["20260522_kikker.jpg"]
+id = "1b9f2982b5d8fa8f"
 caption = "Een kikker in de tweede poel"
 alt = "Bruine kikker met zwarte vlekken en een felgroene streep over de rug, in troebel water met stukjes stro"
 show_on_map = false
 
 ["20260522_poel3.jpg"]
+id = "634d935587fedda7"
 caption = "Het begin van de derde poel"
 alt = "Smalle, pas gegraven kuil met bruin water, met een hoop kluiten klei ernaast en hoge populieren erachter"
 
 ["20260530_gemaaid.jpg"]
+id = "1fc47253a4975e5c"
 caption = "Pas gezeist gras, met de hoop erachter"
 alt = "Lang gemaaid gras op de grond met een hoop hooi in het midden, voor een rij hoge populieren"
 
 ["20260530_poel3.jpg"]
+id = "ecf80f22141f1bf1"
 caption = "De derde poel krijgt vorm"
 alt = "Ondiepe kuil met natte klei en een strook bruin water, naast een hoop droog gras en met populieren erachter"
 in_album = false
 
 ["20260530_zeisen.jpg"]
+id = "13a796aa5d206a92"
 caption = "Zeisen in het hoge gras"
 alt = "Iemand met een zonnehoed, op de rug gezien, maait met een zeis in hoog gras, met kaardenbollen en margrieten vooraan"
 
 ["20260711_172851.jpg"]
+id = "7a0ebae679f448ef"
 caption = "Kattenstaart langs de sloot"
 alt = "Hoge paarse bloemen van de kattenstaart langs een smalle sloot, met een weiland en een lange schuur in de verte"
 
 ["20260711_202537.jpg"]
+id = "813bbf899bab5e8b"
 # Soort? ruikloze kamille
 caption = "Reukeloze kamille in de avondzon"
 alt = "Witte bloemen met een geel hart tussen lang, geel gras in laag zonlicht"
 
 ["20260711_203402.jpg"]
+id = "16a94727e1e49f0b"
 caption = "Avondlicht op de populieren"
 alt = "Hoge populieren in warm avondlicht, met gras en een pluk paarse bloemen ervoor"
 
 ["20260719_114625.jpg"]
+id = "fcbda592ffe5ab5e"
 caption = "Grasland en bos in juli"
 alt = "Grasland vol uitgebloeide distels met een pluk paarse bloemen, voor een rij hoge populieren"
 
 ["20260719_115222.jpg"]
+id = "43aec0821994ab55"
 # Soort? speerdistel
 caption = "Een speerdistel voor het bos"
 alt = "Grote distel met paarse bloemen en veel knoppen in groen gras, met het populierenbos erachter"
 
 ["20260719_143157.jpg"]
+id = "9ecd413c1bb54a6a"
 caption = "Kattenstaart tussen het hoge gras"
 alt = "Paarse bloemen van de kattenstaart in hoog gras, met pluizige uitgebloeide distels erachter"
 
 ["20260719_143912.jpg"]
+id = "41a8649140ffeff8"
 caption = "Kort, hoog en ruig bij elkaar"
 alt = "Fris groen gras vooraan, daarachter hogere planten en geel gras, met de bosrand onder witte wolken"
 
 ["20260719_145139.jpg"]
+id = "c4cbd7216562ad5e"
 # Soort? jakobskruiskruid
 caption = "Jakobskruiskruid in het droge gras"
 alt = "Plant met gele bloemen in droog, kort gras, met distels en roodbruine planten eromheen"
 
 ["20260719_145205.jpg"]
+id = "10e37974b75b0e35"
 caption = "Reukeloze kamille en akkerdistel"
 alt = "Grasland met witte bloemen, paarse distels en distelpluis, onder een blauwe lucht met witte wolken"
 
 ["20260719_kattenstaart.jpg"]
+id = "ee3a7440a925bb9f"
 caption = "Kattenstaart tussen de distels"
 alt = "Hoge paarse bloemen van de kattenstaart in een veld met uitgebloeide distels, met bomen en een schuur erachter"
 in_album = false
 
 ["20260719_poel.jpg"]
+id = "2c9ceb421b133b87"
 caption = "Een poel met nog een beetje water"
 alt = "Uitgegraven kuil met donkere klei en een laagje troebel water, tussen hoog groen gras en droog maaisel"
 
 ["20260731_bruin_blauwtje.jpg"]
+id = "e4c8728c31d82f5d"
 # Soort? bruin blauwtje
 caption = "Een bruin blauwtje op kattenstaart"
 alt = "Kleine bruine vlinder met zwarte stippen en oranje vlekken op de dichte vleugels, op een paarse bloem"
 
 ["20260731_heidelibel.jpg"]
+id = "e910257ca9e21d66"
 # Soort? A darter; which one is not clear from the photo.
 caption = "Een rode heidelibel in het gras"
 alt = "Libel met een rood achterlijf en doorzichtige vleugels op een uitgebloeide plant, tussen brede groene grassprieten"
 
 ["20260731_zweefvlieg.jpg"]
+id = "32ecbbbeda5bfa0c"
 # Soort? jakobskruiskruid; the hoverfly is not identified.
 caption = "Een zweefvlieg op jakobskruiskruid"
 alt = "Zweefvlieg met grote donkere ogen en een oranjebruin met zwart achterlijf op een gele bloem"
 
 ["20260808_143306.jpg"]
+id = "adbe87d96fb88d9c"
 caption = "Een poel dieper graven"
 alt = "Iemand met een pet en blauwe handschoenen graaft met een schep in een donkere kuil, met een laagje water onderin"
 
 ["20260808_154439.jpg"]
+id = "9d7f71aa9a4b8806"
 caption = "Kattenstaart en kaardenbol in het droge grasland"
 alt = "Verdroogd, geel gras met paarse bloemen van de kattenstaart, bruine kaardenbollen en biezen, met een bosrand erachter"
 
 ["20260808_162730.jpg"]
+id = "3877c232b9b6a112"
 caption = "Een uitgediepte poel, met alleen onderin nog water"
 alt = "Diepe, smalle kuil met droge, gebarsten klei en wat water op de bodem, met hoog groen gras eromheen"
 in_album = false
 
 ["20260906_102247~2.jpg"]
+id = "1898ebeca987a15d"
 # Soort? bruin blauwtje.
 caption = "Een bruin blauwtje in de ochtendzon"
 alt = "Kleine bruine vlinder met oranje vlekken langs de vleugelrand, op een witte bloem met een geel hart"
 
 ["20260906_143907.jpg"]
+id = "0e873bf42bf45bda"
 # Soort? groene kikker
 caption = "Een groene kikker in de klei"
 alt = "Groene kikker met een lichte streep over de rug, half verscholen tussen brokken grijze klei"
 show_on_map = false
 
 ["20260906_hak.jpg"]
+id = "a7a7e174e33a1aea"
 caption = "De hak in de vrijgemaakte grond"
 alt = "Hak met een korte houten steel in kale, losgehakte grond met resten stro en gras"
 in_album = false
 
 ["20260906_hoop.jpg"]
+id = "7032b29f90d8ea88"
 caption = "Het geharkte gras op een hoop"
 alt = "Grote hoop droog gras met een gele hark ertegenaan, in ruig grasland onder een blauwe lucht met wolken"
 
 ["20260906_pad.jpg"]
+id = "31b2199c16b3ba70"
 caption = "Een pad naar het bos, door de akkerdistels"
 alt = "Smal pad door hoge, deels uitgebloeide distels naar een bos met hoge populieren"
 
 ["20260918_142203.jpg"]
+id = "bb35a9eecdbf09e2"
 # Soort? groene kikkers
 caption = "Vier groene kikkers in het water"
 alt = "Vier groene kikkers in ondiep water tussen dunne stengels, een ervan zit op de kant"
 show_on_map = false
 
 ["20260918_142720.jpg"]
+id = "05ceb715b985ee71"
 caption = "Het grasland in september"
 alt = "Ruig grasland met bruine, uitgebloeide planten en graspollen, met bomen en een huis in de verte"
 
 ["20260918_poel3.jpg"]
+id = "57d1fa59bc4be1db"
 caption = "De derde poel wordt breder"
 alt = "Afgegraven rand van donkere klei rond een kleine poel met planten, met een zeis in het gras en populieren erachter"
 
 ["20260918_poel3_rand.jpg"]
+id = "099839cc3eb99665"
 caption = "De nieuwe rand van de derde poel"
 alt = "Afgegraven strook klei naast een poel met een beetje water en groene planten"
 in_album = false
 
 ["20260925_gezeist.jpg"]
+id = "7230304790e94a9e"
 caption = "Een gezeiste strook, met de zeis er nog bij"
 alt = "Gemaaid gras met een lange rij maaisel en de steel van een zeis, met bomen in de verte onder een strakblauwe lucht"
 
 ["20260925_poel3.jpg"]
+id = "10f1fbdafd75e8f9"
 caption = "De derde poel, nu iets breder"
 alt = "Diepe kuil met planten en losse aarde in het gras, met een stoeltje ernaast en hoge populieren erachter"
 
 ["20260925_poel4.jpg"]
+id = "324bfd4eded29293"
 caption = "Het begin van de vierde poel"
 alt = "Langwerpige, ondiepe kuil in gemaaid gras met een zeis over de rand, met bomen en een huis in de verte"
 in_album = false
 
 ["20261002_gezeist.jpg"]
+id = "d35abb50628b0fc3"
 caption = "Een pas gezeist stuk grasland"
 alt = "Grasland met gemaaid gras en afgesneden blad op de grond, met bomen en gebouwen in de verte onder een blauwe lucht"
 in_album = false
 
 ["20261002_poel4.jpg"]
+id = "3e1aa78d9b7e3c16"
 caption = "De eerste laag van de vierde poel is eruit"
 alt = "Langwerpige, ondiepe kuil met donkere klei in het gras, met een schep, een stoeltje en hoge bomen erachter"
 
 ["20261002_spinnenweb.jpg"]
+id = "3491e2efeac4a6b8"
 caption = "Een spinnenweb vol druppels"
 alt = "Groot spinnenweb met glinsterende druppels tussen uitgebloeide stengels, met groen gras erachter"
 
 ["20261030_121316.jpg"]
+id = "972a888419460070"
 caption = "Een gegraven poel in de herfst"
 alt = "Kleine poel met donker water waarin de lucht weerspiegelt, met gras en gevallen blad eromheen"
 
 ["20261030_154422.jpg"]
+id = "54024747e9b57757"
 caption = "Herfstkleuren rond het grasland"
 alt = "Grasland met een klein stuk water en hopen aarde in laag zonlicht, met oranje bomen en een huis in de verte"
 
 ["20261030_strava_hommel.jpg"]
+id = "2a0b569f64a25166"
 # Soort? steenhommel op een speerdistel
 caption = "Een steenhommel op een speerdistel"
 alt = "Zwarte hommel met een oranjerood achterlijf op een paarse distelbloem"
 
 ["20261030_strava_hoop.jpg"]
+id = "e33609f8d4128a88"
 caption = "Het gezeiste gras op een hoop"
 alt = "Grote hoop droog gras in het grasland, met een rij hoge populieren in herfstkleuren erachter"
 
 ["20261030_strava_populieren.jpg"]
+id = "4a0af02eee5a308e"
 caption = "De populieren in de herfst"
 alt = "Hoge populieren met groen en geel blad tegen een blauwe lucht, met hoog gras ervoor"
 
 ["DSCF0013.JPG"]
+id = "3f39cd1c2e9af21a"
 # Soort? A bird, maybe an owl.
 caption = "Nachtelijk bezoek van een bosuil (?) voor de wildcamera"
 alt = "Zwart-witfoto in het donker: de bewogen vleugels van een vogel vlak voor de camera, boven het gras"
 
 ["DSCF0019.JPG"]
+id = "6c7731daa885963d"
 caption = "Een ree in het bos"
 alt = "Ree met de kop omlaag in het gras, met rijen populieren erachter"
 
 ["image-6e91da7e-a378-4a57-b240-cd1b78a68a798842998887897683659.jpg"]
+id = "33e0f946f17ab845"
 caption = "Kattenstaart in bloei"
 alt = "Hoge paarse bloemen van de kattenstaart in een ruig veld, met een grote boom erachter"
 
 ["20220722_173200_bont_zandoogje.jpg"]
+id = "a22bfd5c3a43353b"
 caption = "Een bont zandoogje op jakobskruiskruid, met een halve vleugel kwijt"
 alt = "Bruine vlinder met lichte vlekken en oogvlekken op een gele bloem; van de rechtervleugel is een stuk weg"
 
 ["20250704_161200_landkaartje.jpg"]
+id = "d076f7c251ae7c8f"
 caption = "Een landkaartje op de berenklauw, met een rood kevertje ernaast"
 alt = "Zwarte vlinder met witte banden op witte bloemen, met een oranje kever naast de vleugel"
 
 ["20250711_152100_argusvlinder.jpg"]
+id = "37e516bfa89721ee"
 caption = "Een argusvlinder op een paarse bloem"
 alt = "Vlinder met een grijs gemarmerde ondervleugel en een oogvlek op de oranjebruine voorvleugel"
 
 ["20250718_155200_dagpauwoog.jpg"]
+id = "982a924a2408b77f"
 caption = "Een dagpauwoog op de grond"
 alt = "Roodbruine vlinder met vier grote, blauwe oogvlekken, op kale grond met steentjes"
 
 ["20260516_132900_kleine_vuurvlinder.jpg"]
+id = "e49089502a965dbd"
 caption = "Een kleine vuurvlinder van dichtbij"
 alt = "Kleine vlinder met oranje voorvleugels met zwarte stippen en donkere achtervleugels met een oranje rand"
 in_album = false
 
 ["20260808_153900_groot_koolwitje.jpg"]
+id = "202d4b899b54b3fc"
 caption = "Een groot koolwitje op een speerdistel"
 alt = "Witte vlinder met een zwarte stip en een lichtgele achtervleugel op een paarse distel"
 
 ["20260918_143900_distelvlinder.jpg"]
+id = "890bfe153a6827c8"
 caption = "Een distelvlinder in het maaisel"
 alt = "Vlinder met dichte, bruin met wit gemarmerde vleugels en vier oogvlekken, tussen droog gras"
