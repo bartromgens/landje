@@ -113,6 +113,17 @@ def test_every_photo_of_the_residents_exists() -> None:
     assert {photo["id"] for photo in json.loads(PHOTOS_JSON.read_text())["photos"]} >= set(used)
 
 
+def test_the_committed_species_count_matches_the_residents() -> None:
+    residents = PHOTOS_JSON.with_name("bewoners.md")
+    count = (
+        len(re.findall(r"^### ", residents.read_text(), re.MULTILINE))
+        if residents.is_file()
+        else None
+    )
+    # Run import_photos when this fails.
+    assert json.loads(PHOTOS_JSON.read_text())["home"]["species"] == count
+
+
 def test_the_committed_logbook_matches_its_source() -> None:
     entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
     source = read_logbook(PHOTOS_JSON.parents[3] / "content/logboek")

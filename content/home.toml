@@ -20,3 +20,11 @@ highlights = [
   "20250926_134510.jpg",
   "20260711_203402.jpg",
 ]
+
+# The photos in the block "Wie woont hier", in this order.
+residents = [
+  "20260516_132900_kleine_vuurvlinder.jpg",
+  "20260522_144200_goudvenstertje.jpg",
+  "20250704_134600_boomhommel.jpg",
+  "20260516_093500_bloedcicade.jpg",
+]

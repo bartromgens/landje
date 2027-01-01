@@ -197,7 +197,7 @@ def test_selects_the_home_photos_in_order(source: Path, output: Path) -> None:
     photos, warnings = run(source, output)
     a, b, c = (photo["id"] for photo in photos)
     home = json.loads((output / "photos.json").read_text())["home"]
-    assert home == {"overview": b, "highlights": [c, a]}
+    assert home == {"overview": b, "highlights": [c, a], "residents": [], "species": None}
     assert "a.jpg: on home without alt" in warnings
     assert "b.jpg: on home without alt" in warnings
     assert "c.jpg" not in warnings
@@ -209,7 +209,7 @@ def test_warns_without_a_home_selection(source: Path, output: Path) -> None:
     _, warnings = run(source, output)
     assert "no home.toml" in warnings
     home = json.loads((output / "photos.json").read_text())["home"]
-    assert home == {"overview": None, "highlights": []}
+    assert home == {"overview": None, "highlights": [], "residents": [], "species": None}
 
 
 @pytest.mark.parametrize(
@@ -220,6 +220,9 @@ def test_warns_without_a_home_selection(source: Path, output: Path) -> None:
         ('highlights = ["a.jpg", "a.jpg"]', "twice"),
         ('highlights = "a.jpg"', "must be a list"),
         ('overveiw = "a.jpg"', 'unknown setting "overveiw"'),
+        ('residents = ["a.jpg", "b.jpg"]', 'no photo named "b.jpg"'),
+        ('residents = ["a.jpg", "a.jpg"]', "a photo is in residents twice"),
+        ('residents = "a.jpg"', "residents must be a list"),
         ("overview =", "home.toml"),
     ],
 )
@@ -231,6 +234,33 @@ def test_a_mistake_in_the_home_selection_changes_nothing(
     with pytest.raises(CommandError, match=message):
         run(source, output)
     assert not output.exists()
+
+
+def test_selects_the_photos_of_the_residents_in_order(source: Path, output: Path) -> None:
+    for day, name in enumerate(["a.jpg", "b.jpg"], start=1):
+        add(source, name, location=INSIDE, taken=f"2026:05:0{day} 08:00:00")
+    (source / "photos.toml").write_text('["b.jpg"]\nin_album = false\n')
+    (source / "home.toml").write_text('residents = ["b.jpg", "a.jpg"]\n')
+    photos, warnings = run(source, output)
+    ids = {photo["in_album"]: photo["id"] for photo in photos}
+    home = json.loads((output / "photos.json").read_text())["home"]
+    assert home["residents"] == [ids[False], ids[True]]
+    assert "b.jpg: on home without alt" in warnings
+
+
+def test_counts_the_species_of_the_residents(source: Path, output: Path) -> None:
+    add(source, "a.jpg")
+    output.mkdir()
+    residents = output / "bewoners.md"
+    residents.write_text(
+        "# Wie woont hier\n\n## Vlinders\n\n### Een\n\n### Twee\n\n## Vogels\n\n### Drie\n"
+    )
+    run(source, output)
+    assert json.loads((output / "photos.json").read_text())["home"]["species"] == 3
+
+    residents.unlink()
+    run(source, output)
+    assert json.loads((output / "photos.json").read_text())["home"]["species"] is None
 
 
 def test_makes_a_preview_image_of_the_overview(source: Path, output: Path) -> None:

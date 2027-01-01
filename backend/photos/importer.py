@@ -174,6 +174,10 @@ def import_photos(
     ]
     _check_pages(output, set(names))
     home = _read_home(source / "home.toml", ids, report)
+    groups = species_groups(output / "bewoners.md")
+    # For the block "Wie woont hier"; none without the file, which leaves the block out.
+    has_residents = (output / "bewoners.md").is_file()
+    home["species"] = sum(group.count for group in groups) if has_residents else None
     pages = _read_previews(source / "previews.toml", ids)
     logbook: list[dict[str, Any]] = [
         {
@@ -187,7 +191,7 @@ def import_photos(
         }
         for visit in visited
     ]
-    shown = {home["overview"], *home["highlights"]}
+    shown = {home["overview"], *home["highlights"], *home["residents"]}
     for photo_entry in photos:
         if photo_entry["id"] in shown and not (photo_entry["alt"] or photo_entry["caption"]):
             report.warnings.append(f"{names[photo_entry['id']]}: on home without alt or caption")
@@ -201,7 +205,7 @@ def import_photos(
     _write_ids(toml, ids, settings)
     report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
     _write_logbook(output, logbook, entry_previews)
-    write_page_previews(output, pages, largest, species_groups(output / "bewoners.md"))
+    write_page_previews(output, pages, largest, groups)
     _write_tracks(source / "tracks", tracks)
     _write_json(output / "werk.json", _read_heatmaps(source / "tracks", parcel))
     return report
@@ -379,27 +383,33 @@ def _read_settings(path: Path) -> dict[str, dict[str, Any]]:
 
 
 def _read_home(path: Path, ids: dict[str, str], report: Report) -> dict[str, Any]:
-    """The photos on the home page, as IDs: one overview, and the highlights in order."""
+    """The photos on the home page, as IDs: one overview, and the highlights and those of the
+    block "Wie woont hier" in order."""
     if not path.is_file():
         report.warnings.append(f"no {path.name}, so the home page shows no photos")
-        return {"overview": None, "highlights": []}
+        return {"overview": None, "highlights": [], "residents": []}
     try:
         home = tomllib.loads(path.read_text(encoding="utf-8"))
     except ValueError as error:
         raise ImportFailed(f"{path.name}: {error}") from error
-    if unknown := home.keys() - {"overview", "highlights"}:
+    if unknown := home.keys() - {"overview", "highlights", "residents"}:
         raise ImportFailed(f'{path.name}: unknown setting "{min(unknown)}"')
-    overview, highlights = home.get("overview"), home.get("highlights", [])
-    if not isinstance(highlights, list):
-        raise ImportFailed(f"{path.name}: highlights must be a list of photo names")
-    for name in [*highlights, *([] if overview is None else [overview])]:
+    overview = home.get("overview")
+    lists = {key: home.get(key, []) for key in ("highlights", "residents")}
+    for key, names in lists.items():
+        if not isinstance(names, list):
+            raise ImportFailed(f"{path.name}: {key} must be a list of photo names")
+    highlights, residents = lists.values()
+    for name in [*highlights, *residents, *([] if overview is None else [overview])]:
         if not isinstance(name, str) or name not in ids:
             raise ImportFailed(f'{path.name}: there is no photo named "{name}"{REMOVED}')
-    if len(set(highlights)) != len(highlights):
-        raise ImportFailed(f"{path.name}: a photo is in highlights twice")
+    for key, names in lists.items():
+        if len(set(names)) != len(names):
+            raise ImportFailed(f"{path.name}: a photo is in {key} twice")
     return {
         "overview": ids[overview] if overview is not None else None,
         "highlights": [ids[name] for name in highlights],
+        "residents": [ids[name] for name in residents],
     }
 
 
