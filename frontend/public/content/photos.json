@@ -374,6 +374,37 @@
       ]
     },
     {
+      "id": "c2c43d32171ac0f8",
+      "caption": "Een heikikker in het droge gras",
+      "alt": "Kleine bruine kikker met een brede lichte streep over de rug, tussen droog gras",
+      "date": "2023-06-17",
+      "location": null,
+      "in_album": false,
+      "color": "#957a5f",
+      "images": [
+        {
+          "file": "c2c43d32171ac0f8-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "c2c43d32171ac0f8-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "c2c43d32171ac0f8-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "c2c43d32171ac0f8-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "569a85a3f1fb5483",
       "caption": "Een grote groene sabelsprinkhaan in het maaisel",
       "alt": "Grote, felgroene sprinkhaan tussen droog gras",
@@ -2420,6 +2451,37 @@
       ]
     },
     {
+      "id": "83386dcb4b37256d",
+      "caption": "Een gewone pad in de natte klei",
+      "alt": "Bruine pad met een wrattige huid en een oranje oog, bijna onzichtbaar op natte klei",
+      "date": "2026-07-11",
+      "location": null,
+      "in_album": true,
+      "color": "#88837d",
+      "images": [
+        {
+          "file": "83386dcb4b37256d-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "83386dcb4b37256d-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "83386dcb4b37256d-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "83386dcb4b37256d-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "2c9ceb421b133b87",
       "caption": "Een poel met nog een beetje water",
       "alt": "Uitgegraven kuil met donkere klei en een laagje troebel water, tussen hoog groen gras en droog maaisel",
@@ -2716,6 +2778,37 @@
           "file": "10e37974b75b0e35-1440.webp",
           "width": 1440,
           "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "dd1d05c0a9c1a42f",
+      "caption": "Een bruine kikker op de klei",
+      "alt": "Lichtbruine kikker tussen stengels op donkere grond",
+      "date": "2026-07-19",
+      "location": null,
+      "in_album": false,
+      "color": "#7f776c",
+      "images": [
+        {
+          "file": "dd1d05c0a9c1a42f-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "dd1d05c0a9c1a42f-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "dd1d05c0a9c1a42f-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "dd1d05c0a9c1a42f-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
