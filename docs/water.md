@@ -14,6 +14,8 @@ In de winter is het land nat en lopen de poelen vol. In een droge zomer zakt het
 | Winterpeil sloot | −0,10 |
 | Laagste stand in de poelen, zomer 2026 | ongeveer −0,40 |
 
+Op de lijn van het [hoogteprofiel](/plan/hoogte) liggen de greppels iets hoger, op +0,16 tot +0,24 m.
+
 De hoogtes komen uit het Actueel Hoogtebestand Nederland. De streefpeilen gelden voor peilgebied LEL430 van Waterschap Rivierenland. Het waterschap schakelt tussen half oktober en half november over op winterpeil.
 
 Het winterpeil is lager dan het zomerpeil. Dat is gunstig voor landbouw, maar het omgekeerde van een natuurlijk verloop.
@@ -39,6 +41,8 @@ De eerdere aanname dat poelen van 60 tot 80 cm op deze klei het hele jaar water 
 [BART: klopt deze stand, en hoe diep zijn poel 1 tot en met 3 nu ongeveer?]
 
 In de grootste poel zijn meer dan acht kikkers tegelijk gezien. Grote kattenstaart, grote waterweegbree en waterpeper hebben zich rond de poelen gevestigd.
+
+Zie [poelen in het beheerplan](beheerplan.md#44-poelen).
 
 ### Richtlijn voor nieuwe poelen in een greppel
 

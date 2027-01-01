@@ -1,5 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import beheerplan from '../../../../../docs/beheerplan.md' with { loader: 'text' };
+import { parseDoc } from '../../doc-page/doc';
 import { settle, testProviders } from '../../testing';
 import { HeightProfile } from './height-profile';
 import { groundParts, heightAt, ProfileData, readProfile } from './profile';
@@ -155,6 +157,23 @@ describe('HeightProfile', () => {
     expect(element.querySelector('.detail')?.getAttribute('aria-label')).toContain(
       'van hoog naar laag: echte valeriaan, grote wederik, moerasspirea, grote kattenstaart',
     );
+  });
+
+  it('links only to pages and headings that exist', async () => {
+    await load(line());
+    const links = Array.from(element.querySelectorAll('a[href^="/"]'), (a) =>
+      a.getAttribute('href'),
+    );
+    expect(links).toEqual([
+      '/plan/beheerplan#63-kweekbed',
+      '/plan/water',
+      '/plan/beheerplan#3-doelsoorten-per-zone',
+    ]);
+    const headings = parseDoc(beheerplan).blocks.map((block) =>
+      block.kind === 'heading' ? `/plan/beheerplan#${block.id}` : '',
+    );
+    const toHeadings = links.filter((link) => link?.includes('#'));
+    expect(headings).toEqual(expect.arrayContaining(toHeadings));
   });
 
   it('has the caption with a link to AHN', async () => {

@@ -9,7 +9,7 @@ Het grasland ligt op zware, kalkloze rivierklei. De grond bevat zeer weinig fosf
 De Bodemkaart van Nederland (1:50.000) geeft hier **Rn47C**: kalkloze poldervaaggrond in rivierklei, zware klei, profielverloop 3, of 3 en 4.
 
 - **Kalkloos:** er is geen kalk die zuur opvangt. De vuistregel dat rivierklei neutraal of kalkrijk is, geldt hier niet.
-- **Zware tussenlaag:** water zakt langzaam weg, waardoor de grond in natte tijden lang nat blijft.
+- **Zware tussenlaag:** water zakt langzaam weg, waardoor de grond in natte tijden [lang nat blijft](/plan/hoogte).
 - **Roest- en grijze vlekken binnen 50 cm:** de grond is periodiek nat.
 - **Krimpscheuren:** in droge zomers scheurt de klei en kan water sneller weg. Zie [water en poelen](water.md).
 
@@ -29,7 +29,7 @@ Eén mengmonster van het grasland, bovenste 10 cm. Bemonsterd op 23 maart 2026, 
 | Lutum | 33% | – |
 | Zuurgraad, pH-KCl | 3,8 | 4,8 – 5,5 |
 
-Het streeftraject is bedoeld voor productief grasland. Voor bloemrijk grasland is weinig fosfaat juist gunstig. De bemestings- en bekalkingsadviezen uit het rapport worden daarom niet gevolgd.
+Het streeftraject is bedoeld voor productief grasland. Voor [bloemrijk grasland](beheerplan.md#3-doelsoorten-per-zone) is weinig fosfaat juist gunstig. De bemestings- en bekalkingsadviezen uit het rapport worden daarom niet gevolgd.
 
 De achtergronddepositie van stikstof is geschat op 1.300 tot 1.800 mol per hectare per jaar.
 

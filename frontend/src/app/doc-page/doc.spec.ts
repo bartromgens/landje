@@ -10,6 +10,17 @@ const html = (markdown: string) =>
     .blocks.map((block) => (block.kind === 'html' ? block.html : ''))
     .join('');
 
+/** Whether `href` on the page `from` leads to a page or a heading that does not exist. */
+function isDead(documents: Record<string, string>, from: string, href: string): boolean {
+  const [path, fragment] = href.split('#');
+  const target = path || from;
+  if (!routes.some((route) => `/${route.path}` === target)) {
+    return true;
+  }
+  const blocks = target in documents ? parseDoc(documents[target]).blocks : [];
+  return !!fragment && !blocks.some((block) => block.kind === 'heading' && block.id === fragment);
+}
+
 describe('parseDoc', () => {
   it('splits a document into headings and text', () => {
     const doc = parseDoc('# Titel\n\nVooraf.\n\n## Eén poel\n\nTekst.\n\n### Diep\n\n## Eén poel');
@@ -38,15 +49,30 @@ describe('parseDoc', () => {
     expect(html('[x](https://example.org/a.md)')).toContain('href="https://example.org/a.md"');
   });
 
+  it('finds a link to a page or heading that does not exist', () => {
+    const documents = { '/plan/water': '# W\n\n## 4.4 Poelen' };
+    expect(isDead(documents, '/plan/water', '/plan/water#44-poelen')).toBe(false);
+    expect(isDead(documents, '/plan/bodem', '/plan/water')).toBe(false);
+    expect(isDead(documents, '/plan/water', '#44-poelen')).toBe(false);
+    expect(isDead(documents, '/plan/water', '/plan/water#4-4-poelen')).toBe(true);
+    expect(isDead(documents, '/plan/water', '#sloot')).toBe(true);
+    expect(isDead(documents, '/plan/water', '/plan/nergens')).toBe(true);
+  });
+
   it('shows the real documents without open questions or dead links', () => {
-    const pages = routes.map((route) => `/${route.path}`);
-    for (const markdown of [achtergrond, beheerplan, bodem, water]) {
+    const documents = {
+      '/achtergrond': achtergrond,
+      '/plan/beheerplan': beheerplan,
+      '/plan/bodem': bodem,
+      '/plan/water': water,
+    };
+    for (const [path, markdown] of Object.entries(documents)) {
       expect(parseDoc(markdown).title).not.toBe('');
       const text = html(markdown);
       expect(text).not.toContain('[BART:');
       for (const [, href] of text.matchAll(/href="([^"]*)"/g)) {
         if (!href.startsWith('https://')) {
-          expect(pages).toContain(href);
+          expect(isDead(documents, path, href), `${path} links to ${href}`).toBe(false);
         }
       }
     }

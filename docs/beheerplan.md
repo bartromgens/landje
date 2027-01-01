@@ -5,6 +5,7 @@
 **Oppervlakte:** ongeveer 2 hectare: 1 hectare grasland en 1 hectare populierenbos
 **Bodem:** kalkloze, zware rivierklei, zie [bodem](bodem.md)
 **Water:** zie [water en poelen](water.md)
+**Hoogte:** zie [hoogte en planten](/plan/hoogte)
 **Bijgewerkt:** december 2026
 
 ## 1. Uitgangspunten
@@ -33,7 +34,7 @@ Een beschermd vegetatietype is niet het doel. Dotterbloemhooiland (Calthion) en 
 | Faunastructuren | ca. 500 m² | Maaiselhopen, takkenrillen, poelranden | Met rust laten, jaarlijks aanvullen |
 | Populierenbos | ca. 1 hectare | IJl bos van Canadese populieren | Niets doen |
 
-De zones in het grasland volgen de hoogteverschillen. Overgangen zijn waardevoller dan scherpe grenzen.
+De zones in het grasland volgen de [hoogteverschillen](/plan/hoogte). Overgangen zijn waardevoller dan scherpe grenzen.
 
 ## 2. Geschiedenis en uitgangssituatie
 
@@ -198,7 +199,7 @@ In een dichte grasmat op klei kiemt zaad slecht. Daarom worden in het gemaaide g
 
 Een bed van ongeveer 10 m² op een flank levert planten voor de greppels en natte flanken. Anders dan een pionierplek is het een plek om te oogsten.
 
-| Soort | Vermeerderen | Plek bij uitplanten, van nat naar droog |
+| Soort | Vermeerderen | Plek bij uitplanten, [van nat naar droog](/plan/hoogte) |
 |---|---|---|
 | Grote kattenstaart | Zaad of stek | Greppelbodem |
 | Moerasspirea | Wortelstok delen | Lage flank |

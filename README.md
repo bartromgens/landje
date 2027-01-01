@@ -109,6 +109,12 @@ Below it, "Een paar decimeter maakt het verschil" is a short section with one gr
 
 `/achtergrond` is the page that leads to those three and to other sites; add links by editing `docs/achtergrond.md`. `/achtergrond`, `/plan/beheerplan`, `/plan/bodem` and `/plan/water` show the files in `docs/` themselves: edit the Markdown and the page follows with the next deploy. Paragraphs written as `[BART: ...]` are open questions and stay off the page. A new document needs a route in `frontend/src/app/app.routes.ts` and its name in the `Dockerfile`.
 
+## Links between the background pages
+
+In `docs/`, link to another document by its file name, such as `[water](water.md)`, and to a heading in it with `#` and the heading's id: `[poelen](beheerplan.md#44-poelen)`. The id is the heading in lower case, without accents and punctuation, with a hyphen for each space (`6.3 Kweekbed` is `63-kweekbed`). Such links also work on GitHub. The page on height and plants has no file: link to `/plan/hoogte`, which only works on the site. In a template, write `<a routerLink="/plan/beheerplan" fragment="63-kweekbed">`. The tests fail on a link in the documents or on that page to a page or heading that does not exist, so a renamed heading shows up there.
+
+"Lees ook" at the bottom of these pages comes from `frontend/src/app/read-also/background-pages.ts`; add a new page to that list.
+
 ## Checks
 
 ```bash
