@@ -20,8 +20,8 @@
 </header>
 
 <nav class="pills" aria-label="Meer op de site">
-  @for (pill of pills; track pill.path; let first = $first) {
-    <a class="pill" [routerLink]="pill.path" [class.filled]="first">{{ pill.label }}</a>
+  @for (pill of pills; track pill.path) {
+    <a class="pill" [routerLink]="pill.path">{{ pill.label }}</a>
   }
 </nav>
 

@@ -57,32 +57,40 @@ test('home with photos fits a 360 px wide phone', async ({ page }) => {
   expect(width).toBeLessThanOrEqual(360);
 });
 
-test('the pills show below the large photo on a 390 by 844 phone, and wrap', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  const pills = page.getByRole('navigation', { name: 'Meer op de site' });
-  const links = pills.getByRole('link');
-  await expect(links).toHaveCount(3);
-  for (const link of await links.all()) {
-    await expect(link).toBeInViewport({ ratio: 1 });
-  }
-  const width = await page.evaluate(() => document.documentElement.scrollWidth);
-  expect(width).toBeLessThanOrEqual(390);
-  await links.first().focus();
+for (const width of [360, 390]) {
+  test(`the four outlined pills show below the large photo at ${width} px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 844 });
+    const links = page.getByRole('navigation', { name: 'Meer op de site' }).getByRole('link');
+    await expect(links).toHaveText(["Foto's", 'Logboek', 'Wie woont hier', 'Het plan']);
+    for (const link of await links.all()) {
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    // Two lines are fine, with the same space between them as between the pills.
+    const boxes = await Promise.all((await links.all()).map(async (link) => (await link.boundingBox())!));
+    for (const [i, box] of boxes.entries()) {
+      const previous = boxes[i - 1];
+      if (!previous) continue;
+      const sameLine = Math.abs(box.y - previous.y) < 1;
+      const gap = sameLine ? box.x - (previous.x + previous.width) : box.y - (previous.y + previous.height);
+      expect(Math.abs(gap - 8)).toBeLessThanOrEqual(1);
+    }
+
+    const header = (await page.locator('header').boundingBox())!;
+    const text = (await page.locator('section.text p').first().boundingBox())!;
+    const above = boxes[0]!.y - (header.y + header.height);
+    const below = text.y - (boxes[3]!.y + boxes[3]!.height);
+    expect(Math.abs(above - below)).toBeLessThanOrEqual(1);
+    await testInfo.attach(`home-${width}`, { body: await page.screenshot(), contentType: 'image/png' });
+  });
+}
+
+test('a pill opens its page by keyboard', async ({ page }) => {
+  await page.getByRole('navigation', { name: 'Meer op de site' }).getByRole('link').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
-});
-
-test('the three pills fit on one row at 360 px, with equal space above and below', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  const links = page.getByRole('navigation', { name: 'Meer op de site' }).getByRole('link');
-  await expect(links).toHaveCount(3);
-  const boxes = await Promise.all((await links.all()).map((link) => link.boundingBox()));
-  expect(new Set(boxes.map((box) => Math.round(box!.y))).size).toBe(1);
-  const header = (await page.locator('header').boundingBox())!;
-  const text = (await page.locator('section.text p').first().boundingBox())!;
-  const above = boxes[0]!.y - (header.y + header.height);
-  const below = text.y - (boxes[0]!.y + boxes[0]!.height);
-  expect(Math.abs(above - below)).toBeLessThanOrEqual(1);
 });
 
 test('the album block is a wide link, and a highlight swipes through all highlights', async ({ page }) => {

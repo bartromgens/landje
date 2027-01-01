@@ -9,6 +9,7 @@ import homeText from '../../../public/content/home.md' with { loader: 'text' };
 import { FadeIn } from '../fade-in';
 import { SeasonOfYear, seasonOfYear } from '../gallery/seasons';
 import { LogbookEntries, longDate } from '../logbook-entries';
+import { MENU } from '../menu';
 import { parsePageText } from '../page-text';
 import { PhotoGrid } from '../photo-grid/photo-grid';
 import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
@@ -28,11 +29,7 @@ export class Home {
   protected readonly srcset = photoSrcset;
   protected readonly longDate = longDate;
   /** Links for phones, where the toolbar only has the menu icon. */
-  protected readonly pills = [
-    { path: '/fotos', label: "Foto's" },
-    { path: '/logboek', label: 'Logboek' },
-    { path: '/plan', label: 'Het plan' },
-  ];
+  protected readonly pills = MENU.filter((page) => page.path !== '/achtergrond');
 
   private readonly wide = toSignal(
     inject(BreakpointObserver)
