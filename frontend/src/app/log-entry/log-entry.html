@@ -9,7 +9,7 @@
           [routerLink]="['/logboek', other.slug]"
           [attr.aria-label]="label('Eerder', other)"
         >
-          <mat-icon aria-hidden="true">chevron_left</mat-icon>
+          <mat-icon svgIcon="chevron_left" aria-hidden="true" />
         </a>
       } @else {
         <span></span>
@@ -20,7 +20,7 @@
           [routerLink]="['/logboek', other.slug]"
           [attr.aria-label]="label('Later', other)"
         >
-          <mat-icon aria-hidden="true">chevron_right</mat-icon>
+          <mat-icon svgIcon="chevron_right" aria-hidden="true" />
         </a>
       } @else {
         <span></span>

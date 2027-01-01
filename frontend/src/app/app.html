@@ -26,7 +26,7 @@
     aria-label="Menu"
     [matMenuTriggerFor]="menu"
   >
-    <mat-icon>menu</mat-icon>
+    <mat-icon svgIcon="menu" />
   </button>
   <mat-menu #menu="matMenu" xPosition="before">
     @for (item of navigation; track item.path) {

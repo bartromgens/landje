@@ -9,7 +9,7 @@
 }
 <p aria-live="polite">{{ photo().caption }}</p>
 <button class="close" matIconButton type="button" matDialogClose aria-label="Sluiten">
-  <mat-icon>close</mat-icon>
+  <mat-icon svgIcon="close" />
 </button>
 @if (several) {
   <!-- Stay focusable at the ends, so keyboard focus is not lost. -->
@@ -22,7 +22,7 @@
     disabledInteractive
     (click)="step(-1)"
   >
-    <mat-icon>chevron_left</mat-icon>
+    <mat-icon svgIcon="chevron_left" />
   </button>
   <button
     class="next"
@@ -33,6 +33,6 @@
     disabledInteractive
     (click)="step(1)"
   >
-    <mat-icon>chevron_right</mat-icon>
+    <mat-icon svgIcon="chevron_right" />
   </button>
 }
