@@ -35,7 +35,7 @@
     @for (paragraph of entry.paragraphs; track $index) {
       <p>{{ paragraph }}</p>
     }
-    <app-photo-grid [photos]="entryPhotos()" />
+    <app-photo-grid [photos]="entryPhotos()" [whole]="true" />
     @if (entry.map; as map) {
       <app-work-map [map]="map" />
     }

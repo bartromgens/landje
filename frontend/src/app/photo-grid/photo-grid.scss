@@ -35,9 +35,33 @@ ul {
   img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
+    height: auto;
     border-radius: var(--corner);
+  }
+}
+
+:host(:not(.whole)) img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+// Whole photos: one below the other on a phone, two next to each other from 600 px. Their own
+// shape comes from the width and height of the img, which also reserves their space.
+:host(.whole) ul {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  max-width: 1000px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    // A single photo is centered, with the width it would have next to another one.
+    li:only-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 8px);
+    }
   }
 }
 
