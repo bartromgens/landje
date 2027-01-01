@@ -25,6 +25,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - Home text: `frontend/src/app/home/home.html`.
 - Log entries: one Markdown file per visit in `content/logboek/`, explained in the README.
 - Plan for visitors: `frontend/public/content/plan.md`.
+- Species on "Wie woont hier": `frontend/public/content/bewoners.md`.
 - Management plan, soil and water: `beheerplan.md`, `bodem.md` and `water.md` in `docs/`.
 - Link previews of the pages: title, text and photo in `content/previews.toml`.
 - Background page: `achtergrond.md` in `docs/`. It only introduces and links; the details stay in the three documents above.
@@ -52,7 +53,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - **"Foto's"** (/fotos): all photos by year and season, with captions and full-screen swiping.
 - **"Logboek"** (/logboek): what I did on a visit, in a few sentences with a few photos. A list, newest first, and a page per entry with its own address and link preview. An entry page has a pill back to the logbook and two arrows to the earlier and later entry above the title, and below the photos and the map a block for each of those two, with its date and title. An entry can have a small heatmap of where I worked, made from my GPX track: squares of 4 metres in five shades. The top of the page has "Wanneer ik er was": one row per year with a dot for each visit on its date, its area growing with the length of the visit (the time between the first and last point of its track; a small open dot without a track), each dot a link to the entry; without entries it is not shown. Thin lines separate the months. Below 600 px the year and the number of visits are on a line above the dots, which get the full width and are a third smaller. Below it is a heatmap of all tracks, per year or month (milestone 4). On the page of an entry the photos are shown whole, not as squares: one below the other below 600 px, two next to each other from there, up to 1000 px wide together. Only the newest entry appears on home. I supply the texts: tidying up my notes is fine, adding something I didn't say is not.
 - **Background pages** (Beheerplan, Bodem, Water en poelen, Hoogte en planten): they link to each other in the text, also to a heading, and end with "Lees ook" and links to the other three.
-- **"Wie woont hier"** (/bewoners): for now, links to the species list and the photos on Waarneming.nl.
+- **"Wie woont hier"** (/bewoners): a small choice of the species on the land, from `frontend/public/content/bewoners.md`. Title, introduction, and per group (first: butterflies) a heading with cards: a square photo, the Dutch name, the scientific name small and in italics, and the text. Two cards next to each other on a phone, three from 800 px, the page at most 1000 px wide. Tapping a photo opens it whole and full screen, with swiping through all species on the page. With more than one group, a row of pills below the introduction jumps to each. At the bottom "Alle soorten die ik heb gevonden staan op Waarneming.nl." with links to the species list and the photos there. Without the file only the title and that part are shown.
 - **Photo import**: the `import_photos` command, explained in the README. It needs the originals of new photos only. A photo leaves the site only when its block is removed from `content/photos.toml`.
 - **"Achtergrond"** (/achtergrond, last item in the menu): a short overview for visitors who want to know more, with links to the management plan, soil and water pages and to other sites. Its text is `docs/achtergrond.md`.
 - **Status** (/status): the health card, not in the navigation.
@@ -62,7 +63,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 2. **Zones and ponds**, once I supply their shapes as GeoJSON. Tapping one shows its name, a photo and a short text. Also offer them as a plain list. The sections of "Het plan" on mowing, wet parts, ponds and forest then link to their zone.
 
 # Milestone 3: "Wie woont hier" (/bewoners)
-The page exists, with only the links to Waarneming.nl. Later: species cards with photo, Dutch and scientific name, and why it is special here. Credit photos that aren't mine.
+The page has species cards with photo, Dutch and scientific name, and a short text (see "What exists"). More groups and species follow. Credit photos that aren't mine.
 
 # Milestone 4: heatmap of the work (done)
 - At the top of /logboek, "Waar ik heb gewerkt": the parcel outline with squares of 4 metres in five shades, like the map in a log entry. It adds up the time of all clean tracks in `content/tracks/`, whatever the work: mowing, raking and digging.

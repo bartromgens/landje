@@ -1,7 +1,59 @@
-<h1>Wie woont hier</h1>
+<h1>{{ title() }}</h1>
+@for (paragraph of introduction(); track $index) {
+  <p>{{ paragraph }}</p>
+}
+@if (groups().length > 1) {
+  <nav class="pills" aria-label="Groepen">
+    @for (group of groups(); track group.id) {
+      <a class="pill" [href]="'/bewoners#' + group.id" (click)="jump($event, group.id)">{{
+        group.title
+      }}</a>
+    }
+  </nav>
+}
+@for (group of groups(); track group.id) {
+  <h2 [id]="group.id" tabindex="-1">{{ group.title }}</h2>
+  <ul class="cards">
+    @for (species of group.species; track $index) {
+      <li>
+        @if (species.image; as photo) {
+          <button
+            class="frame"
+            type="button"
+            [style.background-color]="photo.color"
+            (click)="open(photo)"
+          >
+            <img
+              appFadeIn
+              sizes="(min-width: 1000px) 312px, (min-width: 800px) 33vw, 50vw"
+              [src]="src(photo)"
+              [srcset]="srcset(photo)"
+              [alt]="photo.alt"
+              loading="lazy"
+            />
+          </button>
+        } @else if (species.waiting) {
+          <div class="frame"></div>
+        }
+        <div class="body">
+          <h3>{{ species.name }}</h3>
+          @if (species.scientificName) {
+            <p class="scientific">
+              <i>{{ species.scientificName }}</i>
+            </p>
+          }
+          @for (paragraph of species.paragraphs; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+}
 
+<p>Alle soorten die ik heb gevonden staan op Waarneming.nl.</p>
 <!-- Without a start date, Waarneming.nl shows only the photos of the past year. -->
-<ul>
+<ul class="links">
   <li>
     <a href="https://waarneming.nl/locations/users/71699/species/">Alle soorten op Waarneming.nl</a>
   </li>
