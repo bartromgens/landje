@@ -58,6 +58,32 @@
       ]
     },
     {
+      "id": "eb65ed6c994bf634",
+      "caption": "Een zuringrandwants op een verkleurd zuringblad",
+      "alt": "Bruine, brede wants met oranje sprieten op een rood en geel blad vol gaten",
+      "date": "2021-09-19",
+      "location": null,
+      "in_album": true,
+      "color": "#957f5a",
+      "images": [
+        {
+          "file": "eb65ed6c994bf634-480.webp",
+          "width": 480,
+          "height": 436
+        },
+        {
+          "file": "eb65ed6c994bf634-640.webp",
+          "width": 640,
+          "height": 581
+        },
+        {
+          "file": "eb65ed6c994bf634-924.webp",
+          "width": 924,
+          "height": 839
+        }
+      ]
+    },
+    {
       "id": "aa89ad69cf86790f",
       "caption": "Een steenrode heidelibel met rafelige vleugels",
       "alt": "Libel met een rood achterlijf, bruine ogen en rafelige, doorzichtige vleugels op een verdord blad",
@@ -114,6 +140,99 @@
         },
         {
           "file": "8e854445b597f562-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "f044184f7b77a999",
+      "caption": "Een bruine graswants op een grasblad",
+      "alt": "Smalle, strokleurige wants met lange poten op een breed groen blad",
+      "date": "2021-09-26",
+      "location": null,
+      "in_album": false,
+      "color": "#718e63",
+      "images": [
+        {
+          "file": "f044184f7b77a999-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "f044184f7b77a999-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "f044184f7b77a999-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "f044184f7b77a999-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "9b6dc352aa863128",
+      "caption": "Een jonge grauwe schildwants op het mos",
+      "alt": "Jonge wants met een donkere voorkant en een licht, gestippeld achterlijf, op groen mos",
+      "date": "2021-09-26",
+      "location": null,
+      "in_album": true,
+      "color": "#6a7439",
+      "images": [
+        {
+          "file": "9b6dc352aa863128-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "9b6dc352aa863128-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "9b6dc352aa863128-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "9b6dc352aa863128-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "f0d3be2851c27c35",
+      "caption": "Een schuimbeestje op een grasstengel",
+      "alt": "Klein, bruin, ovaal insect op een groene stengel",
+      "date": "2021-09-26",
+      "location": null,
+      "in_album": false,
+      "color": "#5a8233",
+      "images": [
+        {
+          "file": "f0d3be2851c27c35-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "f0d3be2851c27c35-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "f0d3be2851c27c35-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "f0d3be2851c27c35-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -312,6 +431,37 @@
       ]
     },
     {
+      "id": "6ec75826d39bc521",
+      "caption": "Een bessenschildwants op een distel",
+      "alt": "Paarsbruine wants met een geel driehoekig schildje en zwart met wit gestreepte sprieten, op een stekelige groene knop",
+      "date": "2022-07-22",
+      "location": null,
+      "in_album": true,
+      "color": "#747945",
+      "images": [
+        {
+          "file": "6ec75826d39bc521-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "6ec75826d39bc521-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "6ec75826d39bc521-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "6ec75826d39bc521-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "a00703e01ac1a890",
       "caption": "Een smaragdlibel in de zon",
       "alt": "Glanzend groene en bronskleurige libel met groene ogen, op een groot groen blad",
@@ -492,6 +642,37 @@
         },
         {
           "file": "c2c43d32171ac0f8-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "d9feb4aeb70da000",
+      "caption": "Een jonge groene schildwants",
+      "alt": "Klein, rond insect met een zwarte voorkant en een felgroen achterlijf, op een houten rand",
+      "date": "2023-06-17",
+      "location": null,
+      "in_album": false,
+      "color": "#867c6b",
+      "images": [
+        {
+          "file": "d9feb4aeb70da000-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "d9feb4aeb70da000-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "d9feb4aeb70da000-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "d9feb4aeb70da000-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -1413,6 +1594,37 @@
         },
         {
           "file": "37e516bfa89721ee-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "faef057cc4021dfc",
+      "caption": "Een groene rietcicade, een blauw mannetje",
+      "alt": "Slanke blauwe cicade met een gele kop op een groen blad",
+      "date": "2025-07-11",
+      "location": null,
+      "in_album": false,
+      "color": "#708256",
+      "images": [
+        {
+          "file": "faef057cc4021dfc-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "faef057cc4021dfc-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "faef057cc4021dfc-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "faef057cc4021dfc-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -2457,6 +2669,37 @@
         },
         {
           "file": "89774590ae8c9c9e-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "fe4bedcd30913e0b",
+      "caption": "Een bloedcicade op een blad",
+      "alt": "Glanzend zwart insect met felrode vlekken op een groen blad",
+      "date": "2026-05-16",
+      "location": null,
+      "in_album": true,
+      "color": "#657539",
+      "images": [
+        {
+          "file": "fe4bedcd30913e0b-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "fe4bedcd30913e0b-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "fe4bedcd30913e0b-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "fe4bedcd30913e0b-1000.webp",
           "width": 1000,
           "height": 1000
         }
