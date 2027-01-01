@@ -1,7 +1,13 @@
+import io
 import json
 import math
 import re
+import shutil
+import tomllib
 from pathlib import Path
+
+from django.core.management import call_command
+from PIL import Image
 
 from photos.logbook import read_logbook
 from photos.parcel import Parcel
@@ -32,6 +38,50 @@ def test_every_photo_has_all_sizes() -> None:
         assert widths == [*(width for width in WIDTHS if width < widths[-1]), widths[-1]]
         for image in photo["images"]:
             assert PHOTOS_JSON.with_name("photos").joinpath(image["file"]).is_file()
+
+
+def test_every_photo_has_the_size_that_its_file_has() -> None:
+    for photo in json.loads(PHOTOS_JSON.read_text())["photos"]:
+        for image in photo["images"]:
+            with Image.open(PHOTOS_JSON.with_name("photos") / image["file"]) as file:
+                assert file.size == (image["width"], image["height"])
+
+
+def test_every_photo_has_a_block_and_every_block_a_photo() -> None:
+    blocks = tomllib.loads((PHOTOS_JSON.parents[3] / "content/photos.toml").read_text())
+    photos = json.loads(PHOTOS_JSON.read_text())["photos"]
+    assert sorted(block.get("id", "") for block in blocks.values()) == sorted(
+        photo["id"] for photo in photos
+    )
+
+
+def test_running_the_import_would_change_nothing(tmp_path: Path) -> None:
+    committed = [PHOTOS_JSON.parents[3] / "content", PHOTOS_JSON.parent]
+    copies = [tmp_path / "content", tmp_path / "public"]
+    for folder, copy in zip(committed, copies, strict=True):
+        shutil.copytree(folder, copy)
+
+    call_command(
+        "import_photos",
+        # As on a clean clone: no originals.
+        photos=tmp_path / "no-photos",
+        tracks=tmp_path / "no-tracks",
+        source=copies[0],
+        output=copies[1],
+        stdout=io.StringIO(),
+        stderr=io.StringIO(),
+    )
+
+    # Run import_photos when this fails: a data file does not match its source.
+    for folder, copy in zip(committed, copies, strict=True):
+        names = {file.relative_to(folder) for file in folder.rglob("*") if file.is_file()}
+        assert names == {file.relative_to(copy) for file in copy.rglob("*") if file.is_file()}
+        changed = [
+            str(name)
+            for name in sorted(names)
+            if (folder / name).read_bytes() != (copy / name).read_bytes()
+        ]
+        assert changed == []
 
 
 def test_every_photo_has_its_average_colour() -> None:
