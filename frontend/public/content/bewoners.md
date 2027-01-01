@@ -83,3 +83,69 @@ Houdt van bosranden, half zon en half schaduw.
 ![Vlinder met dichte, bruin met wit gemarmerde vleugels en vier oogvlekken, tussen droog gras](890bfe153a6827c8)
 
 Een trekvlinder die elk jaar uit het zuiden komt. De rupsen eten van distels.
+
+## Libellen
+
+### Glassnijder
+
+*Brachytron pratense*
+
+![Zwarte libel met groene en blauwe vlekken, blauwe ogen en doorzichtige vleugels, op een droge stengel](ccba54fa9e1c9d3a)
+
+Een van de eerste grote libellen van het jaar. De larven leven enkele jaren in het water, dus die hebben een poel nodig die niet droogvalt.
+
+### Smaragdlibel
+
+*Cordulia aenea*
+
+![Glanzend groene en bronskleurige libel met groene ogen, op een groot groen blad](a00703e01ac1a890)
+
+Glanzend groen en brons. Vliegt vooral in mei en juni.
+
+### Gewone oeverlibel
+
+*Orthetrum cancellatum*
+
+![Donkere, grijsblauwe libel met groene ogen, goed verstopt tussen droog gras](9a2a92f5788c35fb)
+
+Zit graag op kale grond in de zon. Een pas gegraven poel is dus precies goed.
+
+### Steenrode heidelibel
+
+*Sympetrum vulgatum*
+
+![Libel met een rood achterlijf, bruine ogen en rafelige, doorzichtige vleugels op een verdord blad](aa89ad69cf86790f)
+
+Vliegt van de zomer tot in de herfst. Rust vaak uit op een stengel, en komt steeds op dezelfde plek terug.
+
+### Bruine winterjuffer
+
+*Sympecma fusca*
+
+![Dunne, lichtbruine juffer met dichte vleugels, aan een verdroogde stengel](404b5c50cb750e66)
+
+Overwintert als volwassen dier tussen hoog gras en ruigte. Bijna alle andere libellen doen dat als ei of larve.
+
+### Lantaarntje
+
+*Ischnura elegans*
+
+![Dunne, donkere juffer met een blauw borststuk en een felblauw vlekje bijna aan het eind van het achterlijf](6730e0a0c53a3e77)
+
+Genoemd naar het blauwe lichtje aan zijn achterlijf. Vaak een van de eerste bij een nieuwe poel.
+
+### Variabele waterjuffer
+
+*Coenagrion pulchellum*
+
+![Dunne, helderblauwe juffer met zwarte tekening aan een grasspriet, tussen stekelige bladeren](d151a45f65a866c7)
+
+Houdt van sloten en plassen met veel waterplanten.
+
+### Houtpantserjuffer
+
+*Chalcolestes viridis*
+
+![Slanke, metaalgroene juffer met half gespreide, doorzichtige vleugels tussen groene bladeren](bed5102ed2926862)
+
+Legt haar eitjes in de bast van takken die over het water hangen.
