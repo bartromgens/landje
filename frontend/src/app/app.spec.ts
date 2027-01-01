@@ -92,8 +92,8 @@ describe('App', () => {
     expect(links.map((link) => link.textContent.trim())).toEqual([
       "Foto's",
       'Logboek',
-      'Het plan',
       'Wie woont hier',
+      'Het plan',
       'Achtergrond',
     ]);
   });
@@ -118,9 +118,9 @@ describe('App', () => {
     expect(names('a[role="menuitem"]')).toEqual([
       "Foto's",
       'Logboek',
+      'Wie woont hier',
       'Het plan',
       ...below,
-      'Wie woont hier',
       'Achtergrond',
     ]);
     expect(names('a.sub')).toEqual(below);

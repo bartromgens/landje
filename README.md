@@ -111,7 +111,7 @@ For the documents in `docs/`, the build copies each file to `media/` (`loader: '
 
 ## Search engines
 
-The pages in `content/previews.toml`, the home page and the logbook entries are the public pages. A new page needs an entry there, or it answers with status 404. `/sitemap.xml` is made from the same lists, and each public page names its official address on `https://landjebeesd.nl`. `/login`, `/status` and addresses that do not exist get `noindex`. `/robots.txt` is `frontend/public/robots.txt`.
+The pages in `content/previews.toml`, the home page and the logbook entries are the public pages. A new page needs an entry there, or it answers with status 404, and one in `frontend/public/content/menu.json`, the menu order of the app and of the links in the HTML. `/sitemap.xml` is made from the same lists, and each public page names its official address on `https://landjebeesd.nl`. `/login`, `/status` and addresses that do not exist get `noindex`. `/robots.txt` is `frontend/public/robots.txt`.
 
 ## The plan
 
