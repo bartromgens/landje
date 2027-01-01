@@ -90,6 +90,24 @@ The pages in `content/previews.toml`, the home page and the logbook entries are 
 
 The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.
 
+## Wie woont hier
+
+The text of `/bewoners` is in `frontend/public/content/bewoners.md`: a `#` title, an introduction, `##` groups and `###` species. Adding a species or a group only takes editing that file:
+
+```markdown
+## Vlinders
+
+### Argusvlinder
+
+*Lasiommata megera*
+
+![What the photo shows, for people who cannot see it](37e516bfa89721ee)
+
+Why it is here, in one or more paragraphs.
+```
+
+The scientific name is in italics, and the photo has an ID from `photos.json`. A new photo is added first, as in [Adding photos](#adding-photos); with `in_album = false` it stays out of `/fotos`. Cards cut the photo to a square from the middle, so check that the animal stays in view. With more than one group the page shows a pill for each. An ID that does not exist leaves out only the photo, and the tests fail on it.
+
 ## The land from above
 
 The first section of `/plan`, "Het land van boven", has an aerial photo and a height map in the same crop, a slider between them and a checkbox for the trees. One command downloads the source data and writes the web images, so the site itself loads nothing from other servers:
