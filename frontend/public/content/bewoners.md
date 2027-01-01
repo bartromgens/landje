@@ -382,6 +382,14 @@ Maakt een krassend geluid door zijn poten langs zijn vleugels te wrijven. De mee
 
 ## Amfibieën
 
+### Gewone pad
+
+*Bufo bufo*
+
+![Bruine pad met een wrattige huid en een oranje oog, bijna onzichtbaar op natte klei](83386dcb4b37256d)
+
+Loopt liever dan dat hij springt. Gaat 's nachts op jacht naar slakken en insecten.
+
 ### Heikikker
 
 *Rana arvalis*
@@ -405,14 +413,6 @@ Een van de eerste in het voorjaar: legt haar eitjes vaak al in maart. Daarna lee
 ![Groene kikker met een lichte streep over de rug, half verscholen tussen brokken grijze klei](0e873bf42bf45bda)
 
 Blijft het hele seizoen bij het water. Er zijn drie soorten, en die lijken erg op elkaar.
-
-### Gewone pad
-
-*Bufo bufo*
-
-![Bruine pad met een wrattige huid en een oranje oog, bijna onzichtbaar op natte klei](83386dcb4b37256d)
-
-Loopt liever dan dat hij springt. Gaat 's nachts op jacht naar slakken en insecten.
 
 ### Kleine watersalamander
 
