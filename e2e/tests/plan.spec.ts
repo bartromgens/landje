@@ -1,5 +1,43 @@
 import { expect, test } from '@playwright/test';
 
+for (const width of [360, 390, 768, 1280]) {
+  test(`the height profile is readable at ${width} px wide`, async ({ page }, testInfo) => {
+    // Tall, because the page scrolls inside <main>: the screenshot then holds the whole part.
+    await page.setViewportSize({ width, height: 2400 });
+    await page.goto('/plan');
+    const profile = page.locator('app-height-profile');
+    await expect(profile.locator('svg')).toHaveCount(3);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    // No two names or labels on top of each other, and none cut off by the edge of its drawing.
+    const problems = await profile.locator('svg').evaluateAll((drawings) =>
+      drawings.flatMap((drawing) => {
+        const edge = drawing.getBoundingClientRect();
+        const boxes = Array.from(drawing.querySelectorAll('text'), (text) => ({
+          name: text.textContent.trim(),
+          box: text.getBoundingClientRect(),
+        }));
+        return boxes.flatMap(({ name, box }, i) => [
+          ...(box.left < edge.left - 1 || box.right > edge.right + 1 || box.top < edge.top - 1
+            ? [`${name} is cut off`]
+            : []),
+          ...boxes
+            .slice(i + 1)
+            .filter(
+              (other) =>
+                Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left) > 0.5 &&
+                Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top) > 0.5,
+            )
+            .map((other) => `${name} overlaps ${other.name}`),
+        ]);
+      }),
+    );
+    expect(problems).toEqual([]);
+    await profile.screenshot({ path: testInfo.outputPath(`height-profile-${width}.png`) });
+  });
+}
+
 for (const [width, height] of [
   [1920, 1080],
   [1366, 650],

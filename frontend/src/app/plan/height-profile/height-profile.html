@@ -1,0 +1,131 @@
+<section>
+  <h2>Een paar decimeter maakt het verschil</h2>
+  <p>
+    Tussen de ruggen en de greppels zit maar een paar decimeter. Toch groeit er iets anders. Op de
+    ruggen droogt de grond het eerst uit, in de greppels blijft het het langst nat.
+  </p>
+  <p>
+    Op de ruggen en de hogere flanken maai ik, zodat bloemen als knoopkruid en margriet genoeg licht
+    krijgen. De natte stroken laat ik staan. Daar horen moerasspirea, echte valeriaan, grote wederik
+    en grote kattenstaart bij elkaar, maar elk op een eigen hoogte: kattenstaart onderin, valeriaan
+    bovenaan, waar het in de winter niet onder water staat. Ik kweek ze op in een bed, en plant ze
+    later elk op hun eigen plek.
+  </p>
+  <p>
+    Zo vind je binnen een paar meter nat en droog, kort en hoog. Van die afwisseling profiteren
+    insecten en andere dieren.
+  </p>
+  <p><a routerLink="/plan/water">Water en poelen</a></p>
+
+  @if (drawing(); as drawing) {
+    <figure>
+      @if (map(); as map) {
+        <svg
+          class="map"
+          role="img"
+          aria-label="Het grasland op de hoogtekaart, met de lijn van A naar B dwars over de greppels"
+          [attr.viewBox]="map.viewBox"
+        >
+          <image [attr.href]="map.href" [attr.width]="map.width" [attr.height]="map.height" />
+          <line
+            class="halo"
+            [attr.x1]="map.a.x"
+            [attr.y1]="map.a.y"
+            [attr.x2]="map.b.x"
+            [attr.y2]="map.b.y"
+          />
+          <line
+            class="route"
+            [attr.x1]="map.a.x"
+            [attr.y1]="map.a.y"
+            [attr.x2]="map.b.x"
+            [attr.y2]="map.b.y"
+          />
+          <text [attr.x]="map.a.x - 12" [attr.y]="map.a.y + 12" text-anchor="end">A</text>
+          <text [attr.x]="map.b.x + 12" [attr.y]="map.b.y + 8">B</text>
+        </svg>
+      }
+
+      <h3>Van A naar B, dwars over het grasland</h3>
+      <svg class="whole" role="img" viewBox="0 0 340 190" [attr.aria-label]="drawing.whole.alt">
+        @for (tick of drawing.whole.ticks; track tick.label) {
+          <line class="grid" x1="32" x2="336" [attr.y1]="tick.y" [attr.y2]="tick.y" />
+          <text class="axis" x="28" [attr.y]="tick.y + 4" text-anchor="end">{{ tick.label }}</text>
+        }
+        <text class="axis" x="2" y="12">cm NAP</text>
+        @for (water of drawing.whole.water; track $index) {
+          <rect
+            class="water"
+            [attr.x]="water.x"
+            [attr.y]="water.y"
+            [attr.width]="water.width"
+            [attr.height]="water.height"
+          />
+        }
+        @for (area of drawing.whole.ground; track $index) {
+          <path class="ground" [attr.d]="area" />
+        }
+        <rect
+          class="zoom"
+          [attr.x]="drawing.whole.zoom.x"
+          [attr.width]="drawing.whole.zoom.width"
+          y="36"
+          height="124"
+        />
+        <text x="34" y="30">sloot</text>
+        <text x="336" y="30" text-anchor="end">sloot</text>
+        @for (greppel of drawing.whole.greppels; track $index) {
+          <line
+            class="pointer"
+            [attr.x1]="greppel.x"
+            [attr.x2]="greppel.x"
+            [attr.y1]="greppel.labelY + 4"
+            [attr.y2]="greppel.bottom - 3"
+          />
+          <text class="greppel" [attr.x]="greppel.x" [attr.y]="greppel.labelY" text-anchor="middle">
+            {{ greppel.label }}
+          </text>
+        }
+        @for (metre of drawing.whole.metres; track metre.label) {
+          <text class="axis" [attr.x]="metre.x" y="173" text-anchor="middle">
+            {{ metre.label }}
+          </text>
+        }
+        <text class="axis" x="336" y="187" text-anchor="end">meter vanaf A</text>
+      </svg>
+
+      <h3>Eén greppel uitvergroot</h3>
+      <svg class="detail" role="img" viewBox="0 0 340 240" [attr.aria-label]="drawing.zoom.alt">
+        @for (area of drawing.zoom.ground; track $index) {
+          <path class="ground" [attr.d]="area" />
+        }
+        <text class="side" x="4" y="14">gemaaid</text>
+        <text class="side" x="336" y="14" text-anchor="end">ruigte</text>
+        @for (plant of drawing.zoom.plants; track plant.name) {
+          <g class="plant">
+            <line
+              [attr.x1]="plant.x"
+              [attr.x2]="plant.x"
+              [attr.y1]="plant.foot"
+              [attr.y2]="plant.flower"
+            />
+            <circle [attr.cx]="plant.x" [attr.cy]="plant.flower" r="6" [attr.fill]="plant.colour" />
+            <circle class="heart" [attr.cx]="plant.x" [attr.cy]="plant.flower" r="2" />
+            <text
+              [attr.transform]="
+                'translate(' + (plant.x + 4.5) + ' ' + (plant.flower - 11) + ') rotate(-90)'
+              "
+            >
+              {{ plant.name }}
+            </text>
+          </g>
+        }
+      </svg>
+
+      <figcaption>
+        De hoogte is sterk uitvergroot. Hoogte: <a href="https://www.ahn.nl">AHN</a>. De poel is een
+        schets, en de planten staan waar ze het best passen, niet precies waar ze nu groeien.
+      </figcaption>
+    </figure>
+  }
+</section>

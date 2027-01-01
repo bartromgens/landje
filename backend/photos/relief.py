@@ -12,6 +12,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
+from statistics import median
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -49,6 +50,12 @@ NO_GROUND = (200, 200, 200)
 TREE_COLOUR = (34, 89, 48)  # forest green
 TREE_ALPHA = 217
 HILLSHADE_EXAGGERATION = 6.0  # the furrows are only 30 to 40 cm deep
+
+# The height profile on /plan: from A to B in RD New, square to the greppels, from ditch to ditch.
+PROFILE_FROM = (139623.2, 436784.8)
+PROFILE_TO = (139709.7, 436817.5)
+PROFILE_STEP = 0.5  # metres along the line
+PROFILE_STRIP = 1.5  # metres on both sides of the line, along the greppels, to leave out tussocks
 
 type Grid = list[list[float | None]]
 type Fetch = Callable[[str], bytes]
@@ -244,6 +251,36 @@ def _neighbours(grid: Grid, col: int, row: int) -> list[float | None]:
     ]
 
 
+def read_profile(
+    ground: Grid,
+    crop: Crop,
+    start: tuple[float, float] = PROFILE_FROM,
+    end: tuple[float, float] = PROFILE_TO,
+) -> list[float | None] | None:
+    """A height every half metre from start to end: the median of the cells on a short line square
+    to it, so along the greppels. None where all those cells are empty, and no profile at all when
+    the line does not lie within the crop."""
+    length = math.dist(start, end)
+    dx, dy = (end[0] - start[0]) / length, (end[1] - start[1]) / length
+    across = round(PROFILE_STRIP / CELL)
+    heights: list[float | None] = []
+    for step in range(int(length / PROFILE_STEP) + 1):
+        along = step * PROFILE_STEP
+        values: list[float] = []
+        for side in range(-across, across + 1):
+            x = start[0] + dx * along - dy * side * CELL
+            y = start[1] + dy * along + dx * side * CELL
+            col = math.floor((x - crop.min_x) / CELL)
+            row = math.floor((crop.max_y - y) / CELL)
+            if not (0 <= col < crop.cols and 0 <= row < crop.rows):
+                return None
+            value = ground[row][col]
+            if value is not None:
+                values.append(value)
+        heights.append(median(values) if values else None)
+    return heights
+
+
 def hillshade(grid: Grid, strength: float) -> list[list[float]]:
     """A factor to multiply a colour with: 1 on flat ground, a little more on slopes that face the
     light (from the north west) and a little less on the others."""
@@ -376,6 +413,7 @@ class Relief:
     height: Image.Image
     trees: Image.Image
     crop: Crop
+    profile: list[float | None] | None
 
 
 def make_relief(parcel: Parcel, fetch: Fetch = download) -> Relief:
@@ -384,6 +422,7 @@ def make_relief(parcel: Parcel, fetch: Fetch = download) -> Relief:
     aerial = read_aerial(fetch(aerial_url(crop)), crop)
     ground = read_grid(fetch(coverage_url(GROUND_COVERAGE, crop)), crop)
     surface = read_grid(fetch(coverage_url(SURFACE_COVERAGE, crop)), crop)
+    profile = read_profile(ground, crop)  # before the gaps are filled: water stays empty
     ground = fill_gaps(ground)
     size = (crop.width, crop.height)
     height = height_image(ground).resize(size, Image.Resampling.BICUBIC)
@@ -393,6 +432,7 @@ def make_relief(parcel: Parcel, fetch: Fetch = download) -> Relief:
         height=frame(height, crop, rings),
         trees=frame_trees(trees.resize(size, Image.Resampling.NEAREST), crop, rings),
         crop=crop,
+        profile=profile,
     )
 
 
@@ -401,7 +441,8 @@ def _hex(colour: tuple[int, int, int]) -> str:
 
 
 def write_relief(relief: Relief, folder: Path) -> None:
-    """The web images and `boven.json`, which tells the page the size and the colours."""
+    """The web images, `boven.json`, which tells the page the size and the colours, and
+    `profiel.json`, the heights along the line in metres NAP."""
     folder.mkdir(parents=True, exist_ok=True)
     relief.aerial.save(folder / "luchtfoto.webp", quality=WEBP_QUALITY)
     relief.height.save(folder / "hoogte.webp", quality=WEBP_QUALITY)
@@ -414,3 +455,11 @@ def write_relief(relief: Relief, folder: Path) -> None:
         "treeColour": _hex(TREE_COLOUR),
     }
     (folder / "boven.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    if relief.profile is not None:
+        profile = {
+            "from": list(PROFILE_FROM),
+            "to": list(PROFILE_TO),
+            "step": PROFILE_STEP,
+            "heights": [None if value is None else round(value, 3) for value in relief.profile],
+        }
+        (folder / "profiel.json").write_text(json.dumps(profile) + "\n")

@@ -1,6 +1,7 @@
 import io
 import json
 import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -248,6 +249,44 @@ def test_the_command_writes_the_images_and_the_sizes(tmp_path: Path) -> None:
             assert image.format == "WEBP"
     with Image.open(output / "bomen.webp") as image:
         assert image.mode == "RGBA"
+
+
+def test_the_profile_is_the_median_across_the_line_and_keeps_empty_cells() -> None:
+    crop = Crop(0, 0, 10, 6)
+    ground: relief.Grid = [[1.0] * crop.cols for _ in range(crop.rows)]
+    # The line runs east at y = 3.25, so the strip is the rows from y = 1.75 to 4.75.
+    strip = [r for r in range(crop.rows) if 1.5 < crop.centre(0, r)[1] < 5]
+    assert len(strip) == 7
+    for r in strip:
+        ground[r][4] = 0.2  # a greppel runs along the strip: its bottom stays
+        ground[r][8] = None  # water
+    ground[strip[0]][6] = 9.0  # a tussock
+    ground[strip[0]][10] = None  # one empty cell does not empty the sample
+
+    heights = relief.read_profile(ground, crop, (0.25, 3.25), (9.25, 3.25))
+
+    assert heights is not None
+    assert len(heights) == 19
+    assert heights[4] == 0.2
+    assert heights[6] == 1.0
+    assert heights[8] is None
+    assert heights[10] == 1.0
+
+
+def test_there_is_no_profile_for_a_line_outside_the_crop() -> None:
+    crop = crop_of_outline()
+    assert relief.make_relief(PARCEL, Source(crop)).profile is None
+
+
+def test_the_profile_is_written_next_to_the_pictures(tmp_path: Path) -> None:
+    result = relief.make_relief(PARCEL, Source(crop_of_outline()))
+    relief.write_relief(replace(result, profile=[0.12345, None]), tmp_path)
+    assert json.loads((tmp_path / "profiel.json").read_text()) == {
+        "from": list(relief.PROFILE_FROM),
+        "to": list(relief.PROFILE_TO),
+        "step": 0.5,
+        "heights": [0.123, None],
+    }
 
 
 def test_the_command_says_so_when_the_download_fails(

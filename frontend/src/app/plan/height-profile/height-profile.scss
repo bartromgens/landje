@@ -1,0 +1,132 @@
+:host {
+  display: block;
+}
+
+section {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 16px 0;
+}
+
+h2 {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+h3 {
+  margin: 24px 0 8px;
+  font: var(--mat-sys-title-medium);
+}
+
+p {
+  margin: 16px 0 0;
+  font: var(--mat-sys-body-large);
+}
+
+a {
+  color: var(--flower);
+}
+
+// The drawings stay small enough for their text not to grow much larger than the rest.
+figure {
+  max-width: 480px;
+  margin: 24px auto 0;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--mat-sys-on-surface);
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+}
+
+.map {
+  border-radius: var(--corner);
+  font-size: 30px;
+  font-weight: 700;
+
+  line {
+    stroke-linecap: round;
+  }
+
+  .halo {
+    stroke: #fff;
+    stroke-width: 10;
+  }
+
+  .route {
+    stroke: var(--forest);
+    stroke-width: 4;
+  }
+
+  text {
+    stroke: #fff;
+    stroke-width: 6;
+    paint-order: stroke;
+  }
+}
+
+.whole {
+  font-size: 11.5px;
+
+  .axis {
+    font-size: 10.5px;
+  }
+
+  .grid {
+    stroke: var(--mat-sys-outline-variant);
+  }
+
+  .pointer {
+    stroke: var(--mat-sys-on-surface-variant);
+    stroke-dasharray: 1 2;
+  }
+
+  .zoom {
+    fill: none;
+    stroke: var(--flower);
+    stroke-dasharray: 4 3;
+  }
+}
+
+.detail {
+  font-size: 13px;
+
+  .side {
+    font-weight: 700;
+    fill: var(--forest);
+  }
+}
+
+.water {
+  fill: #7fb0cc;
+}
+
+.ground {
+  fill: #cdbb93;
+  stroke: var(--forest);
+  stroke-width: 1;
+}
+
+.plant {
+  line {
+    stroke: #3f7a3a;
+    stroke-width: 2;
+  }
+
+  circle {
+    stroke: var(--forest);
+    stroke-width: 0.75;
+  }
+
+  .heart {
+    fill: var(--sun);
+    stroke: none;
+  }
+}
+
+figcaption {
+  margin-top: 12px;
+  font: var(--mat-sys-body-small);
+}

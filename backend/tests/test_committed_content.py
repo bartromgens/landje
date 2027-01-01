@@ -1,10 +1,12 @@
 import json
+import math
 import re
 from pathlib import Path
 
 from photos.logbook import read_logbook
 from photos.parcel import Parcel
 from photos.processing import WIDTHS, WebImage, average_colour
+from photos.relief import PROFILE_FROM, PROFILE_TO
 from photos.track import clean_track, visit_minutes
 from photos.work_map import heatmaps, work_map
 
@@ -105,3 +107,11 @@ def test_the_committed_heatmaps_match_all_tracks() -> None:
     tracks = [file.read_bytes() for file in sorted((content / "tracks").glob("*.gpx"))]
     committed = json.loads(PHOTOS_JSON.with_name("werk.json").read_text())
     assert committed == json.loads(json.dumps(heatmaps(tracks, parcel)))
+
+
+def test_the_committed_profile_runs_from_a_to_b() -> None:
+    profile = json.loads(PHOTOS_JSON.with_name("boven").joinpath("profiel.json").read_text())
+    assert profile["from"] == list(PROFILE_FROM)
+    assert profile["to"] == list(PROFILE_TO)
+    length = math.dist(PROFILE_FROM, PROFILE_TO)
+    assert len(profile["heights"]) == int(length / profile["step"]) + 1

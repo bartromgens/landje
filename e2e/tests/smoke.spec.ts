@@ -119,7 +119,12 @@ test('the plan shows the land from above, and the slider and trees work', { tag:
   await expect(page.getByRole('img', { name: /^De bomen/ })).toHaveCount(0);
   await trees.check();
   await expect(page.getByRole('img', { name: /^De bomen/ })).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'AHN' })).toHaveAttribute('href', 'https://www.ahn.nl');
+  // The height profile below names AHN too.
+  const credit = page.locator('app-land-from-above').getByRole('link', { name: 'AHN' });
+  await expect(credit).toHaveAttribute('href', 'https://www.ahn.nl');
+  await expect(page.getByRole('heading', { level: 2, name: 'Een paar decimeter maakt het verschil' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Doorsnede van A naar B/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Eén greppel van dichtbij/ })).toBeVisible();
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(360);
 });

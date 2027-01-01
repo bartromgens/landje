@@ -28,9 +28,11 @@
     <!-- After the goal: it explains the high and low parts that the next sections are about. -->
     @if ($first) {
       <app-land-from-above />
+      <app-height-profile />
     }
   } @empty {
     <app-land-from-above />
+    <app-height-profile />
   }
 } @else if (plan() === null) {
   <p role="alert">De tekst kon niet worden geladen.</p>

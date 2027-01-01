@@ -101,6 +101,10 @@ It crops to the outline in `content/parcel.geojson` plus 10 metres, in RD New (E
 
 The height map goes from blue (about 0 m NAP) through green (+0.4) to orange and red (+0.7 and higher), with light hill shading; the colours are `LEGEND` in `backend/photos/relief.py` and the page reads them from `boven.json`. A cell is a tree when the surface is more than 2 metres above the ground and it is inside the outline; small gaps in the ground level under the trees are filled first. Everything outside the outline is faded, with a thin white line along it. The command changes nothing when a download fails. Run it again when a newer aerial photo or AHN is out: change `WMS_LAYER` in `relief.py` for a new year, and the credit in `land-from-above.html`.
 
+### The height profile
+
+Below it, "Een paar decimeter maakt het verschil" draws the height of the grassland from ditch to ditch. The same command writes `profiel.json` next to the pictures: one height (metres NAP, from `dtm_05m`) every 0.5 m from A (139623.2, 436784.8) to B (139709.7, 436817.5) in RD New, each the median over 1.5 m on both sides of the line, along the greppels. Where all those cells are empty, as in the water of the ditches, the value is `null`. The line is `PROFILE_FROM` and `PROFILE_TO` in `relief.py`. The page finds the ditches, greppels and ridges in these heights itself (`height-profile/profile.ts`) and draws the ditches flat, without a depth. The pond is a sketch, and the places of the plants are set in `height-profile.ts`. Without `profiel.json` only the text is shown.
+
 ## The documents
 
 `/achtergrond` is the page that leads to those three and to other sites; add links by editing `docs/achtergrond.md`. `/achtergrond`, `/plan/beheerplan`, `/plan/bodem` and `/plan/water` show the files in `docs/` themselves: edit the Markdown and the page follows with the next deploy. Paragraphs written as `[BART: ...]` are open questions and stay off the page. A new document needs a route in `frontend/src/app/app.routes.ts` and its name in the `Dockerfile`.
