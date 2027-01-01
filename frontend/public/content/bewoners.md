@@ -382,6 +382,96 @@ Vliegt al in april en mei. Steken kan hij niet, al denken veel mensen dat.
 
 Vliegt in het najaar. De larven heten emelten, en zijn voedsel voor vogels.
 
+## Kevers
+
+### Kettingschallebijter
+
+*Carabus granulatus*
+
+![Grote, bronskleurige loopkever met rijen bobbels op de dekschilden, op schors met mos](704490338e56a6c1)
+
+Een grote loopkever van vochtige grond. Gaat 's nachts op jacht naar wormen, slakken en insecten.
+
+### Zevenstippelig lieveheersbeestje
+
+*Coccinella septempunctata*
+
+![Rood lieveheersbeestje met zwarte stippen tussen groene knoppen en blaadjes](357c640e5fee2406)
+
+Eet bladluizen, en de larve doet dat ook.
+
+### Aziatisch lieveheersbeestje
+
+*Harmonia axyridis*
+
+![Glanzend zwart lieveheersbeestje met twee rode vlekken en een uitgestoken vleugel, op een groene plant](36391a3eb7a06db1)
+
+Uit Azië gehaald om bladluizen te bestrijden, en nu overal. Er zijn veel kleuren, deze is zwart met twee rode vlekken.
+
+### Fraaie schijnbok
+
+*Oedemera nobilis*
+
+![Slanke, glanzend groene kever met lange sprieten op een paarse bloem](fa0062dafe8cb1f1)
+
+Glanzend groen, en dol op stuifmeel. De mannetjes hebben dikke achterpoten, dus dit is een vrouwtje.
+
+### Ingekeepte smalboktor
+
+*Pseudovadonia livida*
+
+![Kever met een zwarte kop, bruine dekschilden en lange sprieten op witte bloemblaadjes](5387d559aa34de44)
+
+De larven leven in de grond van grasland, tussen de schimmeldraden.
+
+### Kleine rode weekschild
+
+*Rhagonycha fulva*
+
+![Twee slanke, oranjerode kevers met een donkere punt aan het achterlijf, op witte bloemen](7df19750e07927b3)
+
+In juli zit de berenklauw er vol mee. Vaak met z'n tweeën, want daar vinden ze elkaar.
+
+### Zwartpootsoldaatje
+
+*Cantharis fusca*
+
+![Slanke zwarte kever met een oranje halsschild op een groen blad](077a17b92fb05509)
+
+Jaagt op kleine insecten, tussen het gras en op bloemen.
+
+### Roodkopvuurkever
+
+*Pyrochroa serraticornis*
+
+![Donkerrode kever met een rode kop en zwarte poten en sprieten, op een lichte ondergrond](3bd3aa7c62940206)
+
+De larven leven onder de schors van dode bomen. Een goede reden om dood hout te laten liggen.
+
+### Lissenboorder
+
+*Mononychus punctumalbum*
+
+![Twee kleine zwarte snuitkevers met een wit vlekje op de rug, op een gele bloem](4c89a4e5ddab13de)
+
+Een snuitkever die van de gele lis leeft. De larven groeien op in de zaaddozen.
+
+### Langsprietpopulierensnuitkever
+
+*Dorytomus longimanus*
+
+![Grijsbruine snuitkever met een lange snuit, goed verstopt op schors met geel korstmos](bc423d5bf1115fc3)
+
+De langste naam van het land. De larven leven in de katjes van de populieren.
+
+### Gewone snelzwemmer
+
+*Agabus bipustulatus*
+
+![Glanzend zwarte, ovale kever op een groene stengel](d318a5ef31a10bee)
+
+Een waterkever die ook goed kan vliegen. Zo vindt hij vanzelf een nieuwe poel.
+
 ## Sprinkhanen
 
 ### Grote groene sabelsprinkhaan

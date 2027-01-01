@@ -343,6 +343,99 @@
       ]
     },
     {
+      "id": "4c89a4e5ddab13de",
+      "caption": "Twee lissenboorders op een boterbloem",
+      "alt": "Twee kleine zwarte snuitkevers met een wit vlekje op de rug, op een gele bloem",
+      "date": "2023-05-13",
+      "location": null,
+      "in_album": false,
+      "color": "#c3bb1a",
+      "images": [
+        {
+          "file": "4c89a4e5ddab13de-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "4c89a4e5ddab13de-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "4c89a4e5ddab13de-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "4c89a4e5ddab13de-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "bc423d5bf1115fc3",
+      "caption": "Een langsprietpopulierensnuitkever op de schors",
+      "alt": "Grijsbruine snuitkever met een lange snuit, goed verstopt op schors met geel korstmos",
+      "date": "2023-05-27",
+      "location": null,
+      "in_album": false,
+      "color": "#7e775e",
+      "images": [
+        {
+          "file": "bc423d5bf1115fc3-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "bc423d5bf1115fc3-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "bc423d5bf1115fc3-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "bc423d5bf1115fc3-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "3bd3aa7c62940206",
+      "caption": "Een roodkopvuurkever",
+      "alt": "Donkerrode kever met een rode kop en zwarte poten en sprieten, op een lichte ondergrond",
+      "date": "2023-05-28",
+      "location": null,
+      "in_album": false,
+      "color": "#84868c",
+      "images": [
+        {
+          "file": "3bd3aa7c62940206-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "3bd3aa7c62940206-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "3bd3aa7c62940206-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "3bd3aa7c62940206-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "d151a45f65a866c7",
       "caption": "Een variabele waterjuffer tussen de distels",
       "alt": "Dunne, helderblauwe juffer met zwarte tekening aan een grasspriet, tussen stekelige bladeren",
@@ -399,6 +492,37 @@
         },
         {
           "file": "c2c43d32171ac0f8-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "7df19750e07927b3",
+      "caption": "Twee kleine rode weekschilden op de berenklauw",
+      "alt": "Twee slanke, oranjerode kevers met een donkere punt aan het achterlijf, op witte bloemen",
+      "date": "2023-07-30",
+      "location": null,
+      "in_album": true,
+      "color": "#868572",
+      "images": [
+        {
+          "file": "7df19750e07927b3-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "7df19750e07927b3-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "7df19750e07927b3-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "7df19750e07927b3-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -519,6 +643,37 @@
         {
           "file": "73f31f9553f420cf-750.webp",
           "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "d318a5ef31a10bee",
+      "caption": "Een gewone snelzwemmer op een grasspriet",
+      "alt": "Glanzend zwarte, ovale kever op een groene stengel",
+      "date": "2024-05-04",
+      "location": null,
+      "in_album": false,
+      "color": "#5d8931",
+      "images": [
+        {
+          "file": "d318a5ef31a10bee-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "d318a5ef31a10bee-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "d318a5ef31a10bee-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "d318a5ef31a10bee-1000.webp",
+          "width": 1000,
           "height": 1000
         }
       ]
@@ -713,6 +868,99 @@
         },
         {
           "file": "0378589ff6b90386-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "fa0062dafe8cb1f1",
+      "caption": "Een fraaie schijnbok op een distel",
+      "alt": "Slanke, glanzend groene kever met lange sprieten op een paarse bloem",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": true,
+      "color": "#aa44ae",
+      "images": [
+        {
+          "file": "fa0062dafe8cb1f1-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "fa0062dafe8cb1f1-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "fa0062dafe8cb1f1-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "fa0062dafe8cb1f1-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "5387d559aa34de44",
+      "caption": "Een ingekeepte smalboktor op een kamille",
+      "alt": "Kever met een zwarte kop, bruine dekschilden en lange sprieten op witte bloemblaadjes",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": true,
+      "color": "#8f9a79",
+      "images": [
+        {
+          "file": "5387d559aa34de44-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "5387d559aa34de44-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "5387d559aa34de44-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "5387d559aa34de44-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "36391a3eb7a06db1",
+      "caption": "Een Aziatisch lieveheersbeestje, klaar om weg te vliegen",
+      "alt": "Glanzend zwart lieveheersbeestje met twee rode vlekken en een uitgestoken vleugel, op een groene plant",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": false,
+      "color": "#7a9956",
+      "images": [
+        {
+          "file": "36391a3eb7a06db1-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "36391a3eb7a06db1-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "36391a3eb7a06db1-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "36391a3eb7a06db1-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -1233,6 +1481,32 @@
       ]
     },
     {
+      "id": "704490338e56a6c1",
+      "caption": "Een kettingschallebijter op een boomstam",
+      "alt": "Grote, bronskleurige loopkever met rijen bobbels op de dekschilden, op schors met mos",
+      "date": "2025-07-18",
+      "location": null,
+      "in_album": true,
+      "color": "#8a8579",
+      "images": [
+        {
+          "file": "704490338e56a6c1-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "704490338e56a6c1-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "704490338e56a6c1-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "5e7c4c188feb7908",
       "caption": "Het gereedschap hangt het hele jaar onder een boom",
       "alt": "Twee houten zeisstelen hangen met een oranje band aan een dikke boomstam, met ander gereedschap ernaast",
@@ -1475,6 +1749,32 @@
           "file": "e5ec98cad6511eed-1920.webp",
           "width": 1920,
           "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "357c640e5fee2406",
+      "caption": "Een zevenstippelig lieveheersbeestje tussen de knoppen",
+      "alt": "Rood lieveheersbeestje met zwarte stippen tussen groene knoppen en blaadjes",
+      "date": "2026-04-10",
+      "location": null,
+      "in_album": true,
+      "color": "#5b6d28",
+      "images": [
+        {
+          "file": "357c640e5fee2406-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "357c640e5fee2406-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "357c640e5fee2406-750.webp",
+          "width": 750,
+          "height": 1000
         }
       ]
     },
@@ -2250,6 +2550,37 @@
         },
         {
           "file": "51d1e6b5502e0fe8-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "077a17b92fb05509",
+      "caption": "Een zwartpootsoldaatje op een grasblad",
+      "alt": "Slanke zwarte kever met een oranje halsschild op een groen blad",
+      "date": "2026-05-22",
+      "location": null,
+      "in_album": true,
+      "color": "#6a834d",
+      "images": [
+        {
+          "file": "077a17b92fb05509-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "077a17b92fb05509-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "077a17b92fb05509-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "077a17b92fb05509-1000.webp",
           "width": 1000,
           "height": 1000
         }
