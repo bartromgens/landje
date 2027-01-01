@@ -113,17 +113,18 @@ describe('Home', () => {
     );
   });
 
-  it('shows pills to the main pages, the first one filled', async () => {
+  it('shows outlined pills to the main pages, in menu order', async () => {
     request().flush({ photos: [], home: { overview: null, highlights: [] } });
     await settle(fixture);
     const pills = Array.from(element.querySelectorAll<HTMLAnchorElement>('.pills a'));
     expect(pills.map((pill) => [pill.textContent, pill.getAttribute('href')])).toEqual([
       ["Foto's", '/fotos'],
       ['Logboek', '/logboek'],
+      ['Wie woont hier', '/bewoners'],
       ['Het plan', '/plan'],
     ]);
-    expect(pills[0].classList).toContain('filled');
-    expect(pills[1].classList).not.toContain('filled');
+    // A filled pill means the current page, which home is not among.
+    expect(element.querySelector('.pills .filled')).toBeNull();
     // Right below the large photo, before the text.
     expect(element.querySelector('header + nav.pills + section.text')).not.toBeNull();
   });
