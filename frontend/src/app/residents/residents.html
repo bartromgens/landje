@@ -1,18 +1,38 @@
-<h1>{{ title() }}</h1>
+<h1 #top>{{ title() }}</h1>
 @for (paragraph of introduction(); track $index) {
   <p>{{ paragraph }}</p>
 }
 @if (groups().length > 1) {
-  <nav class="pills" aria-label="Groepen">
+  <nav #overview class="overview" aria-label="Groepen" tabindex="-1">
     @for (group of groups(); track group.id) {
-      <a class="pill" [href]="'/bewoners#' + group.id" (click)="jump($event, group.id)">{{
-        group.title
-      }}</a>
+      <a class="tile" [href]="'/bewoners/' + group.id" (click)="jump($event, group.id)">
+        <span class="frame" [style.background-color]="group.photo?.color">
+          @if (group.photo; as photo) {
+            <!-- The name next to it says what the tile is. -->
+            <img appFadeIn alt="" sizes="60px" [src]="src(photo)" [srcset]="srcset(photo)" />
+          }
+        </span>
+        <span class="label">
+          <span class="name">{{ group.title }}</span>
+          <span class="count">{{ group.count }}</span>
+        </span>
+      </a>
     }
   </nav>
 }
 @for (group of groups(); track group.id) {
-  <h2 [id]="group.id" tabindex="-1">{{ group.title }}</h2>
+  <div class="group-head">
+    <h2 [id]="group.id" tabindex="-1">{{ group.title }}</h2>
+    <button
+      class="share"
+      type="button"
+      [attr.aria-label]="'Link naar ' + group.title + ' delen'"
+      (click)="share(group)"
+    >
+      <mat-icon svgIcon="link" />
+    </button>
+    <span class="copied" role="status">{{ copied()?.id === group.id ? copied()!.text : '' }}</span>
+  </div>
   <ul class="cards">
     @for (species of group.species; track $index) {
       <li>
@@ -60,3 +80,12 @@
     <li [innerHTML]="link"></li>
   }
 </ul>
+
+@if (groups().length > 1) {
+  <!-- A strip at the foot of the screen, so that the button covers no text of a card. -->
+  <div class="up" [class.shown]="away()">
+    <button type="button" aria-label="Naar boven" (click)="up()">
+      <mat-icon svgIcon="arrow_upward" />
+    </button>
+  </div>
+}

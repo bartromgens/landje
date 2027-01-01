@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
 
-from PIL import ExifTags, Image, ImageCms, ImageOps, ImageStat
+from PIL import ExifTags, Image, ImageCms, ImageEnhance, ImageFilter, ImageOps, ImageStat
 
 # After changing one of these, run `import_photos --all`.
 WIDTHS = (480, 640, 960, 1920)  # 640 is for thumbnails on phones with a very sharp screen
@@ -59,6 +59,21 @@ def preview_image(image: WebImage) -> bytes:
     """A JPEG for link previews, because not every app shows WebP there."""
     with Image.open(io.BytesIO(image.data)) as source:
         preview = ImageOps.fit(source.convert("RGB"), PREVIEW_SIZE, Image.Resampling.LANCZOS)
+    output = io.BytesIO()
+    preview.save(output, "JPEG", quality=80, optimize=True)
+    return output.getvalue()
+
+
+def whole_preview_image(image: WebImage) -> bytes:
+    """A preview that shows the whole photo, for a photo of an animal: cutting a square photo to
+    the shape of a preview can cut off its head. A blurred copy of the photo fills the sides."""
+    with Image.open(io.BytesIO(image.data)) as source:
+        photo = source.convert("RGB")
+    preview = ImageOps.fit(photo, PREVIEW_SIZE, Image.Resampling.LANCZOS)
+    preview = preview.filter(ImageFilter.GaussianBlur(30))
+    preview = ImageEnhance.Brightness(preview).enhance(0.7)
+    whole = ImageOps.contain(photo, PREVIEW_SIZE, Image.Resampling.LANCZOS)
+    preview.paste(whole, ((preview.width - whole.width) // 2, (preview.height - whole.height) // 2))
     output = io.BytesIO()
     preview.save(output, "JPEG", quality=80, optimize=True)
     return output.getvalue()

@@ -10,7 +10,13 @@ from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from api.link_previews import entry_page, not_indexed_page, page_preview, sitemap_xml
+from api.link_previews import (
+    entry_page,
+    group_page,
+    not_indexed_page,
+    page_preview,
+    sitemap_xml,
+)
 from api.page_text import with_text
 from api.preload import home_page
 from api.serializers import (
@@ -115,6 +121,20 @@ def log_entry(request: HttpRequest, slug: str) -> HttpResponse | FileResponse:
     if not (settings.FRONTEND_DIST / "content" / "logboek.json").is_file():
         return spa_index(request)
     return not_indexed(404)
+
+
+@gzip_page
+def residents_group(request: HttpRequest, slug: str) -> HttpResponse | FileResponse:
+    """The page "Wie woont hier" opened at a group, with a link preview of that group."""
+    dist = settings.FRONTEND_DIST
+    page = group_page(dist, slug)
+    if page is not None:
+        return HttpResponse(with_text(dist, page, "/bewoners"))
+    if not (dist / "content" / "previews.json").is_file():
+        return spa_index(request)
+    # The app shows the whole page for an unknown group, so its text is here too.
+    unknown = not_indexed(404).content.decode()
+    return HttpResponse(with_text(dist, unknown, "/bewoners"), status=404)
 
 
 def sitemap(request: HttpRequest) -> HttpResponse:

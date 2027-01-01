@@ -71,20 +71,26 @@ describe('Residents', () => {
     expect(card.textContent).toContain('Tekst Weg.');
   });
 
-  it('has a pill per group when there are more, which jumps to it', async () => {
-    await load('# T\n\n## Vlinders\n\n## Libellen en juffers');
-    expect(texts('nav a')).toEqual(['Vlinders', 'Libellen en juffers']);
-    const pill = element.querySelectorAll<HTMLAnchorElement>('nav a')[1];
-    expect(pill.getAttribute('href')).toBe('/bewoners#libellen-en-juffers');
-
-    const heading = element.querySelectorAll('h2')[1];
-    const scroll = vi.fn();
-    heading.scrollIntoView = scroll;
-    document.body.appendChild(element);
-    pill.click();
-    expect(scroll).toHaveBeenCalled();
-    expect(document.activeElement).toBe(heading);
-    element.remove();
+  it('has a tile per group with its first photo and number of species', async () => {
+    await load(
+      `# T\n\n## Vlinders\n\n${species('Weg', 'gone')}${species('Een', 'a')}` +
+        `## Amfibieën\n\n${species('Twee', 'b')}## Libellen en juffers`,
+    );
+    expect(texts('nav .name')).toEqual(['Vlinders', 'Amfibieën', 'Libellen en juffers']);
+    expect(texts('nav .count')).toEqual(['2 soorten', '1 soort', '0 soorten']);
+    const tiles = Array.from(element.querySelectorAll('nav a'));
+    expect(tiles.map((tile) => tile.getAttribute('href'))).toEqual([
+      '/bewoners/vlinders',
+      '/bewoners/amfibieen',
+      '/bewoners/libellen-en-juffers',
+    ]);
+    // The first species that has a photo, not the first species.
+    expect(tiles.map((tile) => tile.querySelector('img')?.getAttribute('src') ?? null)).toEqual([
+      '/content/photos/a-960.webp',
+      '/content/photos/b-960.webp',
+      null,
+    ]);
+    expect(tiles[0].querySelector('img')?.getAttribute('alt')).toBe('');
   });
 
   it('opens a photo full screen, to swipe through all species on the page', async () => {

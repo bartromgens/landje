@@ -60,6 +60,8 @@ export const routes: Routes = [
   },
   { path: 'fotos', component: Gallery, title: "Foto's · Landje Beesd" },
   { path: 'bewoners', component: Residents, title: 'Wie woont hier · Landje Beesd' },
+  // The same page, opened at a group.
+  { path: 'bewoners/:group', component: Residents, title: 'Wie woont hier · Landje Beesd' },
   // Not linked from the navigation: visitors never need these two.
   { path: 'status', component: Status, title: 'Status · Landje Beesd' },
   { path: 'login', component: Login, title: 'Inloggen · Landje Beesd' },

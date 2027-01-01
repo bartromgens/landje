@@ -137,7 +137,7 @@ def _markdown(file: Path) -> str:
     return _render(parser, [t for t in _tokens(parser, _read(file)) if t.type != "hr"])
 
 
-def _heading_id(text: str, used: set[str]) -> str:
+def heading_id(text: str, used: set[str]) -> str:
     """The same ids as frontend/src/app/heading-id.ts makes."""
     plain = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", text.lower()))
     slug = re.sub(r"[^a-z0-9 _-]", "", plain).replace(" ", "-")
@@ -158,7 +158,7 @@ def _document(dist: Path, name: str, path: str) -> str:
     used: set[str] = set()
     for index, token in enumerate(tokens):
         if token.type == "heading_open" and token.tag != "h1":
-            token.attrSet("id", _heading_id(tokens[index + 1].content, used))
+            token.attrSet("id", heading_id(tokens[index + 1].content, used))
         elif token.type == "table_open":
             token.attrSet("class", "table")
         for child in token.children or []:
