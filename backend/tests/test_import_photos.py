@@ -136,6 +136,7 @@ def test_a_second_import_removes_old_images_only(source: Path, output: Path) -> 
     [old], _ = run(source, output)
     (output / "photos" / "notes.txt").write_text("keep")
     (source / "photos" / "a.jpg").unlink()
+    (source / "photos.toml").write_text("")  # removing the block is what removes a photo
     add(source, "b.jpg", color="blue")
     [new], _ = run(source, output)
     kept = {file.name for file in (output / "photos").iterdir()}

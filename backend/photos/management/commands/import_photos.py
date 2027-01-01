@@ -11,7 +11,7 @@ REPOSITORY = Path(settings.BASE_DIR).parent
 
 
 class Command(BaseCommand):
-    help = "Make web images and a data file from the original photos."
+    help = "Update the web images and data files. Only new photos need their original."
 
     def add_arguments(self, parser: ArgumentParser) -> None:
         parser.add_argument("--photos", type=Path, default=REPOSITORY / "content-in" / "photos")
@@ -43,6 +43,8 @@ class Command(BaseCommand):
             ) from error
         for warning in report.warnings:
             self.stderr.write(self.style.WARNING(f"Warning: {warning}"))
+        for photo in report.removed_photos:
+            self.stdout.write(f"Removed photo {photo}.")
         self.stdout.write(
             f"Imported {report.photos} photos ({report.converted} converted), "
             f"{report.on_map} with a public location. "
