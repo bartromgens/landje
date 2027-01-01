@@ -192,7 +192,7 @@ def test_an_entry_has_its_own_link_preview(
     with override_settings(FRONTEND_DIST=output.parent):
         page = client_api.get("/logboek/2026-05-01").content.decode()
         bare = client_api.get("/logboek/2026-05-02/").content.decode()
-        unknown = client_api.get("/logboek/2020-01-01").getvalue().decode()
+        unknown = client_api.get("/logboek/2020-01-01")
 
     title = "A &quot;&lt;b&gt;&quot; &amp; \\1"
     assert f"<title>{title} · Landje Beesd</title>" in page
@@ -203,4 +203,5 @@ def test_an_entry_has_its_own_link_preview(
     # Without text or photo, those of the site stay.
     assert 'property="og:title" content="2 mei 2026: Kaal"' in bare
     assert "/content/preview.jpg" in bare
-    assert unknown == INDEX.read_text()
+    assert unknown.status_code == 404
+    assert "<title>Landje Beesd</title>" in unknown.content.decode()

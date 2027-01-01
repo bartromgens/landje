@@ -137,8 +137,8 @@ def test_the_committed_previews_match_their_source() -> None:
 def test_every_preview_image_named_in_the_html_exists(dist: Path) -> None:
     entries = json.loads((PUBLIC / "content/logboek.json").read_text())["entries"]
     paths = [path for path, *_ in PAGES] + [f"/logboek/{entry['slug']}" for entry in entries]
-    # The home page and unknown addresses have the general image.
-    for path in [*paths, "/onbekend"]:
+    # Private pages have the general image.
+    for path in [*paths, "/status"]:
         image = PUBLIC / urlsplit(meta(get(path), "og:image")).path.lstrip("/")
         assert image.is_file(), path
         with Image.open(image) as preview:
@@ -150,7 +150,12 @@ def test_every_preview_image_named_in_the_html_exists(dist: Path) -> None:
     "path", ["/status", "/login", "/onbekend", "/plan/onbekend", "/logboek/2020-01-01"]
 )
 def test_other_addresses_keep_the_general_preview(dist: Path, path: str) -> None:
-    assert get(path) == INDEX.read_text()
+    # Some of these do not exist, so the status is not checked here (test_search_engines.py).
+    page = Client().get(path).getvalue().decode()
+    general = INDEX.read_text()
+    for name in ("description", "og:url", "og:title", "og:description", "og:image"):
+        assert meta(page, name) == meta(general, name)
+    assert "<title>Landje Beesd</title>" in page
 
 
 @pytest.mark.parametrize("path", ["/plan", "/status"])

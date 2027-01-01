@@ -52,7 +52,14 @@ def test_the_home_page_preloads_the_overview_photo_and_the_photo_data(dist: Path
 
 @pytest.mark.parametrize("path", ["/fotos", "/plan", "/logboek", "/logboek/2026-05-01"])
 def test_other_pages_preload_nothing(dist: Path, path: str) -> None:
-    write(dist, "content/logboek.json", '{"entries": []}')
+    entry = {
+        "slug": "2026-05-01",
+        "date": "2026-05-01",
+        "title": "T",
+        "paragraphs": [],
+        "photos": [],
+    }
+    write(dist, "content/logboek.json", json.dumps({"entries": [entry]}))
     page, _ = get(path)
     assert "preload" not in page
 
