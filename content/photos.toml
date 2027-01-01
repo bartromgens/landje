@@ -658,3 +658,21 @@ id = "3943c4f1499b3c81"
 caption = "Een ratelaar in het droge gras"
 alt = "Grijsbruine sprinkhaan, nauwelijks te zien tussen droog gras"
 in_album = false
+
+["20230617_154100_heikikker.jpg"]
+id = "c2c43d32171ac0f8"
+caption = "Een heikikker in het droge gras"
+alt = "Kleine bruine kikker met een brede lichte streep over de rug, tussen droog gras"
+show_on_map = false
+in_album = false
+
+["20260711_190600_gewone_pad.jpg"]
+id = "83386dcb4b37256d"
+caption = "Een gewone pad in de natte klei"
+alt = "Bruine pad met een wrattige huid en een oranje oog, bijna onzichtbaar op natte klei"
+
+["20260719_111100_bruine_kikker.jpg"]
+id = "dd1d05c0a9c1a42f"
+caption = "Een bruine kikker op de klei"
+alt = "Lichtbruine kikker tussen stengels op donkere grond"
+in_album = false

@@ -379,3 +379,45 @@ Genoemd naar zijn geluid: een ratel die steeds harder wordt.
 ![Lichtbruine sprinkhaan met groene flanken op een groot groen blad](28f9296fdf0a14b0)
 
 Maakt een krassend geluid door zijn poten langs zijn vleugels te wrijven. De meeste kunnen niet vliegen.
+
+## Amfibieën
+
+### Heikikker
+
+*Rana arvalis*
+
+![Kleine bruine kikker met een brede lichte streep over de rug, tussen droog gras](c2c43d32171ac0f8)
+
+De mannetjes kleuren in het voorjaar een paar dagen felblauw. Of ze zich hier voortplanten, weet ik nog niet.
+
+### Bruine kikker
+
+*Rana temporaria*
+
+![Lichtbruine kikker tussen stengels op donkere grond](dd1d05c0a9c1a42f)
+
+Een van de eerste in het voorjaar: legt haar eitjes vaak al in maart. Daarna leeft ze vooral op het land.
+
+### Groene kikker
+
+*Pelophylax*
+
+![Groene kikker met een lichte streep over de rug, half verscholen tussen brokken grijze klei](0e873bf42bf45bda)
+
+Blijft het hele seizoen bij het water. Er zijn drie soorten, en die lijken erg op elkaar.
+
+### Gewone pad
+
+*Bufo bufo*
+
+![Bruine pad met een wrattige huid en een oranje oog, bijna onzichtbaar op natte klei](83386dcb4b37256d)
+
+Loopt liever dan dat hij springt. Gaat 's nachts op jacht naar slakken en insecten.
+
+### Kleine watersalamander
+
+*Lissotriton vulgaris*
+
+![Bruine salamander met donkere vlekjes op de grond, half onder een dor blad](8e358078a12856c2)
+
+Zit in het voorjaar in het water, en de rest van het jaar op het land, onder bladeren of hout.
