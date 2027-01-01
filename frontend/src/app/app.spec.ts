@@ -33,6 +33,30 @@ describe('App', () => {
     expect(current.map((link) => link.textContent.trim())).toEqual(['Het plan']);
   });
 
+  it('opens a page at the heading in its address, and at the top without one', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    document.body.append(element);
+    const heading = document.createElement('h2');
+    heading.id = 'poelen';
+    heading.tabIndex = -1;
+    heading.scrollIntoView = vi.fn();
+    element.querySelector('main')!.append(heading);
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: '**', children: [] }]);
+
+    await router.navigateByUrl('/plan/water#poelen');
+    await settle(fixture);
+    expect(heading.scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(heading);
+
+    await router.navigateByUrl('/plan/bodem');
+    await settle(fixture);
+    expect(heading.scrollIntoView).toHaveBeenCalledTimes(1);
+    element.remove();
+  });
+
   it('lists the pages in the menu order', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

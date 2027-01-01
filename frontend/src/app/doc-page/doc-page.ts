@@ -3,6 +3,7 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
+import { showHeading } from '../show-heading';
 import { parseDoc } from './doc';
 
 /** Shows a document from `docs/`, given as Markdown in the route data `markdown`. */
@@ -33,9 +34,7 @@ export class DocPage {
     }
     if (href.startsWith('#')) {
       event.preventDefault();
-      const heading = this.document.getElementById(href.slice(1));
-      heading?.scrollIntoView();
-      heading?.focus({ preventScroll: true });
+      showHeading(this.document, href.slice(1));
     } else if (href.startsWith('/')) {
       event.preventDefault();
       void this.router.navigateByUrl(href);

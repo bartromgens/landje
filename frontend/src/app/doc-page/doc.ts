@@ -67,13 +67,14 @@ function isOpenQuestion(token: Token): boolean {
   return token.type === 'paragraph' && token.raw.startsWith('[BART:');
 }
 
+/** The id of a heading, made as GitHub does, so that a link to it works in both places. */
 function uniqueId(text: string, used: Set<string>): string {
   const slug = text
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+    .replace(/[^a-z0-9 _-]/g, '')
+    .replace(/ /g, '-');
   let id = slug;
   for (let n = 2; used.has(id); n++) {
     id = `${slug}-${n}`;
