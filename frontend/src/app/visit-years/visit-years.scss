@@ -39,6 +39,12 @@ li {
   overflow: visible;
 }
 
+// Decoration, so quieter than the dots.
+.month {
+  stroke: var(--mat-sys-outline-variant);
+  stroke-width: 1;
+}
+
 circle {
   fill: var(--forest);
   fill-opacity: 0.55;
@@ -86,6 +92,29 @@ a {
 
   .short {
     display: inline;
+  }
+
+  // The year and the number of visits above the dots, which get the full width.
+  li {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+
+  .dots {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+  }
+
+  .count {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .axis {
+    margin-inline: 0;
   }
 }
 

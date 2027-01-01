@@ -1,4 +1,6 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 import { Entry } from '../logbook-entries';
 import { testProviders } from '../testing';
 import { dotRadius, lengthText, VisitYears } from './visit-years';
@@ -16,11 +18,29 @@ describe('VisitYears', () => {
     fixture.detectChanges();
   }
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [VisitYears], providers: testProviders });
+  function create(phone = false): void {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [VisitYears],
+      providers: [
+        ...testProviders,
+        {
+          provide: BreakpointObserver,
+          useValue: { observe: () => of({ matches: phone, breakpoints: {} }) },
+        },
+      ],
+    });
     fixture = TestBed.createComponent(VisitYears);
     element = fixture.nativeElement as HTMLElement;
-  });
+  }
+
+  function radii(selector: string): number[] {
+    return Array.from(element.querySelectorAll(selector), (circle) =>
+      Number(circle.getAttribute('r')),
+    );
+  }
+
+  beforeEach(() => create());
 
   it('shows nothing without log entries', () => {
     show([]);
@@ -101,6 +121,46 @@ describe('VisitYears', () => {
     show([entry('2026-05-08', 'A', 60)]);
     expect(element.querySelector('.legend')?.textContent).toContain('1 uur');
     expect(element.querySelector('.legend')?.textContent).toContain('4 uur');
+  });
+
+  it('draws the dots a third smaller on a phone, and the row follows', () => {
+    const entries = [entry('2026-05-01', 'Kort', 60), entry('2026-05-02', 'Lang', 240)];
+    show(entries);
+    const wide = radii('li circle');
+    const height = Number(element.querySelector('.dots')!.getAttribute('height'));
+
+    create(true);
+    show(entries);
+    radii('li circle').forEach((radius, i) => expect(radius).toBeCloseTo((wide[i] * 2) / 3));
+    expect(Number(element.querySelector('.dots')!.getAttribute('height'))).toBeLessThan(height);
+  });
+
+  it('gives the legend the same scale as the dots, also on a phone', () => {
+    for (const phone of [false, true]) {
+      create(phone);
+      show([
+        entry('2026-05-01', 'Kort', 60),
+        entry('2026-05-02', 'Lang', 240),
+        entry('2026-05-03', 'Zonder spoor', null),
+      ]);
+      const [long, short, open] = radii('li circle');
+      expect(radii('.legend circle')).toEqual([short, long, open]);
+    }
+  });
+
+  it('draws a line between the months in each row, hidden from screen readers', () => {
+    show([entry('2026-05-08', 'B', 60), entry('2025-05-08', 'A', 60)]);
+    for (const row of Array.from(element.querySelectorAll('li'))) {
+      const lines = Array.from(row.querySelectorAll('line'));
+      expect(lines).toHaveLength(11);
+      lines.forEach((line, i) => {
+        expect(parseFloat(line.getAttribute('x1')!)).toBeCloseTo(((i + 1) / 12) * 100);
+        expect(line.getAttribute('x2')).toBe(line.getAttribute('x1'));
+        expect(line.getAttribute('aria-hidden')).toBe('true');
+      });
+      // Under the dots.
+      expect(row.querySelector('svg > :last-child')?.localName).toBe('a');
+    }
   });
 
   it('writes a length in hours and minutes', () => {

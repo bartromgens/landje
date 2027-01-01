@@ -1,11 +1,18 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import { Entry, longDate } from '../logbook-entries';
 
 /** Radius in pixels of a dot for a visit of one hour; the area grows with the length. */
 const HOUR_RADIUS = 5;
 /** The radius of the open dot for a visit without a track. */
 const OPEN_RADIUS = 3;
+/** On a phone the dots are a third smaller. */
+const PHONE_SCALE = 2 / 3;
+/** Shrunk less than the others: the hole in the open dot would all but close. */
+const PHONE_OPEN_RADIUS = 2.5;
 const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 
 interface Dot {
@@ -59,12 +66,26 @@ export class VisitYears {
   readonly entries = input.required<Entry[]>();
 
   protected readonly months = MONTHS;
-  protected readonly legend = [1, 4].map((hours) => ({
-    radius: dotRadius(hours * 60),
-    text: `${hours} uur`,
-  }));
-  protected readonly openRadius = OPEN_RADIUS;
-  protected readonly longest = Math.ceil(dotRadius(6 * 60));
+  /** Where one month ends and the next begins, in percent of the axis. */
+  protected readonly monthLines = MONTHS.slice(1).map((_, i) => ((i + 1) / 12) * 100);
+
+  /** The same width as in the styles. */
+  private readonly phone = toSignal(
+    inject(BreakpointObserver)
+      .observe('(max-width: 599px)')
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  private readonly scale = computed(() => (this.phone() ? PHONE_SCALE : 1));
+  protected readonly legend = computed(() =>
+    [1, 4].map((hours) => ({
+      radius: dotRadius(hours * 60) * this.scale(),
+      text: `${hours} uur`,
+    })),
+  );
+  protected readonly openRadius = computed(() => (this.phone() ? PHONE_OPEN_RADIUS : OPEN_RADIUS));
+  /** The radius of a visit of 6 hours, which sets the height of a row. */
+  protected readonly longest = computed(() => Math.ceil(dotRadius(6 * 60) * this.scale()));
   /** The text of the dot that has the pointer or the focus. */
   protected readonly active = signal<string | null>(null);
 
@@ -83,7 +104,7 @@ export class VisitYears {
       const dot: Dot = {
         slug: entry.slug,
         x: position(entry.date),
-        radius: minutes === null ? OPEN_RADIUS : dotRadius(minutes),
+        radius: minutes === null ? this.openRadius() : dotRadius(minutes) * this.scale(),
         open: minutes === null,
         text,
       };

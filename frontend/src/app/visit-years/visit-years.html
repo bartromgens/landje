@@ -5,7 +5,17 @@
       @for (row of rows(); track row.year) {
         <li>
           <span class="year">{{ row.year }}</span>
-          <svg class="dots" [attr.height]="longest * 2 + 4">
+          <svg class="dots" [attr.height]="longest() * 2 + 4">
+            @for (x of monthLines; track x) {
+              <line
+                class="month"
+                aria-hidden="true"
+                [attr.x1]="x + '%'"
+                [attr.x2]="x + '%'"
+                y1="0"
+                y2="100%"
+              />
+            }
             @for (dot of row.dots; track dot.slug) {
               <a
                 [routerLink]="['/logboek', dot.slug]"
@@ -18,7 +28,7 @@
                 <circle
                   [class.open]="dot.open"
                   [attr.cx]="dot.x + '%'"
-                  [attr.cy]="longest + 2"
+                  [attr.cy]="longest() + 2"
                   [attr.r]="dot.radius"
                 />
               </a>
@@ -38,7 +48,7 @@
     </div>
     <p class="tip" aria-hidden="true">{{ active() }}</p>
     <div class="legend" aria-hidden="true">
-      @for (item of legend; track item.text) {
+      @for (item of legend(); track item.text) {
         <span>
           <svg [attr.width]="item.radius * 2" [attr.height]="item.radius * 2">
             <circle [attr.cx]="item.radius" [attr.cy]="item.radius" [attr.r]="item.radius" />
@@ -47,12 +57,12 @@
         </span>
       }
       <span>
-        <svg [attr.width]="openRadius * 2 + 2" [attr.height]="openRadius * 2 + 2">
+        <svg [attr.width]="openRadius() * 2 + 2" [attr.height]="openRadius() * 2 + 2">
           <circle
             class="open"
-            [attr.cx]="openRadius + 1"
-            [attr.cy]="openRadius + 1"
-            [attr.r]="openRadius"
+            [attr.cx]="openRadius() + 1"
+            [attr.cy]="openRadius() + 1"
+            [attr.r]="openRadius()"
           />
         </svg>
         geen track
