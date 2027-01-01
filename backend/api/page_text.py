@@ -60,7 +60,7 @@ def page_text(dist: Path, path: str) -> str:
         heading = f"<h1>{escape(titles.get(path, SITE_NAME))}</h1>"
         match path:
             case "/":
-                body = heading + _markdown(content / "home.md")
+                body = heading + _markdown(content / "home.md") + _residents_block(content)
             case "/plan":
                 body = _plan(content)
             case "/plan/hoogte":
@@ -268,6 +268,18 @@ def _entry(content: Path, slug: str) -> str:
     return (
         f"<h1>{escape(entry['title'])}</h1><p>{_long_date(entry['date'])}</p>{text}{figures}"
         f"<ul>{neighbours}</ul>"
+    )
+
+
+def _residents_block(content: Path) -> str:
+    """The link to "Wie woont hier", as in the block on the home page (home.html)."""
+    count = _json(content / "photos.json").get("home", {}).get("species")
+    if count is None:
+        return ""
+    species = "soort" if count == 1 else "soorten"
+    return (
+        f"<h2>{_link('/bewoners', 'Wie woont hier')}</h2>"
+        f"<p>{int(count)} {species} die ik op het land heb gezien</p>"
     )
 
 

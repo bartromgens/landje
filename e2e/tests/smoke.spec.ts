@@ -16,13 +16,16 @@ test('home links to the photos and the other pages on a phone', { tag: '@smoke' 
     await expect(pills.getByRole('link', { name })).toBeInViewport();
   }
   await expect(page.getByTestId('album')).toHaveAttribute('href', '/fotos');
-  await expect(page.getByRole('link', { name: "Alle foto's", exact: true })).toBeVisible();
+  await expect(page.getByTestId('residents')).toHaveAttribute('href', '/bewoners');
 
   await pills.getByRole('link', { name: 'Logboek' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Logboek' })).toBeVisible();
   await page.goto('/');
   await page.getByTestId('album').click();
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
+  await page.goto('/');
+  await page.getByTestId('residents').click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Wie woont hier' })).toBeVisible();
 });
 
 test('home has no pills where the toolbar shows the links', { tag: '@smoke' }, async ({ page }) => {

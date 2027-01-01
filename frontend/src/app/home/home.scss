@@ -109,6 +109,11 @@ header {
   flex: 1 1 12rem;
 }
 
+// Takes the room of the number until that is known.
+.pending {
+  visibility: hidden;
+}
+
 .strip {
   // On a phone the strip gets a row of its own, below the heading and the arrow.
   display: flex;
@@ -179,10 +184,4 @@ header {
     gap: 8px;
     font-weight: 700;
   }
-}
-
-.all {
-  margin: 0;
-  padding: 16px;
-  text-align: center;
 }

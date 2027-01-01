@@ -40,7 +40,11 @@ The photos on the home page go in `content/home.toml`, in the order you want:
 ```toml
 overview = "IMG_1200.jpg"
 highlights = ["IMG_1234.jpg", "IMG_1250.jpg"]
+# The photos in the block "Wie woont hier", in this order.
+residents = ["IMG_1260.jpg", "IMG_1261.jpg", "IMG_1262.jpg", "IMG_1263.jpg"]
 ```
+
+The home page ends with a block that links to [Wie woont hier](#wie-woont-hier): the number of species and four small square photos from `residents`. The photos are cut from the middle and may have `in_album = false`; without the list the block has no photos. `import_photos` counts the species in `bewoners.md` and writes the number to `photos.json`, so it is never typed. Without `bewoners.md` the block is not shown.
 
 Then run this, read the warnings and commit your changes in `content/` and the result in `frontend/public/content/`:
 
@@ -133,7 +137,7 @@ The text of `/bewoners` is in `frontend/public/content/bewoners.md`: a `#` title
 Why it is here, in one or more paragraphs.
 ```
 
-The scientific name is in italics, and the photo has an ID from `photos.json`. A new photo is added first, as in [Adding photos](#adding-photos); with `in_album = false` it stays out of `/fotos`. Cards cut the photo to a square from the middle, so check that the animal stays in view. An ID that does not exist leaves out only the photo, and the tests fail on it. Run `import_photos` after every change in this file, also without new photos: it makes the link previews of the groups.
+The scientific name is in italics, and the photo has an ID from `photos.json`. A new photo is added first, as in [Adding photos](#adding-photos); with `in_album = false` it stays out of `/fotos`. Cards cut the photo to a square from the middle, so check that the animal stays in view. An ID that does not exist leaves out only the photo, and the tests fail on it. Run `import_photos` after every change in this file, also without new photos: it counts the species for the home page and makes the link previews of the groups.
 
 With more than one group, the top of the page has a tile for each: the photo of its first species that has one, its name and its number of species. Once the tiles are out of view, a button at the bottom right goes back to them.
 

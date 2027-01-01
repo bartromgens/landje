@@ -175,3 +175,33 @@ test('the latest entry without a photo shows its text', async ({ page }) => {
   await expect(block.getByRole('img')).toHaveCount(0);
   await expect(block.getByRole('link', { name: 'Naar het logboek' })).toBeVisible();
 });
+
+for (const width of [360, 390, 768, 1280]) {
+  test(`the block "Wie woont hier" ends the home page at ${width} px`, async ({ page }, testInfo) => {
+    await page.route('**/content/photos.json', (route) =>
+      route.fulfill({
+        json: {
+          photos: ['a', 'b', 'c', 'd'].map((id) => photo(id, `Foto ${id}`)),
+          home: { overview: 'a', highlights: ['a', 'b'], residents: ['d', 'c', 'b', 'a'], species: 87 },
+        },
+      }),
+    );
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/');
+    const block = page.getByTestId('residents');
+    await expect(block).toContainText('87 soorten die ik op het land heb gezien');
+    await block.scrollIntoViewIfNeeded();
+    const images = block.locator('img');
+    await expect(images).toHaveCount(4);
+    for (const image of await images.all()) {
+      await expect(image).toHaveJSProperty('complete', true);
+      await expect(image).toHaveCSS('opacity', '1');
+      const box = (await image.boundingBox())!;
+      expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await testInfo.attach(`home-lower-${width}`, { body: await page.screenshot(), contentType: 'image/png' });
+    await block.click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Wie woont hier' })).toBeVisible();
+  });
+}

@@ -25,7 +25,14 @@ export interface Photo {
 
 interface Content {
   photos: Photo[];
-  home: { overview: string | null; highlights: string[] };
+  home: {
+    overview: string | null;
+    highlights: string[];
+    /** The photos of the block "Wie woont hier". */
+    residents?: string[];
+    /** The number of species in bewoners.md; null without that file. */
+    species?: number | null;
+  };
 }
 
 /** The photos that `manage.py import_photos` wrote to public/content/. */
@@ -51,12 +58,20 @@ export class Photos {
   readonly loaded = computed(() => this.content() !== undefined);
   readonly failed = computed(() => this.content() === null);
   readonly overview = computed(() => this.byId().get(this.content()?.home.overview ?? ''));
-  readonly highlights = computed(() =>
-    (this.content()?.home.highlights ?? []).flatMap((id) => this.byId().get(id) ?? []),
-  );
+  readonly highlights = computed(() => this.listed(this.content()?.home.highlights));
+  readonly residents = computed(() => this.listed(this.content()?.home.residents));
+  /** Undefined until it is known, and null when there is no "Wie woont hier" to link to. */
+  readonly species = computed(() => {
+    const content = this.content();
+    return content ? (content.home.species ?? null) : undefined;
+  });
 
   find(id: string | null): Photo | undefined {
     return this.byId().get(id ?? '');
+  }
+
+  private listed(ids: string[] | undefined): Photo[] {
+    return (ids ?? []).flatMap((id) => this.byId().get(id) ?? []);
   }
 }
 
