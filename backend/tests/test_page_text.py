@@ -85,6 +85,33 @@ def test_each_page_has_its_heading_and_text(
         assert f'<a href="{other}">' in text
 
 
+def test_home_links_to_the_residents_with_the_number_of_species(dist: Path) -> None:
+    count = json.loads((CONTENT / "photos.json").read_text())["home"]["species"]
+
+    text = text_of("/")
+
+    assert (
+        '<h2><a href="/bewoners">Wie woont hier</a></h2>'
+        f"<p>{count} soorten die ik op het land heb gezien</p>"
+    ) in text
+
+
+@pytest.mark.parametrize(
+    ("species", "text"),
+    [(None, None), (1, "1 soort die ik op het land heb gezien")],
+)
+def test_the_residents_on_home_follow_the_number(
+    tmp_path: Path, species: int | None, text: str | None
+) -> None:
+    (tmp_path / "content").mkdir()
+    (tmp_path / "content/photos.json").write_text(json.dumps({"home": {"species": species}}))
+
+    body = page_text(tmp_path, "/")
+
+    assert ("Wie woont hier</a></h2>" in body) == (text is not None)
+    assert text is None or text in body
+
+
 def test_the_links_are_in_menu_order(dist: Path) -> None:
     links = re.findall(r'<li><a href="([^"]*)">', text_of("/").partition("</nav>")[0])
 
