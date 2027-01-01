@@ -163,7 +163,9 @@ test('the logbook opens for visitors, and so does its newest entry', { tag: '@sm
       const content = (name: string) => served.querySelector(`meta[property="og:${name}"]`)?.getAttribute('content');
       return { title: content('title'), url: content('url'), image: content('image') };
     }, html);
-    expect(preview.title).toBe(title);
+    // The date comes first, such as "8 mei 2026: ".
+    expect(preview.title).toMatch(/^\d{1,2} [a-z]+ \d{4}: /);
+    expect(preview.title!.endsWith(`: ${title}`)).toBe(true);
     expect(new URL(preview.url!).pathname).toBe(new URL(page.url()).pathname);
     const image = await page.request.get(new URL(preview.image!).pathname);
     expect(image.headers()['content-type']).toBe('image/jpeg');
@@ -231,6 +233,14 @@ test('link previews have an image', { tag: '@smoke' }, async ({ page }) => {
   const url = await page.locator('meta[property="og:image"]').getAttribute('content');
   const response = await page.request.get(new URL(url!).pathname);
   expect(response.headers()['content-type']).toBe('image/jpeg');
+});
+
+test('a page has a link preview of its own', { tag: '@smoke' }, async ({ page }) => {
+  // The HTML as served, for apps that run no scripts.
+  const html = await (await page.request.get('/plan/water')).text();
+  expect(html).toContain('property="og:title" content="Water en poelen · Landje Beesd"');
+  const image = await page.request.get('/content/previews/plan-water.jpg');
+  expect(image.headers()['content-type']).toBe('image/jpeg');
 });
 
 test('log in and out', { tag: '@smoke' }, async ({ page }) => {

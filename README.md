@@ -69,6 +69,19 @@ Above it, `/logboek` shows "Wanneer ik er was": one row per year with a log entr
 
 The top of `/logboek` also has a heatmap, "Waar ik heb gewerkt", made from all the clean tracks in `content/tracks/`, mowing, raking and digging alike. Each square of 4 metres adds up the time of all tracks in the chosen period. A visitor chooses a year (newest first) and then the whole year or one month; only years and months with a track are offered. The months of a year share one scale, so they can be compared, and the whole year has its own. The scale is capped: a few squares where you dug for hours get the darkest shade, but do not make the mowed areas fade. `import_photos` writes the result to `frontend/public/content/werk.json`, to commit with the rest. A new entry with a track therefore updates the map by itself, and without any track the map is not shown.
 
+## Link previews
+
+What WhatsApp and other apps show of an address is in the HTML itself (`backend/api/link_previews.py`). The home page has its preview in `frontend/src/index.html`. A logbook entry shows its date and title, first paragraph and first photo. The other pages are in `content/previews.toml`:
+
+```toml
+["/plan"]
+title = "Het plan"
+text = "Wat ik met het landje wil, en hoe ik dat doe."
+photo = "IMG_1234.jpg"
+```
+
+`import_photos` makes the images from it, cut from the middle to 1200 x 630, and writes them with `previews.json` to `frontend/public/content/`. It stops when a photo does not exist. Other addresses keep the general preview.
+
 ## The plan
 
 The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.

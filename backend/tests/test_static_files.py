@@ -97,6 +97,8 @@ def test_files_that_never_change_are_kept_for_a_year(dist: Path, path: str) -> N
         "content/werk.json",
         "content/preview.jpg",
         "content/logboek/2026-05-01.jpg",
+        "content/previews.json",
+        "content/previews/plan.jpg",
         "content/boven/luchtfoto.webp",
         "content/boven/boven.json",
         "content/plan.md",
