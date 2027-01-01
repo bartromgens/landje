@@ -239,6 +239,68 @@
       ]
     },
     {
+      "id": "323866d20f52897a",
+      "caption": "Een populierengouduil op jakobskruiskruid",
+      "alt": "Lichtbruine nachtvlinder met puntige vleugels op een groene, ingesneden plant",
+      "date": "2021-09-26",
+      "location": null,
+      "in_album": true,
+      "color": "#817e4a",
+      "images": [
+        {
+          "file": "323866d20f52897a-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "323866d20f52897a-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "323866d20f52897a-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "323866d20f52897a-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "1cada98c403704f8",
+      "caption": "Een rups van de zuringuil",
+      "alt": "Zwarte, harige rups met witte en oranje vlekken op een aangevreten groen blad",
+      "date": "2021-09-26",
+      "location": null,
+      "in_album": true,
+      "color": "#4e7d39",
+      "images": [
+        {
+          "file": "1cada98c403704f8-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "1cada98c403704f8-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "1cada98c403704f8-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "1cada98c403704f8-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "d8854c39263f5e11",
       "caption": "Grote wederik tussen het riet",
       "alt": "Close-up van een plant met trossen gele, stervormige bloemen en donkergroen blad",
@@ -456,6 +518,37 @@
         },
         {
           "file": "6ec75826d39bc521-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "530e65882463548b",
+      "caption": "Een rups van de sint-jacobsvlinder van dichtbij",
+      "alt": "Geel met zwart gestreepte rups op een groene stengel",
+      "date": "2022-07-22",
+      "location": null,
+      "in_album": false,
+      "color": "#76852d",
+      "images": [
+        {
+          "file": "530e65882463548b-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "530e65882463548b-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "530e65882463548b-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "530e65882463548b-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -2610,6 +2703,37 @@
       ]
     },
     {
+      "id": "083104b9cdc08bc9",
+      "caption": "Een bleke grasuil in het gras",
+      "alt": "Strokleurige nachtvlinder met fijne strepen op de vleugels, half verscholen achter grassprieten",
+      "date": "2026-05-08",
+      "location": null,
+      "in_album": false,
+      "color": "#6c762f",
+      "images": [
+        {
+          "file": "083104b9cdc08bc9-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "083104b9cdc08bc9-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "083104b9cdc08bc9-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "083104b9cdc08bc9-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "421a262865bacfb6",
       "caption": "Een kikker tussen het gras",
       "alt": "Bruine kikker met een donkere vlek achter het oog, half verscholen achter brede groene grassprieten",
@@ -2917,6 +3041,37 @@
         },
         {
           "file": "077a17b92fb05509-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "f447e340b89eb64b",
+      "caption": "Een goudvenstertje op een grasstengel",
+      "alt": "Roodbruine nachtvlinder met glanzende, lichte vlekken op de vleugels, op een groene stengel",
+      "date": "2026-05-22",
+      "location": null,
+      "in_album": true,
+      "color": "#6b683c",
+      "images": [
+        {
+          "file": "f447e340b89eb64b-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "f447e340b89eb64b-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "f447e340b89eb64b-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "f447e340b89eb64b-1000.webp",
           "width": 1000,
           "height": 1000
         }
