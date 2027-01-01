@@ -18,7 +18,7 @@ from tests.photo_files import make_photo
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "frontend/src/index.html"
 PUBLIC = ROOT / "frontend/public"
-SITE = "https://landje.romgens.com"
+SITE = "https://landjebeesd.nl"
 
 # Address, title, text and the ID of the photo, as asked for.
 PAGES = [
@@ -102,6 +102,12 @@ def test_each_page_has_its_own_preview(
     assert meta(page, "og:url") == SITE + path
     assert meta(page, "og:type") == "website"
     assert meta(page, "og:image") == f"{SITE}/content/previews/{path[1:].replace('/', '-')}.jpg"
+
+
+def test_the_general_preview_has_the_address_of_the_site() -> None:
+    page = INDEX.read_text()
+    assert meta(page, "og:url") == f"{SITE}/"
+    assert meta(page, "og:image") == f"{SITE}/content/preview.jpg"
 
 
 def test_the_committed_previews_match_their_source() -> None:
