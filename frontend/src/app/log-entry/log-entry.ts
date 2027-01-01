@@ -1,8 +1,9 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Entry, LogbookEntries, longDate } from '../logbook-entries';
+import { PageAddress } from '../page-address';
 import { PhotoGrid } from '../photo-grid/photo-grid';
 import { Photos } from '../photos';
 import { WorkMap } from '../work-map/work-map';
@@ -38,6 +39,17 @@ export class LogEntry {
     (this.entry()?.photos ?? []).flatMap((id) => this.photos.find(id) ?? []),
   );
   protected readonly longDate = longDate;
+
+  constructor() {
+    const address = inject(PageAddress);
+    effect(() => {
+      // Also again for another unknown entry.
+      this.params();
+      if (this.entries() && !this.entry()) {
+        address.hide();
+      }
+    });
+  }
 
   /** What a screen reader says for an arrow. */
   protected label(direction: string, entry: Entry): string {

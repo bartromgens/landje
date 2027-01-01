@@ -16,6 +16,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Auth } from './auth';
 import { Meadow } from './meadow/meadow';
+import { PageAddress } from './page-address';
 import { BACKGROUND_PAGES } from './read-also/background-pages';
 import { ReadAlso } from './read-also/read-also';
 import { showHeading } from './show-heading';
@@ -74,6 +75,7 @@ export class App {
     // a new page starts at the top or at the heading in its address, and going back returns to
     // where the visitor was.
     const injector = inject(Injector);
+    const address = inject(PageAddress);
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.positions.set(this.current, this.scrollElement()?.scrollTop ?? 0);
@@ -82,6 +84,11 @@ export class App {
         this.target = position ?? 0;
       } else if (event instanceof NavigationEnd) {
         this.current = event.id;
+        // The first page came with the right head from the backend. Leaving it matters for an
+        // address that does not exist: the router shows home there, but it stays `noindex`.
+        if (event.id > 1) {
+          address.show(event.urlAfterRedirects);
+        }
         const heading = this.returning
           ? null
           : this.router.parseUrl(event.urlAfterRedirects).fragment;
