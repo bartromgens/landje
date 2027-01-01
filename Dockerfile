@@ -24,7 +24,11 @@ COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY backend/ ./
 COPY --from=frontend-dist / ./frontend_dist
+# WhiteNoise sends the .br and .gz copies by itself. Brotli is only needed to make them, so it
+# comes from a throwaway environment and stays out of the app's own.
 RUN find frontend_dist -name '*.map' -delete \
+ && uv run --isolated --no-cache --frozen --no-dev --group compress \
+    python -m whitenoise.compress --quiet frontend_dist \
  && DJANGO_SECRET_KEY=build-only python manage.py collectstatic --noinput
 RUN useradd --create-home app
 USER app
