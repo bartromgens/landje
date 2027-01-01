@@ -69,6 +69,37 @@
       ]
     },
     {
+      "id": "a22bfd5c3a43353b",
+      "caption": "Een bont zandoogje op jakobskruiskruid, met een halve vleugel kwijt",
+      "alt": "Bruine vlinder met lichte vlekken en oogvlekken op een gele bloem; van de rechtervleugel is een stuk weg",
+      "date": "2022-07-22",
+      "location": null,
+      "in_album": true,
+      "color": "#7f8033",
+      "images": [
+        {
+          "file": "a22bfd5c3a43353b-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "a22bfd5c3a43353b-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "a22bfd5c3a43353b-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "a22bfd5c3a43353b-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "36facf874b0954c6",
       "caption": "Gele plomp in de sloot",
       "alt": "Grote ronde, groene bladeren en een gele bloem op donker water, met gras langs de oever",
@@ -403,6 +434,37 @@
       ]
     },
     {
+      "id": "d076f7c251ae7c8f",
+      "caption": "Een landkaartje op de berenklauw, met een rood kevertje ernaast",
+      "alt": "Zwarte vlinder met witte banden op witte bloemen, met een oranje kever naast de vleugel",
+      "date": "2025-07-04",
+      "location": null,
+      "in_album": true,
+      "color": "#777b67",
+      "images": [
+        {
+          "file": "d076f7c251ae7c8f-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "d076f7c251ae7c8f-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "d076f7c251ae7c8f-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "d076f7c251ae7c8f-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "1a4266a10a9b5baf",
       "caption": "Twee hommels op een kaardenbol",
       "alt": "Stekelige bloembol met een ring van paarse bloemetjes, met aan elke kant een hommel",
@@ -433,6 +495,68 @@
           "file": "1a4266a10a9b5baf-1440.webp",
           "width": 1440,
           "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "37e516bfa89721ee",
+      "caption": "Een argusvlinder op een paarse bloem",
+      "alt": "Vlinder met een grijs gemarmerde ondervleugel en een oogvlek op de oranjebruine voorvleugel",
+      "date": "2025-07-11",
+      "location": null,
+      "in_album": true,
+      "color": "#7f7167",
+      "images": [
+        {
+          "file": "37e516bfa89721ee-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "37e516bfa89721ee-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "37e516bfa89721ee-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "37e516bfa89721ee-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "982a924a2408b77f",
+      "caption": "Een dagpauwoog op de grond",
+      "alt": "Roodbruine vlinder met vier grote, blauwe oogvlekken, op kale grond met steentjes",
+      "date": "2025-07-18",
+      "location": null,
+      "in_album": true,
+      "color": "#857a72",
+      "images": [
+        {
+          "file": "982a924a2408b77f-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "982a924a2408b77f-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "982a924a2408b77f-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "982a924a2408b77f-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
@@ -1099,6 +1223,37 @@
           "file": "4f315b099a64396c-1440.webp",
           "width": 1440,
           "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "e49089502a965dbd",
+      "caption": "Een kleine vuurvlinder van dichtbij",
+      "alt": "Kleine vlinder met oranje voorvleugels met zwarte stippen en donkere achtervleugels met een oranje rand",
+      "date": "2026-05-16",
+      "location": null,
+      "in_album": false,
+      "color": "#8e7e6e",
+      "images": [
+        {
+          "file": "e49089502a965dbd-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "e49089502a965dbd-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "e49089502a965dbd-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "e49089502a965dbd-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
@@ -1852,6 +2007,37 @@
       ]
     },
     {
+      "id": "202d4b899b54b3fc",
+      "caption": "Een groot koolwitje op een speerdistel",
+      "alt": "Witte vlinder met een zwarte stip en een lichtgele achtervleugel op een paarse distel",
+      "date": "2026-08-08",
+      "location": null,
+      "in_album": true,
+      "color": "#82786f",
+      "images": [
+        {
+          "file": "202d4b899b54b3fc-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "202d4b899b54b3fc-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "202d4b899b54b3fc-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "202d4b899b54b3fc-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "31b2199c16b3ba70",
       "caption": "Een pad naar het bos, door de akkerdistels",
       "alt": "Smal pad door hoge, deels uitgebloeide distels naar een bos met hoge populieren",
@@ -2133,6 +2319,37 @@
           "file": "05ceb715b985ee71-1920.webp",
           "width": 1920,
           "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "890bfe153a6827c8",
+      "caption": "Een distelvlinder in het maaisel",
+      "alt": "Vlinder met dichte, bruin met wit gemarmerde vleugels en vier oogvlekken, tussen droog gras",
+      "date": "2026-09-18",
+      "location": null,
+      "in_album": true,
+      "color": "#767458",
+      "images": [
+        {
+          "file": "890bfe153a6827c8-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "890bfe153a6827c8-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "890bfe153a6827c8-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "890bfe153a6827c8-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
