@@ -4,7 +4,7 @@ for (const width of [360, 390, 768, 1280]) {
   test(`the height profile is readable at ${width} px wide`, async ({ page }, testInfo) => {
     // Tall, because the page scrolls inside <main>: the screenshot then holds the whole part.
     await page.setViewportSize({ width, height: 2400 });
-    await page.goto('/plan');
+    await page.goto('/plan/hoogte');
     const profile = page.locator('app-height-profile');
     await expect(profile.locator('svg')).toHaveCount(3);
     await page.evaluate(() => document.fonts.ready);
@@ -35,6 +35,37 @@ for (const width of [360, 390, 768, 1280]) {
     );
     expect(problems).toEqual([]);
     await profile.screenshot({ path: testInfo.outputPath(`height-profile-${width}.png`) });
+  });
+}
+
+for (const width of [360, 390, 768, 1280]) {
+  test(`the height section on the plan is short at ${width} px wide`, async ({ page }, testInfo) => {
+    // Tall, so that the screenshot also holds the sections before and after it.
+    await page.setViewportSize({ width, height: 2400 });
+    await page.goto('/plan');
+    const section = page.locator('app-plan section.height');
+    const drawing = section.locator('svg');
+    await expect(drawing).toHaveCount(1);
+    await expect(page.locator('app-plan > section img')).not.toHaveCount(0);
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    // The drawing takes the place of a photo: as wide, and about as high.
+    const photo = (await page.locator('app-plan > section .frame').first().boundingBox())!;
+    const box = (await section.locator('figure').boundingBox())!;
+    expect(box.width).toBeCloseTo(photo.width, 0);
+    expect(Math.abs(box.height - photo.height)).toBeLessThan(photo.height * 0.1);
+
+    // Plant names of at least 12 px.
+    const smallest = await drawing.evaluate((svg: SVGSVGElement) => {
+      const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+      return scale * parseFloat(getComputedStyle(svg).fontSize);
+    });
+    expect(smallest).toBeGreaterThanOrEqual(12);
+
+    // The part of the page around the section, which scrolls inside <main>.
+    await section.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    await page.screenshot({ path: testInfo.outputPath(`plan-height-${width}.png`) });
   });
 }
 

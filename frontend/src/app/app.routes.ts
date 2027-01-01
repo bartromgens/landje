@@ -31,6 +31,12 @@ export const routes: Routes = [
   docPage('plan/water', 'Water en poelen', () =>
     import('../../../docs/water.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),
+  {
+    path: 'plan/hoogte',
+    title: 'Hoogte en planten · Landje Beesd',
+    loadComponent: () =>
+      import('./plan/height-profile/height-profile').then((m) => m.HeightProfile),
+  },
   docPage('achtergrond', 'Achtergrond', () =>
     import('../../../docs/achtergrond.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),

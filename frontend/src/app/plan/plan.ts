@@ -1,16 +1,19 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 import { FadeIn } from '../fade-in';
 import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
-import { HeightProfile } from './height-profile/height-profile';
+import { Greppel } from './greppel/greppel';
+import { drawingOf } from './height-profile/drawing';
 import { LandFromAbove } from './land-from-above/land-from-above';
+import { ProfileFile } from './profile-file';
 import { parsePlan } from './sections';
 
 @Component({
-  imports: [FadeIn, HeightProfile, LandFromAbove, RouterLink],
+  imports: [FadeIn, Greppel, LandFromAbove, NgTemplateOutlet, RouterLink],
   selector: 'app-plan',
   styleUrl: './plan.scss',
   templateUrl: './plan.html',
@@ -26,6 +29,11 @@ export class Plan {
       ),
     { initialValue: undefined },
   );
+  private readonly profile = toSignal(inject(ProfileFile).profile, { initialValue: null });
+  protected readonly zoom = computed(() => {
+    const profile = this.profile();
+    return profile ? drawingOf(profile)?.zoom : null;
+  });
   protected readonly alt = photoAlt;
   protected readonly srcset = photoSrcset;
 

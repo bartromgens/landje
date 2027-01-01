@@ -32,6 +32,12 @@ Verder lezen:
 - [Peilbesluit Lek en Linge](https://www.waterschaprivierenland.nl/_flysystem/media/peilbesluit-lek-en-linge-kaart-21-06-2019_0.pdf): de kaart met de waterpeilen, dit land ligt in LEL430
 - [Schouw watergangen](https://www.waterschaprivierenland.nl/schouw-watergangen): wie welke sloot moet onderhouden
 
+## Hoogte en planten
+
+Waarom een paar decimeter hoogteverschil bepaalt wat er groeit.
+
+[Alles over hoogte en planten](/plan/hoogte)
+
 ## Planten, dieren en bos
 
 - [Alle soorten op Waarneming.nl](https://waarneming.nl/locations/users/71699/species/): wat ik op het land heb gevonden

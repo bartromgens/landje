@@ -42,6 +42,12 @@ PAGES = [
         "972a888419460070",
     ),
     (
+        "/plan/hoogte",
+        "Hoogte en planten",
+        "Waarom een paar decimeter hoogteverschil bepaalt wat er groeit.",
+        "41a8649140ffeff8",
+    ),
+    (
         "/achtergrond",
         "Achtergrond",
         "Voor wie meer wil weten over het land, en waar je verder kunt lezen.",
@@ -101,7 +107,11 @@ def test_each_page_has_its_own_preview(
     assert meta(page, "og:description") == escape(text)
     assert meta(page, "og:url") == SITE + path
     assert meta(page, "og:type") == "website"
-    assert meta(page, "og:image") == f"{SITE}/content/previews/{path[1:].replace('/', '-')}.jpg"
+    images = [f"{SITE}/content/previews/{path[1:].replace('/', '-')}.jpg"]
+    if path == "/plan/hoogte":
+        # It has the photo of /plan, and shares that file until import_photos writes its own.
+        images.append(f"{SITE}/content/previews/plan.jpg")
+    assert meta(page, "og:image") in images
 
 
 def test_the_committed_previews_match_their_source() -> None:

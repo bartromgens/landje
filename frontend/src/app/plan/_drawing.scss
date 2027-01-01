@@ -1,0 +1,14 @@
+// Shared by the drawings of the height profile.
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: var(--mat-sys-on-surface);
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+}
+
+.ground {
+  fill: #cdbb93;
+  stroke: var(--forest);
+  stroke-width: 1;
+}

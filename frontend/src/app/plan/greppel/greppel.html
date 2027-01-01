@@ -1,0 +1,26 @@
+<svg class="detail" role="img" viewBox="0 0 340 240" [attr.aria-label]="zoom().alt">
+  @for (area of zoom().ground; track $index) {
+    <path class="ground" [attr.d]="area" />
+  }
+  <text class="side" x="4" y="14">gemaaid</text>
+  <text class="side" x="336" y="14" text-anchor="end">ruigte</text>
+  @for (plant of zoom().plants; track plant.name) {
+    <g class="plant">
+      <line
+        [attr.x1]="plant.x"
+        [attr.x2]="plant.x"
+        [attr.y1]="plant.foot"
+        [attr.y2]="plant.flower"
+      />
+      <circle [attr.cx]="plant.x" [attr.cy]="plant.flower" r="6" [attr.fill]="plant.colour" />
+      <circle class="heart" [attr.cx]="plant.x" [attr.cy]="plant.flower" r="2" />
+      <text
+        [attr.transform]="
+          'translate(' + (plant.x + 4.5) + ' ' + (plant.flower - 11) + ') rotate(-90)'
+        "
+      >
+        {{ plant.name }}
+      </text>
+    </g>
+  }
+</svg>
