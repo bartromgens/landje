@@ -278,7 +278,7 @@ alt = "Libel met een rood achterlijf en doorzichtige vleugels op een uitgebloeid
 ["20260731_zweefvlieg.jpg"]
 id = "32ecbbbeda5bfa0c"
 # Soort? jakobskruiskruid; the hoverfly is not identified.
-caption = "Een zweefvlieg op jakobskruiskruid"
+caption = "Een kleine bijvlieg op jakobskruiskruid"
 alt = "Zweefvlieg met grote donkere ogen en een oranjebruin met zwart achterlijf op een gele bloem"
 
 ["20260808_143306.jpg"]
@@ -432,6 +432,7 @@ alt = "Bruine vlinder met lichte vlekken en oogvlekken op een gele bloem; van de
 id = "d076f7c251ae7c8f"
 caption = "Een landkaartje op de berenklauw, met een rood kevertje ernaast"
 alt = "Zwarte vlinder met witte banden op witte bloemen, met een oranje kever naast de vleugel"
+in_album = false
 
 ["20250711_152100_argusvlinder.jpg"]
 id = "37e516bfa89721ee"
@@ -442,6 +443,7 @@ alt = "Vlinder met een grijs gemarmerde ondervleugel en een oogvlek op de oranje
 id = "982a924a2408b77f"
 caption = "Een dagpauwoog op de grond"
 alt = "Roodbruine vlinder met vier grote, blauwe oogvlekken, op kale grond met steentjes"
+in_album = false
 
 ["20260516_132900_kleine_vuurvlinder.jpg"]
 id = "e49089502a965dbd"
@@ -500,6 +502,7 @@ alt = "Dunne, donkere juffer met een blauw borststuk en een felblauw vlekje bijn
 id = "9a2a92f5788c35fb"
 caption = "Een gewone oeverlibel in het maaisel"
 alt = "Donkere, grijsblauwe libel met groene ogen, goed verstopt tussen droog gras"
+in_album = false
 
 ["20260925_160700_bruine_winterjuffer.jpg"]
 id = "404b5c50cb750e66"
@@ -535,3 +538,91 @@ alt = "Zwarte hommel met een lichtoranje achterste en rafelige vleugels op een p
 id = "c2a9cf178984e1d8"
 caption = "Een akkerhommel op een distel"
 alt = "Hommel met een oranjebruin borststuk en een donker achterlijf op een paarse bloem"
+
+["20220722_172001_bosbijvlieg.jpg"]
+id = "d1be05b593e8ad6e"
+caption = "Een bosbijvlieg op de berenklauw"
+alt = "Zweefvlieg met oranje vlekken en lichte strepen op een zwart achterlijf, op kleine witte bloemen"
+
+["20230818_120900_grote_langlijf.jpg"]
+id = "2bc621d9c9f7397e"
+caption = "Een grote langlijf op een gele bloem"
+alt = "Slanke, geel met zwart gestreepte zweefvlieg met gespreide vleugels op een gele bloem"
+
+["20230818_143600_gewone_goudoogdaas.jpg"]
+id = "e90d4abbd9dd0b2e"
+caption = "Een gewone goudoogdaas op bezoek"
+alt = "Daas met felgroene ogen en zwart gevlekte vleugels op iemands huid"
+
+["20240504_130600_grote_dansvlieg.jpg"]
+id = "73f31f9553f420cf"
+caption = "Een grote dansvlieg op een boterbloem"
+alt = "Donkere, slanke vlieg met lange poten op een gele bloem"
+in_album = false
+
+["20240622_140000_vederdistelgalboorvlieg.jpg"]
+id = "5b4e165754e4a3e3"
+caption = "Een vederdistelgalboorvlieg op een distel"
+alt = "Kleine vlieg met groene ogen, een geel vlekje op de rug en zwart gestreepte vleugels, op een stekelige plant"
+in_album = false
+
+["20240622_155000_akkerdisteldansvlieg.jpg"]
+id = "0378589ff6b90386"
+caption = "Een akkerdisteldansvlieg op een distel"
+alt = "Slanke vlieg met een gestreept borststuk en lange, doorzichtige vleugels op een paarse bloem"
+in_album = false
+
+["20240713_140900_citroenpendelvlieg.jpg"]
+id = "882de2a31254263d"
+caption = "Een citroenpendelvlieg op de berenklauw"
+alt = "Zweefvlieg met zwarte en gele strepen op het borststuk en gele vlekken op het achterlijf, op kleine witte bloemen"
+
+["20240713_141000_strontvlieg.jpg"]
+id = "edc6c57ff1ca6751"
+caption = "Een strontvlieg op de berenklauw"
+alt = "Oranjebruine, behaarde vlieg op kleine witte bloemen"
+in_album = false
+
+["20250926_172800_gazonlangpootmug.jpg"]
+id = "adc800b6f4dd4b5c"
+caption = "Een gazonlangpootmug"
+alt = "Grijsbruine mug met heel lange poten op een groene stengel"
+in_album = false
+
+["20260424_123300_lentelangpoot.jpg"]
+id = "1b32a1850dfd561c"
+caption = "Een lentelangpoot in het gras"
+alt = "Bruine mug met heel lange poten en geaderde vleugels, tussen het gras"
+in_album = false
+
+["20260508_122200_oranje_maanmug.jpg"]
+id = "9051d7cf156e646e"
+caption = "Een oranje maanmug onder een blad"
+alt = "Oranje mug met heel lange poten, die onder een groen blad hangt"
+
+["20260508_123400_gewone_pendelvlieg.jpg"]
+id = "688772c485608466"
+caption = "Een gewone pendelvlieg op een dor blad"
+alt = "Zwarte zweefvlieg met gele strepen op het borststuk en gele vlekken op het achterlijf, op een dor blad"
+in_album = false
+
+["20260516_094100_grote_fopwesp.jpg"]
+id = "89774590ae8c9c9e"
+caption = "Een grote fopwesp"
+alt = "Zwart met gele zweefvlieg die op een wesp lijkt, op een grasblad"
+
+["20260522_102100_kegelbijvlieg.jpg"]
+id = "51d1e6b5502e0fe8"
+caption = "Een kegelbijvlieg in de zon"
+alt = "Bruine zweefvlieg met een spits, glanzend zwart achterlijf op een groen blad"
+in_album = false
+
+["20260731_141801_blinde_bij.jpg"]
+id = "6ac559d7a2ac0e56"
+caption = "Een blinde bij op jakobskruiskruid"
+alt = "Bruine zweefvlieg die op een honingbij lijkt, op gele bloemen"
+
+["20260808_140900_grote_langlijf.jpg"]
+id = "8094e87c39107bbe"
+caption = "Een grote langlijf op een waterweegbree"
+alt = "Slanke zweefvlieg met een geel met bruin gestreept achterlijf bij een klein, lichtroze bloemetje"

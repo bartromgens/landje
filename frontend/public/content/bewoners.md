@@ -199,3 +199,133 @@ De grootste wesp van Nederland. Ze ziet er gevaarlijk uit, maar is rustig zolang
 ![Geel met zwart gestreepte wesp op kleine witte bloemen, met een tweede insect ernaast](dc7cd26e6d9e39be)
 
 Jaagt op vliegen en rupsen voor haar larven. Zelf drinkt ze nectar, hier van de berenklauw.
+
+## Vliegen en muggen
+
+### Blinde bij
+
+*Eristalis tenax*
+
+![Bruine zweefvlieg die op een honingbij lijkt, op gele bloemen](6ac559d7a2ac0e56)
+
+Lijkt sprekend op een honingbij, maar is een zweefvlieg. En blind is hij ook niet.
+
+### Grote fopwesp
+
+*Chrysotoxum cautum*
+
+![Zwart met gele zweefvlieg die op een wesp lijkt, op een grasblad](89774590ae8c9c9e)
+
+Doet een wesp na, maar kan niet steken. Zo laten vogels hem met rust.
+
+### Grote langlijf
+
+*Sphaerophoria scripta*
+
+![Slanke, geel met zwart gestreepte zweefvlieg met gespreide vleugels op een gele bloem](2bc621d9c9f7397e)
+
+Een zweefvlieg met een lang, smal lijf. De larven eten bladluizen.
+
+### Bosbijvlieg
+
+*Eristalis horticola*
+
+![Zweefvlieg met oranje vlekken en lichte strepen op een zwart achterlijf, op kleine witte bloemen](d1be05b593e8ad6e)
+
+Te herkennen aan de donkere vlek in de vleugel. Houdt van bosranden en vochtige plekken.
+
+### Kleine bijvlieg
+
+*Eristalis arbustorum*
+
+![Zweefvlieg met grote donkere ogen en een oranjebruin met zwart achterlijf op een gele bloem](32ecbbbeda5bfa0c)
+
+Het kleinere familielid van de blinde bij. Hier drinkt hij van jakobskruiskruid.
+
+### Kegelbijvlieg
+
+*Eristalis pertinax*
+
+![Bruine zweefvlieg met een spits, glanzend zwart achterlijf op een groen blad](51d1e6b5502e0fe8)
+
+Genoemd naar zijn spitse achterlijf. Een van de eerste zweefvliegen in het voorjaar.
+
+### Gewone pendelvlieg
+
+*Helophilus pendulus*
+
+![Zwarte zweefvlieg met gele strepen op het borststuk en gele vlekken op het achterlijf, op een dor blad](688772c485608466)
+
+De larven leven in modder en ondiep water, dus ook in een poel.
+
+### Citroenpendelvlieg
+
+*Helophilus trivittatus*
+
+![Zweefvlieg met zwarte en gele strepen op het borststuk en gele vlekken op het achterlijf, op kleine witte bloemen](882de2a31254263d)
+
+Familie van de gewone pendelvlieg, maar groter en geler.
+
+### Gewone goudoogdaas
+
+*Chrysops relictus*
+
+![Daas met felgroene ogen en zwart gevlekte vleugels op iemands huid](e90d4abbd9dd0b2e)
+
+Prachtige ogen, gemene prik. Alleen de vrouwtjes steken, en deze had mij gevonden.
+
+### Vederdistelgalboorvlieg
+
+*Urophora stylata*
+
+![Kleine vlieg met groene ogen, een geel vlekje op de rug en zwart gestreepte vleugels, op een stekelige plant](5b4e165754e4a3e3)
+
+Legt haar eitjes in de bloemknoppen van de speerdistel. Nog een reden om een paar distels te laten staan.
+
+### Akkerdisteldansvlieg
+
+*Empis livida*
+
+![Slanke vlieg met een gestreept borststuk en lange, doorzichtige vleugels op een paarse bloem](0378589ff6b90386)
+
+Drinkt met een lange snuit nectar, vooral uit distels.
+
+### Grote dansvlieg
+
+*Empis tessellata*
+
+![Donkere, slanke vlieg met lange poten op een gele bloem](73f31f9553f420cf)
+
+Het mannetje vangt een insect en geeft dat cadeau aan het vrouwtje, voordat ze paren.
+
+### Strontvlieg
+
+*Scathophaga stercoraria*
+
+![Oranjebruine, behaarde vlieg op kleine witte bloemen](edc6c57ff1ca6751)
+
+Legt haar eitjes in mest. Jaagt op andere vliegen, en komt ook op bloemen.
+
+### Oranje maanmug
+
+*Tipula lunata*
+
+![Oranje mug met heel lange poten, die onder een groen blad hangt](9051d7cf156e646e)
+
+Een langpootmug met een oranje lijf, van vochtige plekken.
+
+### Lentelangpoot
+
+*Tipula vernalis*
+
+![Bruine mug met heel lange poten en geaderde vleugels, tussen het gras](1b32a1850dfd561c)
+
+Vliegt al in april en mei. Steken kan hij niet, al denken veel mensen dat.
+
+### Gazonlangpootmug
+
+*Tipula paludosa*
+
+![Grijsbruine mug met heel lange poten op een groene stengel](adc800b6f4dd4b5c)
+
+Vliegt in het najaar. De larven heten emelten, en zijn voedsel voor vogels.
