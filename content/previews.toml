@@ -1,0 +1,43 @@
+# The link previews of the pages: what WhatsApp and other apps show of an address. `photo` is a
+# file name from content-in/photos/. Run `import_photos` after a change.
+# The home page (frontend/src/index.html) and logbook entries have their own.
+
+["/plan"]
+title = "Het plan"
+text = "Wat ik met het landje wil, en hoe ik dat doe."
+photo = "20260719_143912.jpg"
+
+["/plan/beheerplan"]
+title = "Beheerplan"
+text = "Wat ik doe, waar en waarom: zeisen, poelen graven en het bos met rust laten."
+photo = "20260925_gezeist.jpg"
+
+["/plan/bodem"]
+title = "Bodem"
+text = "Het grasland ligt op zware, kalkloze rivierklei. Wat betekent dat voor wat er groeit?"
+photo = "20261002_poel4.jpg"
+
+["/plan/water"]
+title = "Water en poelen"
+text = "In de winter is het land nat, in een droge zomer zakt het water ver weg."
+photo = "20261030_121316.jpg"
+
+["/achtergrond"]
+title = "Achtergrond"
+text = "Voor wie meer wil weten over het land, en waar je verder kunt lezen."
+photo = "20260918_142720.jpg"
+
+["/logboek"]
+title = "Logboek"
+text = "Wat ik op het landje doe, met foto's van elke keer."
+photo = "20260530_zeisen.jpg"
+
+["/fotos"]
+title = "Foto's"
+text = "Het landje door de seizoenen heen."
+photo = "20260719_145205.jpg"
+
+["/bewoners"]
+title = "Wie woont hier"
+text = "De planten en dieren die op het landje zijn gezien."
+photo = "20250711_151945.jpg"

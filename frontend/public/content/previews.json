@@ -1,0 +1,44 @@
+{
+  "pages": {
+    "/plan": {
+      "title": "Het plan",
+      "text": "Wat ik met het landje wil, en hoe ik dat doe.",
+      "image": "/content/previews/plan.jpg"
+    },
+    "/plan/beheerplan": {
+      "title": "Beheerplan",
+      "text": "Wat ik doe, waar en waarom: zeisen, poelen graven en het bos met rust laten.",
+      "image": "/content/previews/plan-beheerplan.jpg"
+    },
+    "/plan/bodem": {
+      "title": "Bodem",
+      "text": "Het grasland ligt op zware, kalkloze rivierklei. Wat betekent dat voor wat er groeit?",
+      "image": "/content/previews/plan-bodem.jpg"
+    },
+    "/plan/water": {
+      "title": "Water en poelen",
+      "text": "In de winter is het land nat, in een droge zomer zakt het water ver weg.",
+      "image": "/content/previews/plan-water.jpg"
+    },
+    "/achtergrond": {
+      "title": "Achtergrond",
+      "text": "Voor wie meer wil weten over het land, en waar je verder kunt lezen.",
+      "image": "/content/previews/achtergrond.jpg"
+    },
+    "/logboek": {
+      "title": "Logboek",
+      "text": "Wat ik op het landje doe, met foto's van elke keer.",
+      "image": "/content/previews/logboek.jpg"
+    },
+    "/fotos": {
+      "title": "Foto's",
+      "text": "Het landje door de seizoenen heen.",
+      "image": "/content/previews/fotos.jpg"
+    },
+    "/bewoners": {
+      "title": "Wie woont hier",
+      "text": "De planten en dieren die op het landje zijn gezien.",
+      "image": "/content/previews/bewoners.jpg"
+    }
+  }
+}

@@ -25,6 +25,7 @@ Each text has one copy, so there is nothing to keep in sync. These are my words:
 - Log entries: one Markdown file per visit in `content/logboek/`, explained in the README.
 - Plan for visitors: `frontend/public/content/plan.md`.
 - Management plan, soil and water: `beheerplan.md`, `bodem.md` and `water.md` in `docs/`.
+- Link previews of the pages: title, text and photo in `content/previews.toml`.
 - Background page: `achtergrond.md` in `docs/`. It only introduces and links; the details stay in the three documents above.
 
 # Photos and location
