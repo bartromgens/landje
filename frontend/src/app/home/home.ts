@@ -1,7 +1,7 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -17,7 +17,7 @@ import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '..
 const SEASONS: SeasonOfYear[] = ['Lente', 'Zomer', 'Herfst', 'Winter'];
 
 @Component({
-  imports: [FadeIn, MatButtonModule, MatIconModule, PhotoGrid, RouterLink],
+  imports: [FadeIn, MatIconModule, NgTemplateOutlet, PhotoGrid, RouterLink],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
@@ -25,6 +25,8 @@ const SEASONS: SeasonOfYear[] = ['Lente', 'Zomer', 'Herfst', 'Winter'];
 export class Home {
   protected readonly photos = inject(Photos);
   protected readonly text = parsePageText(homeText);
+  /** The places of the photos in a block, while it is not known which they are. */
+  protected readonly places = [0, 1, 2, 3];
   protected readonly alt = photoAlt;
   protected readonly srcset = photoSrcset;
   protected readonly longDate = longDate;
@@ -39,7 +41,7 @@ export class Home {
   );
 
   /**
-   * The highlights in three groups, with a block after the first two. The grid has 4 columns on
+   * The highlights in three groups, with a block after each. The grid has 4 columns on
    * a wide screen, so the first group is 8 photos there: 6 would leave half a row.
    */
   protected readonly groups = computed(() => {

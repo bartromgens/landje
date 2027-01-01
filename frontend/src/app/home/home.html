@@ -40,29 +40,18 @@
     <app-photo-grid [photos]="groups()[0]" [series]="photos.highlights()" />
   }
 
-  <a class="block" routerLink="/fotos" data-testid="album">
-    <div class="block-text">
-      <h2>Alle foto's</h2>
-      <p>Bekijk het hele fotoalbum, per jaar en seizoen</p>
-    </div>
-    @if (seasonPhotos().length) {
-      <div class="strip">
-        @for (photo of seasonPhotos(); track photo.id) {
-          <span class="frame" [style.background-color]="photo.color">
-            <img
-              appFadeIn
-              [src]="src(photo)"
-              [srcset]="srcset(photo)"
-              sizes="64px"
-              alt=""
-              loading="lazy"
-            />
-          </span>
-        }
-      </div>
-    }
-    <mat-icon svgIcon="arrow_forward" aria-hidden="true" />
-  </a>
+  <ng-container
+    *ngTemplateOutlet="
+      block;
+      context: {
+        path: '/fotos',
+        testid: 'album',
+        title: 'Alle foto\'s',
+        text: albumText,
+        photos: seasonPhotos(),
+      }
+    "
+  />
 
   @if (groups()[1].length) {
     <app-photo-grid [photos]="groups()[1]" [series]="photos.highlights()" />
@@ -101,7 +90,76 @@
     <app-photo-grid [photos]="groups()[2]" [series]="photos.highlights()" />
   }
 
-  <p class="all">
-    <a matButton="filled" routerLink="/fotos">Alle foto's</a>
-  </p>
+  @if (photos.species() !== null || photos.failed()) {
+    <ng-container
+      *ngTemplateOutlet="
+        block;
+        context: {
+          path: '/bewoners',
+          testid: 'residents',
+          title: 'Wie woont hier',
+          text: residentsText,
+          photos: photos.residents(),
+        }
+      "
+    />
+  }
 </div>
+
+<ng-template #albumText>
+  <p>Bekijk het hele fotoalbum, per jaar en seizoen</p>
+</ng-template>
+
+<ng-template #residentsText>
+  @if (!photos.failed()) {
+    <!-- The sentence is there from the start, so nothing jumps when the number arrives. -->
+    <p>
+      @if (photos.species() === undefined) {
+        <span class="pending" aria-hidden="true">00</span>
+      } @else {
+        <span>{{ photos.species() }}</span>
+      }
+      {{ photos.species() === 1 ? 'soort' : 'soorten' }} die ik op het land heb gezien
+    </p>
+  }
+</ng-template>
+
+<!-- A wide link to a part of the site, with a few photos. -->
+<ng-template
+  #block
+  let-path="path"
+  let-testid="testid"
+  let-title="title"
+  let-text="text"
+  let-shown="photos"
+>
+  <a class="block" [routerLink]="path" [attr.data-testid]="testid">
+    <div class="block-text">
+      <h2>{{ title }}</h2>
+      <ng-container *ngTemplateOutlet="text" />
+    </div>
+    @if (!photos.loaded()) {
+      <div class="strip">
+        @for (place of places; track place) {
+          <span class="frame"></span>
+        }
+      </div>
+    } @else if (shown.length) {
+      <div class="strip">
+        @for (photo of shown; track photo.id) {
+          <span class="frame" [style.background-color]="photo.color">
+            <img
+              appFadeIn
+              [src]="src(photo)"
+              [srcset]="srcset(photo)"
+              sizes="(min-width: 600px) 64px, 96px"
+              alt=""
+              loading="lazy"
+            />
+          </span>
+        }
+      </div>
+    }
+    <mat-icon svgIcon="arrow_forward" aria-hidden="true" />
+  </a>
+</ng-template>

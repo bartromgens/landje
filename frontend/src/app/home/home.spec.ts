@@ -45,8 +45,23 @@ describe('Home', () => {
     const highlights = Array.from({ length: count }, (_, i) => testPhoto(`h${i}`, '2026-05-01'));
     request().flush({
       photos: [...highlights, ...extra],
-      home: { overview: null, highlights: highlights.map((photo) => photo.id) },
+      home: { overview: null, highlights: highlights.map((photo) => photo.id), species: 87 },
     });
+  }
+
+  function residentsContent(species: number | null, residents?: string[]) {
+    request().flush({
+      photos: [testPhoto('a'), testPhoto('b', null, false), testPhoto('c'), testPhoto('d')],
+      home: { overview: null, highlights: [], residents, species },
+    });
+  }
+
+  function residentsBlock() {
+    return element.querySelector<HTMLAnchorElement>('[data-testid="residents"]');
+  }
+
+  function text(block: Element | null) {
+    return block?.querySelector('p')?.textContent?.replace(/\s+/g, ' ').trim();
   }
 
   /** What is in the highlights area, in page order. */
@@ -178,7 +193,7 @@ describe('Home', () => {
     content(15);
     logbook([entry]);
     await settle(fixture);
-    expect(layout()).toEqual(['grid:6', 'album', 'grid:6', 'latest', 'grid:3', 'all']);
+    expect(layout()).toEqual(['grid:6', 'album', 'grid:6', 'latest', 'grid:3', 'residents']);
   });
 
   it('puts the first block after the 8th photo on a wide screen', async () => {
@@ -186,20 +201,20 @@ describe('Home', () => {
     content(15);
     logbook([entry]);
     await settle(fixture);
-    expect(layout()).toEqual(['grid:8', 'album', 'grid:4', 'latest', 'grid:3', 'all']);
+    expect(layout()).toEqual(['grid:8', 'album', 'grid:4', 'latest', 'grid:3', 'residents']);
   });
 
   it('puts the blocks after the last photo when there are fewer than 18', async () => {
     content(4);
     logbook([entry]);
     await settle(fixture);
-    expect(layout()).toEqual(['grid:4', 'album', 'latest', 'all']);
+    expect(layout()).toEqual(['grid:4', 'album', 'latest', 'residents']);
 
     create();
     content(9);
     logbook([entry]);
     await settle(fixture);
-    expect(layout()).toEqual(['grid:6', 'album', 'grid:3', 'latest', 'all']);
+    expect(layout()).toEqual(['grid:6', 'album', 'grid:3', 'latest', 'residents']);
   });
 
   it('shows the newest log entry with its first photo, and a link to the logbook', async () => {
@@ -252,12 +267,62 @@ describe('Home', () => {
     expect(element.querySelector('[data-testid="latest"]')).toBeNull();
   });
 
-  it('ends with a button to all photos', async () => {
-    request().flush({ photos: [], home: { overview: null, highlights: [] } });
+  it('ends with the block "Wie woont hier", without a button to all photos', async () => {
+    residentsContent(87, ['d', 'b', 'a', 'c']);
+    logbook([]);
     await settle(fixture);
-    const button = element.querySelector('.all a')!;
-    expect(button.textContent).toBe("Alle foto's");
-    expect(button.getAttribute('href')).toBe('/fotos');
+    const block = residentsBlock()!;
+    expect(block.getAttribute('href')).toBe('/bewoners');
+    expect(block.querySelector('h2')?.textContent).toBe('Wie woont hier');
+    expect(text(block)).toBe('87 soorten die ik op het land heb gezien');
+    expect(block.querySelector('mat-icon')).not.toBeNull();
+    const images = Array.from(block.querySelectorAll('img'));
+    // In the order of the list, also a photo that is not in the album.
+    expect(images.map((image) => image.getAttribute('src'))).toEqual(
+      ['d', 'b', 'a', 'c'].map((id) => `/content/photos/${id}-960.webp`),
+    );
+    expect(images.every((image) => image.getAttribute('loading') === 'lazy')).toBe(true);
+    expect(element.querySelector('[data-testid="highlights"] > :last-child')).toBe(block);
+    expect(element.querySelector('.all')).toBeNull();
+    // Only the album block still leads to all photos.
+    expect(element.querySelectorAll('[data-testid="highlights"] a[href="/fotos"]')).toHaveLength(1);
+  });
+
+  it('writes one species as such', async () => {
+    residentsContent(1);
+    await settle(fixture);
+    expect(text(residentsBlock())).toBe('1 soort die ik op het land heb gezien');
+  });
+
+  it('shows the block "Wie woont hier" without photos when there is no list', async () => {
+    residentsContent(87);
+    await settle(fixture);
+    expect(text(residentsBlock())).toBe('87 soorten die ik op het land heb gezien');
+    expect(residentsBlock()!.querySelector('img, .strip')).toBeNull();
+  });
+
+  it('leaves out the block "Wie woont hier" without bewoners.md', async () => {
+    residentsContent(null, ['a']);
+    await settle(fixture);
+    expect(residentsBlock()).toBeNull();
+    expect(element.textContent).not.toContain('op het land heb gezien');
+  });
+
+  it('keeps the space of the number and the photos until they arrive', async () => {
+    const block = residentsBlock()!;
+    expect(text(block)).toBe('00 soorten die ik op het land heb gezien');
+    expect(block.querySelector('.pending')?.textContent).toBe('00');
+    expect(block.querySelectorAll('.strip .frame')).toHaveLength(4);
+    residentsContent(87, ['a']);
+    await settle(fixture);
+    expect(residentsBlock()!.querySelector('.pending')).toBeNull();
+  });
+
+  it('links to "Wie woont hier" without a number when the photos cannot be loaded', async () => {
+    request().flush(null, { status: 500, statusText: 'Server Error' });
+    await settle(fixture);
+    expect(residentsBlock()?.getAttribute('href')).toBe('/bewoners');
+    expect(residentsBlock()?.querySelector('p')).toBeNull();
   });
 
   it('swipes through all highlights, also when opened from another group', async () => {
