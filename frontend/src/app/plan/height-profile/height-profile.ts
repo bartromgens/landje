@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { PlanPills } from '../../plan-pills/plan-pills';
 import { Greppel } from '../greppel/greppel';
 import { OverviewFile } from '../overview';
 import { ProfileFile } from '../profile-file';
@@ -8,7 +9,7 @@ import { drawingOf, mapOf } from './drawing';
 
 /** The page on why a few decimetres matter, with a height profile from A to B. */
 @Component({
-  imports: [Greppel, RouterLink],
+  imports: [Greppel, PlanPills, RouterLink],
   selector: 'app-height-profile',
   styleUrl: './height-profile.scss',
   templateUrl: './height-profile.html',

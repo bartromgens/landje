@@ -45,6 +45,13 @@ nav {
   background-color: var(--mat-sys-secondary-container);
 }
 
+// The pages below another one.
+.mat-mdc-menu-item.sub {
+  --mat-menu-item-label-text-size: 0.8125rem;
+  min-height: 44px;
+  padding-left: 32px;
+}
+
 .spacer {
   flex: 1;
 }

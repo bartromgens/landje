@@ -77,9 +77,64 @@ test('the plan opens from the menu on a phone', { tag: '@smoke' }, async ({ page
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
+test('the pages below the plan open from the menu on a phone', { tag: '@smoke' }, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/plan');
+  // On the plan itself the pills are there, without the one for the plan.
+  const pills = page.getByRole('navigation', { name: "Pagina's over het plan" });
+  await expect(pills.getByRole('link')).toHaveText(['Beheerplan', 'Bodem', 'Water en poelen', 'Hoogte en planten']);
+
+  const button = page.getByRole('button', { name: 'Menu' });
+  await button.click();
+  const items = page.getByRole('menuitem');
+  await expect(items).toHaveCount(9);
+  for (const item of await items.all()) {
+    await expect(item).toBeInViewport({ ratio: 1 });
+    expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  // All of them fit: there is nothing to scroll in the menu.
+  const overflow = await page.getByRole('menu').evaluate((menu) => menu.scrollHeight - menu.clientHeight);
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  const group = page.getByRole('group', { name: 'Het plan' });
+  await group.getByRole('menuitem', { name: 'Water en poelen' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Water en poelen' })).toBeVisible();
+  // No pills on a phone on the pages below the plan.
+  await expect(pills).toBeHidden();
+  await button.click();
+  await expect(page.locator('[role="menu"] [aria-current="page"]')).toHaveText(['Water en poelen']);
+});
+
+test('the pages below the plan have pills on a wide screen', { tag: '@smoke' }, async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.goto('/plan');
+  const pills = page.getByRole('navigation', { name: "Pagina's over het plan" });
+  const names = ['Het plan', 'Beheerplan', 'Bodem', 'Water en poelen', 'Hoogte en planten'];
+  for (const name of names.slice(1).concat('Het plan')) {
+    await pills.getByRole('link', { name }).click();
+    await expect(page.getByRole('heading', { level: 1, name: new RegExp(`^${name}`) })).toBeVisible();
+    await expect(pills.getByRole('link')).toHaveText(names);
+    await expect(pills.locator('[aria-current="page"]')).toHaveText([name]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
+    // <main> is what scrolls, so also that must not scroll sideways.
+    expect(await page.locator('main').evaluate((main) => main.scrollWidth - main.clientWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test('the menu scrolls on a low phone screen', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.getByRole('menu')).toBeInViewport({ ratio: 1 });
+  const last = page.getByRole('menuitem', { name: 'Achtergrond' });
+  await last.scrollIntoViewIfNeeded();
+  await expect(last).toBeInViewport({ ratio: 1 });
+});
+
 test('the management plan opens from the plan, and its links work', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/plan');
-  await page.getByRole('link', { name: 'Lees het hele beheerplan' }).click();
+  const pills = page.getByRole('navigation', { name: "Pagina's over het plan" });
+  await pills.getByRole('link', { name: 'Beheerplan' }).click();
   await expect(page.getByRole('heading', { level: 1, name: /^Beheerplan/ })).toBeVisible();
   await expect(page.getByRole('table').first()).toBeVisible();
   await expect(page.getByText('[BART:')).toHaveCount(0);
@@ -88,7 +143,8 @@ test('the management plan opens from the plan, and its links work', { tag: '@smo
   await contents.getByRole('link').last().click();
   await expect(page.getByRole('heading', { level: 2 }).last()).toBeInViewport();
 
-  await page.locator('app-doc-page a[href="/plan/water"]').first().click();
+  // A link in the text itself, not the pill.
+  await page.locator('app-doc-page .text a[href="/plan/water"]').first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'Water en poelen' })).toBeInViewport();
   await page.goto('/plan/bodem');
   await expect(page.getByRole('heading', { level: 1, name: 'Bodem' })).toBeVisible();

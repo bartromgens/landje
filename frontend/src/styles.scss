@@ -73,6 +73,13 @@ body {
   height: 100%;
 }
 
+// A row of pills, which takes more lines when it does not fit.
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 // A round link with an outline, such as the links on the home page.
 .pill {
   padding: 8px 16px;

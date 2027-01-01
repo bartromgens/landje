@@ -33,10 +33,8 @@ describe('Plan', () => {
     ]);
     expect(sections[0].querySelector('img')?.getAttribute('alt')).toBe('Bijschrift a');
     expect(sections[1].querySelector('img')).toBeNull();
-    const link = element.querySelector('a[href="/plan/beheerplan"]');
-    expect(link?.textContent).toBe('Lees het hele beheerplan');
-    expect(element.querySelectorAll('a[href="/plan/beheerplan"]').length).toBe(1);
-    expect(link?.closest('p')?.previousElementSibling).toBe(element.querySelector('h1'));
+    // The pills, right below the title, are the way to the management plan.
+    expect(element.querySelector('h1 + app-plan-pills')).not.toBeNull();
   });
 
   /** The headings in the order of the page, once the land from above has loaded. */

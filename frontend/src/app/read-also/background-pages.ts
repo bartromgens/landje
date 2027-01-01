@@ -1,4 +1,7 @@
-/** The pages that belong together, in the order of "Lees ook". Add a new one here. */
+/**
+ * The pages below "Het plan", in the order of the menu, the pills and "Lees ook". Add a new one
+ * here.
+ */
 export const BACKGROUND_PAGES = [
   { path: '/plan/beheerplan', label: 'Beheerplan' },
   { path: '/plan/bodem', label: 'Bodem' },
