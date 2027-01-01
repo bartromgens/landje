@@ -16,8 +16,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Auth } from './auth';
 import { Meadow } from './meadow/meadow';
+import { MENU } from './menu';
 import { PageAddress } from './page-address';
-import { BACKGROUND_PAGES } from './read-also/background-pages';
 import { ReadAlso } from './read-also/read-also';
 import { showHeading } from './show-heading';
 
@@ -39,13 +39,7 @@ import { showHeading } from './show-heading';
 })
 export class App {
   /** The pages in the toolbar, and in the menu on phones. */
-  protected readonly navigation = [
-    { path: '/fotos', label: "Foto's" },
-    { path: '/logboek', label: 'Logboek' },
-    { path: '/plan', label: 'Het plan', children: BACKGROUND_PAGES },
-    { path: '/bewoners', label: 'Wie woont hier' },
-    { path: '/achtergrond', label: 'Achtergrond' },
-  ];
+  protected readonly navigation = MENU;
   /** Marks a page only on its own address, not on the pages below it. */
   protected readonly onlyItself: IsActiveMatchOptions = {
     paths: 'exact',

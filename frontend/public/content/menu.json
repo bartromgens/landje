@@ -1,0 +1,18 @@
+{
+  "pages": [
+    { "path": "/fotos", "label": "Foto's" },
+    { "path": "/logboek", "label": "Logboek" },
+    { "path": "/bewoners", "label": "Wie woont hier" },
+    {
+      "path": "/plan",
+      "label": "Het plan",
+      "children": [
+        { "path": "/plan/beheerplan", "label": "Beheerplan" },
+        { "path": "/plan/bodem", "label": "Bodem" },
+        { "path": "/plan/water", "label": "Water en poelen" },
+        { "path": "/plan/hoogte", "label": "Hoogte en planten" }
+      ]
+    },
+    { "path": "/achtergrond", "label": "Achtergrond" }
+  ]
+}

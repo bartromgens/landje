@@ -39,6 +39,7 @@ test('the toolbar leads to each page, shows the current one, and leads home', { 
   const gallery = toolbar.getByRole('link', { name: "Foto's" });
   await expect(toolbar.getByRole('button', { name: 'Menu' })).toBeHidden();
   await expect(toolbar.locator('[aria-current]')).toHaveCount(0);
+  await expect(toolbar.getByRole('navigation').getByRole('link')).toHaveText(["Foto's", 'Logboek', 'Wie woont hier', 'Het plan', 'Achtergrond']);
 
   await gallery.click();
   await expect(page.getByRole('heading', { level: 1, name: "Foto's" })).toBeVisible();
@@ -88,6 +89,7 @@ test('the pages below the plan open from the menu on a phone', { tag: '@smoke' }
   await button.click();
   const items = page.getByRole('menuitem');
   await expect(items).toHaveCount(9);
+  await expect(items).toHaveText(["Foto's", 'Logboek', 'Wie woont hier', 'Het plan', 'Beheerplan', 'Bodem', 'Water en poelen', 'Hoogte en planten', 'Achtergrond']);
   for (const item of await items.all()) {
     await expect(item).toBeInViewport({ ratio: 1 });
     expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(44);

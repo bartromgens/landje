@@ -50,7 +50,7 @@ def page_text(dist: Path, path: str) -> str:
         address: preview["title"]
         for address, preview in _json(content / "previews.json").get("pages", {}).items()
     }
-    links = "".join(f"<li>{_link(address, title)}</li>" for address, title in titles.items())
+    links = "".join(f"<li>{_link(address, label)}</li>" for address, label in _menu(content))
 
     if path.startswith("/logboek/"):
         body = _entry(content, path.removeprefix("/logboek/"))
@@ -81,6 +81,14 @@ def _json(file: Path) -> dict[str, Any]:
         return {}
     data: dict[str, Any] = json.loads(file.read_text(encoding="utf-8"))
     return data
+
+
+def _menu(content: Path) -> list[tuple[str, str]]:
+    """Home and the pages of menu.json in menu order, each before the pages below it."""
+    links = [("/", SITE_NAME)]
+    for page in _json(content / "menu.json").get("pages", []):
+        links += [(one["path"], one["label"]) for one in [page, *page.get("children", [])]]
+    return links
 
 
 def _read(file: Path) -> str:

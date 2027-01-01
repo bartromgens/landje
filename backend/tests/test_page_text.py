@@ -85,6 +85,25 @@ def test_each_page_has_its_heading_and_text(
         assert f'<a href="{other}">' in text
 
 
+def test_the_links_are_in_menu_order(dist: Path) -> None:
+    links = re.findall(r'<li><a href="([^"]*)">', text_of("/").partition("</nav>")[0])
+
+    assert links == [
+        "/",
+        "/fotos",
+        "/logboek",
+        "/bewoners",
+        "/plan",
+        "/plan/beheerplan",
+        "/plan/bodem",
+        "/plan/water",
+        "/plan/hoogte",
+        "/achtergrond",
+    ]
+    # No public page is left out of the menu.
+    assert set(links) == {"/", *PAGES}
+
+
 def test_the_documents_do_have_open_questions() -> None:
     assert "[BART:" in (ROOT / "docs/beheerplan.md").read_text()
 
