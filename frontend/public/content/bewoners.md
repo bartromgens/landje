@@ -149,3 +149,53 @@ Houdt van sloten en plassen met veel waterplanten.
 ![Slanke, metaalgroene juffer met half gespreide, doorzichtige vleugels tussen groene bladeren](bed5102ed2926862)
 
 Legt haar eitjes in de bast van takken die over het water hangen.
+
+## Hommels en wespen
+
+### Boomhommel
+
+*Bombus hypnorum*
+
+![Hommel met een roestbruin borststuk, een zwart achterlijf en een witte punt op een paarse bloem](cde28cde0ce2687a)
+
+Roestbruin van voren, wit van achteren. In 2026 zat er een nest in een van de hopen.
+
+### Akkerhommel
+
+*Bombus pascuorum*
+
+![Hommel met een oranjebruin borststuk en een donker achterlijf op een paarse bloem](c2a9cf178984e1d8)
+
+Maakt haar nest in hoog gras en mos. Nog een reden om niet alles te maaien.
+
+### Steenhommel
+
+*Bombus lapidarius*
+
+![Zwarte hommel met een oranjerood achterlijf op een paarse distelbloem](2a0b569f64a25166)
+
+Zwart met een oranjerood achterste. Je vindt haar hier op distels en knoopkruid.
+
+### Tuinhommel
+
+*Bombus hortorum*
+
+![Zwarte hommel met gele banden en een wit achterste op een paarse bloem](18bf9e7ad1e75f85)
+
+Heeft een lange tong, en komt daarmee bij nectar die diep in de bloem zit.
+
+### Europese hoornaar
+
+*Vespa crabro*
+
+![Grote wesp met een geel gezicht, een roodbruin borststuk en een geel met zwart gestreept achterlijf, tussen groene bladeren](8e854445b597f562)
+
+De grootste wesp van Nederland. Ze ziet er gevaarlijk uit, maar is rustig zolang je haar nest met rust laat.
+
+### Gewone wesp
+
+*Vespula vulgaris*
+
+![Geel met zwart gestreepte wesp op kleine witte bloemen, met een tweede insect ernaast](dc7cd26e6d9e39be)
+
+Jaagt op vliegen en rupsen voor haar larven. Zelf drinkt ze nectar, hier van de berenklauw.
