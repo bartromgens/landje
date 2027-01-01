@@ -2,6 +2,122 @@
 
 Een kleine keuze uit de planten en dieren die ik op het land heb gezien, en waarom ze hier zijn.
 
+## Vlinders
+
+### Kleine vuurvlinder
+
+*Lycaena phlaeas*
+
+![Kleine vlinder met oranje voorvleugels met zwarte stippen en donkere achtervleugels met een oranje rand](e49089502a965dbd)
+
+Legt haar eitjes op veldzuring, en die groeit hier volop.
+
+### Bruin blauwtje
+
+*Aricia agestis*
+
+![Kleine bruine vlinder met zwarte stippen en oranje vlekken op de dichte vleugels, op een paarse bloem](e4c8728c31d82f5d)
+
+De rupsen eten van ooievaarsbekken. Zelf drinkt hij hier van de kattenstaart.
+
+### Argusvlinder
+
+*Lasiommata megera*
+
+![Vlinder met een grijs gemarmerde ondervleugel en een oogvlek op de oranjebruine voorvleugel](37e516bfa89721ee)
+
+Vroeger heel gewoon, nu veel zeldzamer. Hier zag ik hem in juli 2025.
+
+### Landkaartje
+
+*Araschnia levana*
+
+![Zwarte vlinder met witte banden op witte bloemen, met een oranje kever naast de vleugel](d076f7c251ae7c8f)
+
+De rupsen leven op brandnetels. In het voorjaar is hij oranje, in de zomer zwart met wit.
+
+### Dagpauwoog
+
+*Aglais io*
+
+![Roodbruine vlinder met vier grote, blauwe oogvlekken, op kale grond met steentjes](982a924a2408b77f)
+
+Ook een brandnetelvlinder. Daarom mogen de brandnetels rond de hopen blijven staan.
+
+### Klein geaderd witje
+
+*Pieris napi*
+
+![Witte vlinder met donkere aders op de vleugels, op een gele bloem](aa468d3387dc98b0)
+
+De rupsen eten onder andere van pinksterbloem.
+
+### Groot koolwitje
+
+*Pieris brassicae*
+
+![Witte vlinder met een zwarte stip en een lichtgele achtervleugel op een paarse distel](202d4b899b54b3fc)
+
+Zoekt planten uit de koolfamilie. Ook het raapzaad op het land hoort daarbij.
+
+### Bont zandoogje
+
+*Pararge aegeria*
+
+![Bruine vlinder met lichte vlekken en oogvlekken op een gele bloem; van de rechtervleugel is een stuk weg](a22bfd5c3a43353b)
+
+Houdt van bosranden, half zon en half schaduw.
+
+### Distelvlinder
+
+*Vanessa cardui*
+
+![Vlinder met dichte, bruin met wit gemarmerde vleugels en vier oogvlekken, tussen droog gras](890bfe153a6827c8)
+
+Een trekvlinder die elk jaar uit het zuiden komt. De rupsen eten van distels.
+
+## Nachtvlinders
+
+### Goudvenstertje
+
+*Plusia festucae*
+
+![Roodbruine nachtvlinder met glanzende, lichte vlekken op de vleugels, op een groene stengel](f447e340b89eb64b)
+
+Genoemd naar de glanzende vlekken op zijn vleugels. Houdt van natte ruigte, en de rupsen eten onder andere van gele lis.
+
+### Zuringuil
+
+*Acronicta rumicis*
+
+![Zwarte, harige rups met witte en oranje vlekken op een aangevreten groen blad](1cada98c403704f8)
+
+Hier nog een rups. Eet van allerlei planten, en natuurlijk ook van zuring.
+
+### Populierengouduil
+
+*Cirrhia ocellaris*
+
+![Lichtbruine nachtvlinder met puntige vleugels op een groene, ingesneden plant](323866d20f52897a)
+
+Vliegt in de herfst. De rupsen beginnen in de katjes van de populieren, en die staan hier genoeg.
+
+### Sint-jacobsvlinder
+
+*Tyria jacobaeae*
+
+![Geel met zwart gestreepte rups op een groene stengel](530e65882463548b)
+
+De rupsen eten jakobskruiskruid. Daarom laat ik dat staan.
+
+### Bleke grasuil
+
+*Mythimna pallens*
+
+![Strokleurige nachtvlinder met fijne strepen op de vleugels, half verscholen achter grassprieten](083104b9cdc08bc9)
+
+Strokleurig, en daardoor overdag bijna onzichtbaar in het gras. Ook de rupsen leven van gras.
+
 ## Zoogdieren en vogels
 
 ### Ree
@@ -53,88 +169,6 @@ Zoekt dekking in de ruigte. Je hoort hem vaak eerder dan je hem ziet.
 *Carduelis carduelis*
 
 Komt voor de zaden van distels en kaardenbollen. Nog een reden om die te laten staan.
-
-## Vlinders
-
-### Kleine vuurvlinder
-
-*Lycaena phlaeas*
-
-![Kleine vlinder met oranje voorvleugels met zwarte stippen en donkere achtervleugels met een oranje rand](e49089502a965dbd)
-
-Legt haar eitjes op veldzuring, en die groeit hier volop.
-
-### Bruin blauwtje
-
-*Aricia agestis*
-
-![Kleine bruine vlinder met zwarte stippen en oranje vlekken op de dichte vleugels, op een paarse bloem](e4c8728c31d82f5d)
-
-De rupsen eten van ooievaarsbekken. Zelf drinkt hij hier van de kattenstaart.
-
-### Argusvlinder
-
-*Lasiommata megera*
-
-![Vlinder met een grijs gemarmerde ondervleugel en een oogvlek op de oranjebruine voorvleugel](37e516bfa89721ee)
-
-Vroeger heel gewoon, nu veel zeldzamer. Hier zag ik hem in juli 2025.
-
-### Landkaartje
-
-*Araschnia levana*
-
-![Zwarte vlinder met witte banden op witte bloemen, met een oranje kever naast de vleugel](d076f7c251ae7c8f)
-
-De rupsen leven op brandnetels. In het voorjaar is hij oranje, in de zomer zwart met wit.
-
-### Dagpauwoog
-
-*Aglais io*
-
-![Roodbruine vlinder met vier grote, blauwe oogvlekken, op kale grond met steentjes](982a924a2408b77f)
-
-Ook een brandnetelvlinder. Daarom mogen de brandnetels rond de hopen blijven staan.
-
-### Sint-jacobsvlinder
-
-*Tyria jacobaeae*
-
-![Rups met zwarte en oranjegele strepen op een groene stengel](37eed5bbbb8f418b)
-
-De rupsen eten jakobskruiskruid. Daarom laat ik dat staan.
-
-### Klein geaderd witje
-
-*Pieris napi*
-
-![Witte vlinder met donkere aders op de vleugels, op een gele bloem](aa468d3387dc98b0)
-
-De rupsen eten onder andere van pinksterbloem.
-
-### Groot koolwitje
-
-*Pieris brassicae*
-
-![Witte vlinder met een zwarte stip en een lichtgele achtervleugel op een paarse distel](202d4b899b54b3fc)
-
-Zoekt planten uit de koolfamilie. Ook het raapzaad op het land hoort daarbij.
-
-### Bont zandoogje
-
-*Pararge aegeria*
-
-![Bruine vlinder met lichte vlekken en oogvlekken op een gele bloem; van de rechtervleugel is een stuk weg](a22bfd5c3a43353b)
-
-Houdt van bosranden, half zon en half schaduw.
-
-### Distelvlinder
-
-*Vanessa cardui*
-
-![Vlinder met dichte, bruin met wit gemarmerde vleugels en vier oogvlekken, tussen droog gras](890bfe153a6827c8)
-
-Een trekvlinder die elk jaar uit het zuiden komt. De rupsen eten van distels.
 
 ## Libellen
 
