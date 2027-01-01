@@ -51,15 +51,12 @@
   </ul>
 }
 
-<p>Alle soorten die ik heb gevonden staan op Waarneming.nl.</p>
+@for (paragraph of waarneming.paragraphs; track $index) {
+  <p [innerHTML]="paragraph"></p>
+}
 <!-- Without a start date, Waarneming.nl shows only the photos of the past year. -->
 <ul class="links">
-  <li>
-    <a href="https://waarneming.nl/locations/users/71699/species/">Alle soorten op Waarneming.nl</a>
-  </li>
-  <li>
-    <a href="https://waarneming.nl/locations/users/71699/photos/?date_after=2000-01-01"
-      >Foto's op Waarneming.nl</a
-    >
-  </li>
+  @for (link of waarneming.after; track $index) {
+    <li [innerHTML]="link"></li>
+  }
 </ul>

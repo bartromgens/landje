@@ -49,13 +49,10 @@
         </figure>
       }
       <div>
-        <h2>Een paar decimeter maakt het verschil</h2>
-        <p>
-          Tussen de ruggen en de greppels zit maar een paar decimeter, en toch groeit er iets heel
-          anders. De hogere, drogere delen maai ik, voor bloemen als knoopkruid en margriet. De
-          lage, natte stroken laat ik staan, voor moerasspirea en kattenstaart.
-        </p>
-        <p><a routerLink="/plan/hoogte">Bekijk het hoogteprofiel</a></p>
+        <h2>{{ heightText.title }}</h2>
+        @for (paragraph of heightText.paragraphs; track $index) {
+          <p [innerHTML]="paragraph"></p>
+        }
       </div>
     </section>
   </div>

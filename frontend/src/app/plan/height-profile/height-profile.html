@@ -1,24 +1,10 @@
 <h1>Hoogte en planten</h1>
 <app-plan-pills />
 <section>
-  <h2>Een paar decimeter maakt het verschil</h2>
-  <p>
-    Tussen de ruggen en de greppels zit maar een paar decimeter. Toch groeit er iets anders. Op de
-    ruggen droogt de grond het eerst uit, in de greppels blijft het het langst nat.
-  </p>
-  <p>
-    Op de ruggen en de hogere flanken maai ik, zodat bloemen als knoopkruid en margriet genoeg licht
-    krijgen. De natte stroken laat ik staan. Daar horen moerasspirea, echte valeriaan, grote wederik
-    en grote kattenstaart bij elkaar, maar elk op een eigen hoogte: kattenstaart onderin, valeriaan
-    bovenaan, waar het in de winter niet onder water staat. Ik
-    <a routerLink="/plan/beheerplan" fragment="63-kweekbed">kweek ze op in een bed</a>, en plant ze
-    later elk op hun eigen plek.
-  </p>
-  <p>
-    Zo vind je binnen een paar meter nat en droog, kort en hoog. Van die afwisseling profiteren
-    insecten en andere dieren.
-  </p>
-  <p><a routerLink="/plan/water">Water en poelen</a></p>
+  <h2>{{ text.title }}</h2>
+  @for (paragraph of text.paragraphs; track $index) {
+    <p [innerHTML]="paragraph"></p>
+  }
 
   @if (drawing(); as drawing) {
     <figure>
@@ -99,11 +85,9 @@
 
       <h3>Eén greppel uitvergroot</h3>
       <app-greppel [zoom]="drawing.zoom" />
-      <p>
-        Zie de
-        <a routerLink="/plan/beheerplan" fragment="3-doelsoorten-per-zone">doelsoorten per zone</a>
-        in het beheerplan.
-      </p>
+      @for (paragraph of text.after; track $index) {
+        <p [innerHTML]="paragraph"></p>
+      }
 
       <figcaption>
         De hoogte is sterk uitvergroot. Hoogte: <a href="https://www.ahn.nl">AHN</a>. De poel is een

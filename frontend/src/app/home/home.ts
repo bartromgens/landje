@@ -5,9 +5,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { map } from 'rxjs';
+import homeText from '../../../public/content/home.md' with { loader: 'text' };
 import { FadeIn } from '../fade-in';
 import { SeasonOfYear, seasonOfYear } from '../gallery/seasons';
 import { LogbookEntries, longDate } from '../logbook-entries';
+import { parsePageText } from '../page-text';
 import { PhotoGrid } from '../photo-grid/photo-grid';
 import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
 
@@ -21,6 +23,7 @@ const SEASONS: SeasonOfYear[] = ['Lente', 'Zomer', 'Herfst', 'Winter'];
 })
 export class Home {
   protected readonly photos = inject(Photos);
+  protected readonly text = parsePageText(homeText);
   protected readonly alt = photoAlt;
   protected readonly srcset = photoSrcset;
   protected readonly longDate = longDate;
