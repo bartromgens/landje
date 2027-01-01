@@ -2,6 +2,58 @@
 
 Een kleine keuze uit de planten en dieren die ik op het land heb gezien, en waarom ze hier zijn.
 
+## Zoogdieren en vogels
+
+### Ree
+
+*Capreolus capreolus*
+
+![Ree met de kop omlaag in het gras, met rijen populieren erachter](6c7731daa885963d)
+
+Rust overdag in het bos of het hoge gras, en gaat vooral in de schemering op pad.
+
+### Uil
+
+![Zwart-witfoto in het donker: de bewogen vleugels van een vogel vlak voor de camera, boven het gras](3f39cd1c2e9af21a)
+
+Kwam midden in de nacht langs de wildcamera. Een ransuil, of toch een velduil? Dat weten we nog niet.
+
+### Wezel
+
+*Mustela nivalis*
+
+Het kleinste roofdier van Europa. Zo smal dat hij muizen tot in hun holletjes kan volgen.
+
+### Haas
+
+*Lepus europaeus*
+
+Ligt overdag in een kuiltje in het gras, en vertrouwt erop dat je hem niet ziet.
+
+### Torenvalk
+
+*Falco tinnunculus*
+
+Hangt stil in de lucht, op zoek naar muizen in het gras.
+
+### Buizerd
+
+*Buteo buteo*
+
+Ook een muizenjager. Zit graag in een boom vanwaar hij het hele grasland kan zien.
+
+### Fazant
+
+*Phasianus colchicus*
+
+Zoekt dekking in de ruigte. Je hoort hem vaak eerder dan je hem ziet.
+
+### Putter
+
+*Carduelis carduelis*
+
+Komt voor de zaden van distels en kaardenbollen. Nog een reden om die te laten staan.
+
 ## Vlinders
 
 ### Kleine vuurvlinder

@@ -47,6 +47,11 @@
     }
   },
   "groups": {
+    "zoogdieren-en-vogels": {
+      "title": "Zoogdieren en vogels · Wie woont hier",
+      "text": "8 soorten die ik op het land heb gezien.",
+      "image": "/content/previews/bewoners-zoogdieren-en-vogels.jpg"
+    },
     "vlinders": {
       "title": "Vlinders · Wie woont hier",
       "text": "10 soorten die ik op het land heb gezien.",
