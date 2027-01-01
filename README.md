@@ -91,7 +91,7 @@ text = "Wat ik met het landje wil, en hoe ik dat doe."
 photo = "IMG_1234.jpg"
 ```
 
-`import_photos` makes the images from it, cut from the middle to 1200 x 630, and writes them with `previews.json` to `frontend/public/content/`. It stops when a photo does not exist. Other addresses keep the general preview.
+`import_photos` makes the images from it, cut from the middle to 1200 x 630, and writes them with `previews.json` to `frontend/public/content/`. It stops when a photo does not exist. The groups on "Wie woont hier" get their previews from `bewoners.md` ([Wie woont hier](#wie-woont-hier)). Other addresses keep the general preview.
 
 ## Text without JavaScript
 
@@ -133,7 +133,11 @@ The text of `/bewoners` is in `frontend/public/content/bewoners.md`: a `#` title
 Why it is here, in one or more paragraphs.
 ```
 
-The scientific name is in italics, and the photo has an ID from `photos.json`. A new photo is added first, as in [Adding photos](#adding-photos); with `in_album = false` it stays out of `/fotos`. Cards cut the photo to a square from the middle, so check that the animal stays in view. With more than one group the page shows a pill for each. An ID that does not exist leaves out only the photo, and the tests fail on it.
+The scientific name is in italics, and the photo has an ID from `photos.json`. A new photo is added first, as in [Adding photos](#adding-photos); with `in_album = false` it stays out of `/fotos`. Cards cut the photo to a square from the middle, so check that the animal stays in view. An ID that does not exist leaves out only the photo, and the tests fail on it. Run `import_photos` after every change in this file, also without new photos: it makes the link previews of the groups.
+
+With more than one group, the top of the page has a tile for each: the photo of its first species that has one, its name and its number of species. Once the tiles are out of view, a button at the bottom right goes back to them.
+
+Each group has an address made from its name, in lower case, without accents and with hyphens for spaces: `/bewoners/hommels-en-wespen`. It opens the page at that group, the address follows the visitor while scrolling, and the button next to a heading shares or copies it. Renaming a group changes its address, and the old one answers with status 404. The link preview of a group has the title "Vlinders · Wie woont hier · Landje Beesd", the number of species, and the photo of its tile: shown whole on a blurred copy of itself, so no animal is cut off. `import_photos` writes these to `previews.json` and `previews/`. `canonical` is `/bewoners`, and the sitemap lists only that.
 
 ## The land from above
 

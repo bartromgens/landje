@@ -281,6 +281,28 @@ test('the species page opens for visitors, and links to Waarneming.nl', { tag: '
   await expect(page.locator('app-residents a[href^="https://waarneming.nl/"]')).toHaveCount(2);
 });
 
+test('a group of species has an address and a link preview of its own', { tag: '@smoke' }, async ({ page }) => {
+  const text = page.waitForResponse('**/content/bewoners.md');
+  await page.goto('/bewoners');
+  if ((await text).ok()) {
+    await expect(page.locator('app-residents .cards h3').first()).toBeVisible();
+  }
+  const tile = page.getByRole('navigation', { name: 'Groepen' }).getByRole('link').last();
+  // The tiles are there as soon as there are two groups.
+  if (await tile.count()) {
+    const path = (await tile.getAttribute('href'))!;
+    await tile.click();
+    await expect(page).toHaveURL(path);
+
+    const response = await page.request.get(path);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain('die ik op het land heb gezien.');
+    const image = await page.request.get(`/content/previews/bewoners-${path.split('/').pop()}.jpg`);
+    expect(image.headers()['content-type']).toBe('image/jpeg');
+  }
+  expect((await page.request.get('/bewoners/bestaat-niet')).status()).toBe(404);
+});
+
 test('the background page opens from the menu, and links to the other pages', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
   const link = page.locator('mat-toolbar').getByRole('link', { name: 'Achtergrond' });
