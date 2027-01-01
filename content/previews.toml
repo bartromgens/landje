@@ -1,5 +1,5 @@
-# The link previews of the pages: what WhatsApp and other apps show of an address. `photo` is a
-# file name from content-in/photos/. Run `import_photos` after a change.
+# The link previews of the pages: what WhatsApp and other apps show of an address. `photo` is the
+# name of a block in photos.toml. Run `import_photos` after a change.
 # The home page (frontend/src/index.html) and logbook entries have their own.
 
 ["/plan"]

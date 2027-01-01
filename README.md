@@ -20,15 +20,20 @@ After changing the API, regenerate the typed client with `npm --prefix frontend 
 
 ## Adding photos
 
-Put the original photos (JPEG, PNG or WebP) in `content-in/photos/`. Git ignores `content-in/`, because the originals contain exact locations and this repository is public, so keep your own backup. The outline of the land is in `content/parcel.geojson`, in longitude and latitude. Captions and settings go in `content/photos.toml`. The file must exist, the settings are optional:
+The owner of the land sends photos and texts, and keeps the originals. Whoever adds them, a person or an agent, puts the originals of the new photos temporarily in `content-in/photos/` (JPEG, PNG or WebP), runs the command below and commits the result. Git ignores `content-in/`, because the originals contain exact locations and this repository is public. The originals of photos that are already on the site are not needed.
+
+Captions and settings go in `content/photos.toml`, one block per photo, named after its original file. The file must exist, and everything but the `id` is optional:
 
 ```toml
 ["IMG_1234.jpg"]
+id = "0123456789abcdef"   # written by the command, leave it as it is
 caption = "A short caption, in Dutch"
 alt = "What the photo shows, for people who cannot see it"
 show_on_map = false   # leaves the location out, for vulnerable species
 in_album = false      # keeps the photo out of the album (/fotos), not out of log entries or the home page
 ```
+
+For a new photo, write the block without `id`, or no block at all: the command adds what is missing and keeps your comments and order. The `id` is what ties the block, and so the file name, to the web images in the repository.
 
 The photos on the home page go in `content/home.toml`, in the order you want:
 
@@ -43,9 +48,15 @@ Then run this, read the warnings and commit your changes in `content/` and the r
 uv --directory backend run python manage.py import_photos
 ```
 
-The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Each run replaces the previous result, so keep every photo of the site in `content-in/photos/`. Photos that were converted before are not converted again; after changing the size or quality of the web images, add `--all`. Browsers keep a web image for a year under its name, which holds the photo and the width but not the quality, so a visitor may keep seeing the old quality.
+Run it after every change in `content/`: captions, alt texts, `show_on_map`, `in_album`, `home.toml`, `previews.toml` and the logbook. It needs no original for that and gives the same result every time. Do not edit `photos.json`, `logboek.json` or the other files it writes by hand; the tests fail when running the command would change them. `plan.md` and `bewoners.md` in `frontend/public/content/` are not made by the command.
 
-The import also writes the average colour of each photo to `photos.json`; the site shows it while the photo loads. The HTML of `/` preloads `photos.json` and the overview photo (`backend/api/preload.py`).
+What only the original knows (date, location, colour and sizes) is taken from `photos.json` for a photo that is on the site. So turning `show_on_map` off removes the location from the repository's current files, and it cannot come back without the original. Photos keep their place in the order; a new photo comes after the photos of the same date that were already there.
+
+To remove a photo, remove its block from `photos.toml` (and its original from `content-in/photos/`, when it is there). The command names what it removed. A missing original never removes a photo. The command stops while the photo is still used on the home page, in the logbook, in `plan.md`, `bewoners.md` or as a link preview.
+
+The web images contain no metadata. A location is only published when it is inside the outline and `show_on_map` is not off. Only new photos are converted. After changing the size or quality of the web images, run with `--all`: that converts every photo again, so it needs all originals, and it names the missing ones. Browsers keep a web image for a year under its name, which holds the photo and the width but not the quality, so a visitor may keep seeing the old quality.
+
+The command also writes the average colour of each photo to `photos.json`; the site shows it while the photo loads. The HTML of `/` preloads `photos.json` and the overview photo (`backend/api/preload.py`).
 
 ## Adding a logbook entry
 
@@ -61,9 +72,9 @@ What I did, in a few sentences. An empty line starts a new paragraph.
 ![](IMG_1250.jpg)
 ```
 
-The photos are file names from `content-in/photos/`, in the order you want; captions and descriptions come from `photos.toml`. The first photo also shows in the list and in link previews. A photo without a date of its own, such as one saved from Strava, gets the date of the entry. Run `import_photos` as above: it stops when a photo does not exist. The repository is public, so keep drafts in `content-in/`.
+The photos are the names of blocks in `photos.toml` (the file names of the originals), new or already on the site, in the order you want; captions and descriptions come from `photos.toml`. The first photo also shows in the list and in link previews. A photo without a date of its own, such as one saved from Strava, gets the date of the entry. Run `import_photos` as above: it stops when a photo is neither in `photos.toml` nor in `content-in/photos/`. The repository is public, so keep drafts in `content-in/`.
 
-To show where you worked, put the GPX track of the visit in `content-in/tracks/` and add `![](2026-10-30_raking.gpx)` to the entry. The site then shows a small map with darker squares where you were longest. The import puts a clean copy of the track in `content/tracks/`, for you to commit: only positions inside the outline of the land, with their times. The way there, heart rate and everything else in the file are left out. The copy is all that later imports need. The original can still hold your heart rate, so remove that before you share it with anyone.
+To show where you worked, put the GPX track of the visit in `content-in/tracks/` and add `![](2026-10-30_raking.gpx)` to the entry. The site then shows a small map with darker squares where you were longest. A track that is already in `content/tracks/` can be named the same way. The import puts a clean copy of the track in `content/tracks/`, for you to commit: only positions inside the outline of the land, with their times. The way there, heart rate and everything else in the file are left out. The copy is all that later imports need. The original can still hold your heart rate, so remove that before you share it with anyone.
 
 Above it, `/logboek` shows "Wanneer ik er was": one row per year with a log entry (newest first) and a dot for each visit on its date, on one axis from January to December. The area of a dot grows with the length of the visit, which is the time between the first and last point of its clean track; an entry without a track gets a small open dot. Each dot links to its entry, and hovering or focusing shows the date, title and length. `import_photos` writes the length in minutes as `minutes` for each entry in `logboek.json` (`null` without a track). Without any entry the picture is not shown.
 
