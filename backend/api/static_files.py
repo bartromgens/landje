@@ -11,6 +11,8 @@ NEVER_CHANGES = re.compile(
     r"/content/photos/[0-9a-f]{16}-\d+\.webp"
     # Angular's scripts and styles have a hash in their name.
     r"|/(?:main|polyfills|scripts|styles|chunk)-[A-Za-z0-9_-]{8}\.(?:js|css)"
+    # So have the fonts from the build.
+    r"|/media/[a-z0-9-]+-[A-Z0-9]{8}\.woff2"
 )
 
 
