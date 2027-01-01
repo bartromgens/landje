@@ -28,7 +28,8 @@ export class PageAddress {
       link.setAttribute('rel', 'canonical');
       this.document.head.append(link);
     }
-    link.setAttribute('href', SITE + path);
+    // A group on "Wie woont hier" is part of that page (backend/api/link_previews.py).
+    link.setAttribute('href', SITE + path.replace(/^\/bewoners\/.*/, '/bewoners'));
   }
 
   /** For a page that search engines must leave out. */

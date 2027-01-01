@@ -8,6 +8,8 @@ import { DomSanitizer } from '@angular/platform-browser';
  * https://github.com/google/material-design-icons
  */
 const ICONS = {
+  arrow_upward: 'M11 20V7.825l-5.6 5.6L4 12l8-8l8 8l-1.4 1.425l-5.6-5.6V20z',
+  link: 'M11 17H7q-2.075 0-3.537-1.463T2 12t1.463-3.537T7 7h4v2H7q-1.25 0-2.125.875T4 12t.875 2.125T7 15h4zm-3-4v-2h8v2zm5 4v-2h4q1.25 0 2.125-.875T20 12t-.875-2.125T17 9h-4V7h4q2.075 0 3.538 1.463T22 12t-1.463 3.538T17 17z',
   arrow_forward: 'M16.175 13H4v-2h12.175l-5.6-5.6L12 4l8 8l-8 8l-1.425-1.4z',
   chevron_left: 'm14 18l-6-6l6-6l1.4 1.4l-4.6 4.6l4.6 4.6z',
   chevron_right: 'M12.6 12L8 7.4L9.4 6l6 6l-6 6L8 16.6z',

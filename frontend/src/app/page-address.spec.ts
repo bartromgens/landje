@@ -22,6 +22,7 @@ describe('PageAddress', () => {
     ['/plan/water#poelen', 'https://landjebeesd.nl/plan/water'],
     ['/fotos/?a=1', 'https://landjebeesd.nl/fotos'],
     ['/logboek/2026-10-30', 'https://landjebeesd.nl/logboek/2026-10-30'],
+    ['/bewoners/vlinders', 'https://landjebeesd.nl/bewoners'],
   ])('gives %s its official address, without noindex', (url, expected) => {
     address.hide();
     address.show(url);
