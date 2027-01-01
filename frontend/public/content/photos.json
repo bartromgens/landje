@@ -524,6 +524,37 @@
       ]
     },
     {
+      "id": "a4bec16c866074ee",
+      "caption": "Een wolfspin in de zon",
+      "alt": "Donkerbruine spin met lange poten op een lichtgroen blad",
+      "date": "2023-05-13",
+      "location": null,
+      "in_album": false,
+      "color": "#688811",
+      "images": [
+        {
+          "file": "a4bec16c866074ee-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "a4bec16c866074ee-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "a4bec16c866074ee-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "a4bec16c866074ee-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "bc423d5bf1115fc3",
       "caption": "Een langsprietpopulierensnuitkever op de schors",
       "alt": "Grijsbruine snuitkever met een lange snuit, goed verstopt op schors met geel korstmos",
@@ -1374,6 +1405,37 @@
       ]
     },
     {
+      "id": "7ba37c9a1d89f56a",
+      "caption": "Een kraamwebspin op het mos",
+      "alt": "Lichtbruine spin met lange, gespreide poten en een lichte streep over de kop, op groen mos",
+      "date": "2025-05-02",
+      "location": null,
+      "in_album": true,
+      "color": "#6f682b",
+      "images": [
+        {
+          "file": "7ba37c9a1d89f56a-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "7ba37c9a1d89f56a-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "7ba37c9a1d89f56a-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "7ba37c9a1d89f56a-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "c2772cd44b969e7e",
       "caption": "Het populierenbos in mei",
       "alt": "Rijen hoge populieren met fris groen blad, met zonlicht op het gras ervoor",
@@ -1805,6 +1867,37 @@
         {
           "file": "c47b259c68925708-750.webp",
           "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "2c03e62ed3ca38c4",
+      "caption": "Een wespspin in het gemaaide gras",
+      "alt": "Spin met een geel, wit en zwart gestreept achterlijf en gestreepte poten, tussen het gras",
+      "date": "2025-08-29",
+      "location": null,
+      "in_album": true,
+      "color": "#85856b",
+      "images": [
+        {
+          "file": "2c03e62ed3ca38c4-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "2c03e62ed3ca38c4-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "2c03e62ed3ca38c4-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "2c03e62ed3ca38c4-1000.webp",
+          "width": 1000,
           "height": 1000
         }
       ]
@@ -3950,6 +4043,68 @@
           "file": "0e873bf42bf45bda-1374.webp",
           "width": 1374,
           "height": 1832
+        }
+      ]
+    },
+    {
+      "id": "4a5347850686a76a",
+      "caption": "Een moeraskrabspin op een blad",
+      "alt": "Kleine, brede, lichtbruine spin met gebogen voorpoten op een groen blad",
+      "date": "2026-09-06",
+      "location": null,
+      "in_album": true,
+      "color": "#837d4f",
+      "images": [
+        {
+          "file": "4a5347850686a76a-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "4a5347850686a76a-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "4a5347850686a76a-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "4a5347850686a76a-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "41b9d32fd395b35d",
+      "caption": "Een rietkruisspin op de klei",
+      "alt": "Behaarde spin met een bol, wit en grijs getekend achterlijf op kluiten klei",
+      "date": "2026-09-06",
+      "location": null,
+      "in_album": true,
+      "color": "#82807c",
+      "images": [
+        {
+          "file": "41b9d32fd395b35d-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "41b9d32fd395b35d-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "41b9d32fd395b35d-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "41b9d32fd395b35d-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },

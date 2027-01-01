@@ -780,3 +780,29 @@ in_album = false
 id = "fe4bedcd30913e0b"
 caption = "Een bloedcicade op een blad"
 alt = "Glanzend zwart insect met felrode vlekken op een groen blad"
+
+["20230513_132900_wolfspin.jpg"]
+id = "a4bec16c866074ee"
+caption = "Een wolfspin in de zon"
+alt = "Donkerbruine spin met lange poten op een lichtgroen blad"
+in_album = false
+
+["20250502_123300_kraamwebspin.jpg"]
+id = "7ba37c9a1d89f56a"
+caption = "Een kraamwebspin op het mos"
+alt = "Lichtbruine spin met lange, gespreide poten en een lichte streep over de kop, op groen mos"
+
+["20250829_150600_wespspin.jpg"]
+id = "2c03e62ed3ca38c4"
+caption = "Een wespspin in het gemaaide gras"
+alt = "Spin met een geel, wit en zwart gestreept achterlijf en gestreepte poten, tussen het gras"
+
+["20260906_101700_moeraskrabspin.jpg"]
+id = "4a5347850686a76a"
+caption = "Een moeraskrabspin op een blad"
+alt = "Kleine, brede, lichtbruine spin met gebogen voorpoten op een groen blad"
+
+["20260906_115600_rietkruisspin.jpg"]
+id = "41b9d32fd395b35d"
+caption = "Een rietkruisspin op de klei"
+alt = "Behaarde spin met een bol, wit en grijs getekend achterlijf op kluiten klei"
