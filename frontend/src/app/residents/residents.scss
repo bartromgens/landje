@@ -152,7 +152,8 @@ h2 {
   }
 
   // Wide enough to have room beside the page, so no strip is needed.
-  @media (min-width: 1140px) {
+  // 64 px on both sides of the page, and room for a scrollbar.
+  @media (min-width: 1160px) {
     margin-right: -64px;
     background: none;
     pointer-events: none;
