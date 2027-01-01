@@ -3,6 +3,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { EnvironmentProviders, Provider } from '@angular/core';
 import { ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideIcons } from './icons';
 import { Photo } from './photos';
 
 /** Providers for unit tests: HTTP through HttpTestingController and an empty router. */
@@ -10,6 +11,7 @@ export const testProviders: (Provider | EnvironmentProviders)[] = [
   provideHttpClient(),
   provideHttpClientTesting(),
   provideRouter([]),
+  provideIcons(),
 ];
 
 /** Waits for pending promises (such as API calls just flushed) and the change detection they trigger. */

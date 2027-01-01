@@ -12,6 +12,7 @@ import { Api } from './api/api';
 import { configRetrieve } from './api/functions';
 import { routes } from './app.routes';
 import { Auth } from './auth';
+import { provideIcons } from './icons';
 import { initSentry } from './sentry';
 
 export const appConfig: ApplicationConfig = {
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
       withXsrfConfiguration({ cookieName: 'csrftoken', headerName: 'X-CSRFToken' }),
     ),
     { provide: ErrorHandler, useValue: Sentry.createErrorHandler() },
+    provideIcons(),
     provideAppInitializer(async () => {
       const api = inject(Api);
       const auth = inject(Auth);

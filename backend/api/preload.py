@@ -8,6 +8,10 @@ from pathlib import Path
 # browser may choose another file, and download the photo twice.
 OVERVIEW_SIZES = "100vw"
 
+# The fonts of the top of the home page (frontend/src/_fonts.scss): the headings, and the bold links
+# below the large photo on a phone. The build adds a hash to their names.
+PRELOAD_FONTS = ("young-serif-latin-400-normal", "nunito-sans-latin-700-normal")
+
 
 def home_page(dist: Path) -> str | None:
     """index.html with the preload tags of the home page, or None without photos."""
@@ -29,5 +33,11 @@ def home_page(dist: Path) -> str | None:
             '<link rel="preload" as="image" fetchpriority="high"'
             f' imagesrcset="{escape(srcset)}" imagesizes="{OVERVIEW_SIZES}">'
         )
+    for font in PRELOAD_FONTS:
+        # A font is fetched in CORS mode, so its preload needs `crossorigin` too.
+        tags += [
+            f'<link rel="preload" as="font" type="font/woff2" href="/media/{file.name}" crossorigin>'
+            for file in sorted((dist / "media").glob(f"{font}-*.woff2"))
+        ]
     page = index.read_text(encoding="utf-8")
     return page.replace("</head>", "".join(tags) + "</head>", 1)

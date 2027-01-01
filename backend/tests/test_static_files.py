@@ -67,6 +67,24 @@ def test_without_an_overview_photo_only_the_data_is_preloaded(
     assert "/content/photos.json" in page
 
 
+def test_the_home_page_preloads_the_two_fonts_of_its_top(dist: Path) -> None:
+    for name in (
+        "young-serif-latin-400-normal-3B4FUCLX",
+        "nunito-sans-latin-700-normal-NFL7QPZW",
+        "nunito-sans-latin-400-normal-SNECG754",
+    ):
+        write(dist, f"media/{name}.woff2")
+    page, _ = get("/")
+
+    assert re.findall(r'<link rel="preload" as="font"[^>]*>', page) == [
+        f'<link rel="preload" as="font" type="font/woff2" href="/media/{name}.woff2" crossorigin>'
+        for name in (
+            "young-serif-latin-400-normal-3B4FUCLX",
+            "nunito-sans-latin-700-normal-NFL7QPZW",
+        )
+    ]
+
+
 def test_without_photos_the_home_page_is_the_index(dist: Path) -> None:
     (dist / "content/photos.json").unlink()
     page, cache = get("/")
@@ -81,6 +99,7 @@ def test_without_photos_the_home_page_is_the_index(dist: Path) -> None:
         "main-OZI7HTE6.js",
         "chunk-HJJbPgww.js",
         "styles-75E2OMAM.css",
+        "media/nunito-sans-latin-400-normal-SNECG754.woff2",
     ],
 )
 def test_files_that_never_change_are_kept_for_a_year(dist: Path, path: str) -> None:

@@ -6,6 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
+import { provideIcons } from '../icons';
 import { PhotoViewer, ViewerData } from '../photo-viewer/photo-viewer';
 import { testPhoto } from '../testing';
 
@@ -26,7 +27,12 @@ describe('LogEntry', () => {
     photos = [testPhoto('a'), testPhoto('b')],
   ): Promise<HTMLElement> {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter(routes)],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter(routes),
+        provideIcons(),
+      ],
     });
     const http = TestBed.inject(HttpTestingController);
     const harness = await RouterTestingHarness.create();

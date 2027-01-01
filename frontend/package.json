@@ -21,6 +21,8 @@
     "@angular/material": "^22.3.5",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fontsource/nunito-sans": "^6.0.2",
+    "@fontsource/young-serif": "^6.0.2",
     "@sentry/angular": "^11.29.0",
     "marked": "^18.4.5",
     "rxjs": "~7.8.0",

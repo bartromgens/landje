@@ -28,6 +28,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource/nunito-sans",
+                "output": "licenses/nunito-sans"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource/young-serif",
+                "output": "licenses/young-serif"
               }
             ],
             "styles": ["src/styles.scss"]
