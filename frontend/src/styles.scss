@@ -73,6 +73,26 @@ body {
   height: 100%;
 }
 
+// A round link with an outline, such as the links on the home page.
+.pill {
+  padding: 8px 16px;
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--forest);
+  border-radius: 999px;
+
+  &.filled {
+    color: #fff;
+    background: var(--forest);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--mat-sys-primary);
+    outline-offset: 2px;
+  }
+}
+
 // A space of a fixed shape that a photo fills. Its background is the colour of the photo.
 .frame {
   display: block;

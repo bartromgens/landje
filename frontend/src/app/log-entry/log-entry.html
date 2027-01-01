@@ -1,3 +1,33 @@
+<div class="top">
+  <a class="pill" routerLink="/logboek"><span aria-hidden="true">←</span> Logboek</a>
+  @if (entry()) {
+    <div class="arrows">
+      <!-- An empty space keeps the other arrow in its own place. -->
+      @if (earlier(); as other) {
+        <a
+          class="arrow"
+          [routerLink]="['/logboek', other.slug]"
+          [attr.aria-label]="label('Eerder', other)"
+        >
+          <mat-icon aria-hidden="true">chevron_left</mat-icon>
+        </a>
+      } @else {
+        <span></span>
+      }
+      @if (later(); as other) {
+        <a
+          class="arrow"
+          [routerLink]="['/logboek', other.slug]"
+          [attr.aria-label]="label('Later', other)"
+        >
+          <mat-icon aria-hidden="true">chevron_right</mat-icon>
+        </a>
+      } @else {
+        <span></span>
+      }
+    </div>
+  }
+</div>
 @if (entry(); as entry) {
   <article>
     <h1>{{ entry.title }}</h1>
@@ -10,10 +40,27 @@
       <app-work-map [map]="map" />
     }
   </article>
+  @if (earlier() || later()) {
+    <nav class="neighbours" aria-label="Eerder en later">
+      @if (earlier(); as other) {
+        <a class="earlier" [routerLink]="['/logboek', other.slug]">
+          <span class="direction"><span aria-hidden="true">←</span> Eerder</span>
+          <time [attr.datetime]="other.date">{{ longDate(other.date) }}</time>
+          <span class="title">{{ other.title }}</span>
+        </a>
+      }
+      @if (later(); as other) {
+        <a class="later" [routerLink]="['/logboek', other.slug]">
+          <span class="direction">Later <span aria-hidden="true">→</span></span>
+          <time [attr.datetime]="other.date">{{ longDate(other.date) }}</time>
+          <span class="title">{{ other.title }}</span>
+        </a>
+      }
+    </nav>
+  }
 } @else if (entries()) {
   <h1>Niet gevonden</h1>
   <p>Dit staat niet in het logboek.</p>
 } @else if (entries() === null) {
   <p role="alert">Het logboek kon niet worden geladen.</p>
 }
-<p><a routerLink="/logboek">Naar het hele logboek</a></p>
