@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.http import FileResponse, Http404, HttpRequest, HttpResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.gzip import gzip_page
 from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -10,6 +11,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 
 from api.link_previews import entry_page, not_indexed_page, page_preview, sitemap_xml
+from api.page_text import with_text
 from api.preload import home_page
 from api.serializers import (
     ClientConfigSerializer,
@@ -88,12 +90,14 @@ def not_indexed(status_code: int) -> HttpResponse:
     return HttpResponse(page, status=status_code)
 
 
+@gzip_page
 def client_route(request: HttpRequest) -> HttpResponse | FileResponse:
     """An Angular route: a public page with a link preview of its own, a private page, or an
     address that does not exist."""
     page = page_preview(settings.FRONTEND_DIST, request.path_info)
     if page is not None:
-        return HttpResponse(page)
+        path = request.path_info.rstrip("/")
+        return HttpResponse(with_text(settings.FRONTEND_DIST, page, path))
     if request.path_info.rstrip("/") in PRIVATE_PAGES:
         return not_indexed(200)
     # Without the list of pages there is no telling which addresses exist.
@@ -102,11 +106,12 @@ def client_route(request: HttpRequest) -> HttpResponse | FileResponse:
     return not_indexed(404)
 
 
+@gzip_page
 def log_entry(request: HttpRequest, slug: str) -> HttpResponse | FileResponse:
     """The page of a logbook entry: index.html with a link preview of its own."""
     page = entry_page(settings.FRONTEND_DIST, slug)
     if page is not None:
-        return HttpResponse(page)
+        return HttpResponse(with_text(settings.FRONTEND_DIST, page, f"/logboek/{slug}"))
     if not (settings.FRONTEND_DIST / "content" / "logboek.json").is_file():
         return spa_index(request)
     return not_indexed(404)
@@ -119,10 +124,15 @@ def sitemap(request: HttpRequest) -> HttpResponse:
     return HttpResponse(xml, content_type="application/xml")
 
 
+@gzip_page
 def home(request: HttpRequest) -> HttpResponse | FileResponse:
-    """The home page: index.html that preloads the large photo."""
+    """The home page: index.html that preloads the large photo, with its text."""
     page = home_page(settings.FRONTEND_DIST)
-    response = spa_index(request) if page is None else HttpResponse(page)
+    response = (
+        spa_index(request)
+        if page is None
+        else HttpResponse(with_text(settings.FRONTEND_DIST, page, "/"))
+    )
     # It changes under the same name, so as short as the other static files.
     response["Cache-Control"] = "max-age=60, public"
     return response
