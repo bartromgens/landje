@@ -1,0 +1,31 @@
+// As wide as the pages it is below.
+nav {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  font: var(--mat-sys-body-large);
+}
+
+p {
+  margin: 0;
+  padding-top: 16px;
+  color: var(--forest);
+  font-weight: 700;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: block;
+  padding: 6px 0;
+  color: var(--flower);
+}

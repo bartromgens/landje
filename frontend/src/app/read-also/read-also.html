@@ -1,0 +1,12 @@
+@if (others().length) {
+  <nav aria-label="Lees ook">
+    <p>Lees ook:</p>
+    <ul>
+      @for (page of others(); track page.path) {
+        <li>
+          <a [routerLink]="page.path">{{ page.label }}</a>
+        </li>
+      }
+    </ul>
+  </nav>
+}

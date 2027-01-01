@@ -1,5 +1,43 @@
 import { expect, test } from '@playwright/test';
 
+test('a link to a heading on another page opens there', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/plan/water');
+  await page.locator('app-doc-page a[href="/plan/beheerplan#44-poelen"]').click();
+  await expect(page).toHaveURL('/plan/beheerplan#44-poelen');
+  const heading = page.getByRole('heading', { name: '4.4 Poelen' });
+  await expect(heading).toBeInViewport();
+  // The heading is far down the page: it is in view because the page scrolled to it.
+  await expect(page.getByRole('heading', { level: 1 })).not.toBeInViewport();
+
+  // Also when the address is opened directly, and from a page that is not a document.
+  await page.reload();
+  await expect(heading).toBeInViewport();
+  await page.goto('/plan/hoogte');
+  await page.getByRole('link', { name: 'kweek ze op in een bed' }).click();
+  await expect(page.getByRole('heading', { name: '6.3 Kweekbed' })).toBeInViewport();
+
+  // Back returns to where the visitor was, and "Lees ook" starts the next page at the top.
+  await page.goBack();
+  await expect(page).toHaveURL('/plan/hoogte');
+  await page.getByRole('navigation', { name: 'Lees ook' }).getByRole('link', { name: 'Bodem' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Bodem' })).toBeInViewport();
+});
+
+test('each background page links to the other three', { tag: '@smoke' }, async ({ page }) => {
+  const pages = [
+    ['/plan/beheerplan', 'Beheerplan'],
+    ['/plan/bodem', 'Bodem'],
+    ['/plan/water', 'Water en poelen'],
+    ['/plan/hoogte', 'Hoogte en planten'],
+  ];
+  for (const [path, name] of pages) {
+    await page.goto(path);
+    const links = page.getByRole('navigation', { name: 'Lees ook' }).getByRole('link');
+    await expect(links).toHaveText(pages.map((other) => other[1]).filter((other) => other !== name));
+  }
+});
+
 for (const width of [360, 390, 768, 1280]) {
   test(`the height profile is readable at ${width} px wide`, async ({ page }, testInfo) => {
     // Tall, because the page scrolls inside <main>: the screenshot then holds the whole part.

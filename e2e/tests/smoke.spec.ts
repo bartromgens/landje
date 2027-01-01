@@ -137,7 +137,8 @@ test('the page on height and plants opens from the plan', { tag: '@smoke' }, asy
   await expect(page.getByRole('img', { name: /^Het grasland op de hoogtekaart/ })).toBeVisible();
   await expect(page.getByRole('img', { name: /^Doorsnede van A naar B/ })).toBeVisible();
   await expect(page.getByRole('img', { name: /^Eén greppel van dichtbij/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Water en poelen' })).toBeVisible();
+  const text = page.locator('app-height-profile');
+  await expect(text.getByRole('link', { name: 'Water en poelen' })).toBeVisible();
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(360);
 
