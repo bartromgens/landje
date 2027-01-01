@@ -57,6 +57,33 @@ describe('App', () => {
     element.remove();
   });
 
+  it('keeps the head of the first page, and sets it for the pages after that', async () => {
+    // Earlier tests share the document.
+    document.head.querySelectorAll('link[rel="canonical"], meta[name="robots"]').forEach((tag) => {
+      tag.remove();
+    });
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: '**', children: [] }]);
+    const canonical = () => document.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    const robots = () => document.querySelector('meta[name="robots"]')?.getAttribute('content');
+
+    // The backend already set the head of the page that the visitor opened.
+    await router.navigateByUrl('/onbekend');
+    expect(canonical()).toBeUndefined();
+
+    await router.navigateByUrl('/plan/water?a=1#poelen');
+    expect(canonical()).toBe('https://landjebeesd.nl/plan/water');
+    await router.navigateByUrl('/status');
+    expect(robots()).toBe('noindex');
+    expect(canonical()).toBeUndefined();
+    await router.navigateByUrl('/fotos');
+    expect(robots()).toBeUndefined();
+    expect(canonical()).toBe('https://landjebeesd.nl/fotos');
+    document.querySelector('link[rel="canonical"]')!.remove();
+  });
+
   it('lists the pages in the menu order', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

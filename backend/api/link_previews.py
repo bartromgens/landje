@@ -1,4 +1,5 @@
-"""Link previews per page and logbook entry. Apps that show them read the HTML and run no
+"""What the HTML says about each address: its link preview, its official address and whether
+search engines may index it. Also the sitemap. Apps and crawlers read these without running
 scripts."""
 
 import json
@@ -72,6 +73,49 @@ def entry_page(dist: Path, slug: str) -> str | None:
     )
 
 
+def not_indexed_page(dist: Path) -> str | None:
+    """index.html for an address that search engines must leave out, or None without the build."""
+    index = dist / "index.html"
+    if not index.is_file():
+        return None
+    # Without a canonical address: that of the home page would be wrong here.
+    page = re.sub(r'\s*<link rel="canonical"[^>]*>', "", index.read_text(encoding="utf-8"))
+    return page.replace("</head>", '<meta name="robots" content="noindex" /></head>', 1)
+
+
+def sitemap_xml(dist: Path) -> str | None:
+    """All public pages and logbook entries, or None without the build and its data."""
+    index = dist / "index.html"
+    previews = dist / "content" / "previews.json"
+    logbook = dist / "content" / "logboek.json"
+    if not (index.is_file() and previews.is_file() and logbook.is_file()):
+        return None
+    base = _site_address(index.read_text(encoding="utf-8"))
+    pages = json.loads(previews.read_text(encoding="utf-8"))["pages"]
+    entries = json.loads(logbook.read_text(encoding="utf-8"))["entries"]
+    # Each address, with the date of the page where one is known.
+    addresses: list[tuple[str, str | None]] = [("/", None)]
+    addresses += [(path, None) for path in pages]
+    addresses += [(f"/logboek/{entry['slug']}", entry["date"]) for entry in entries]
+    urls = "".join(
+        f"<url><loc>{escape(urljoin(base, path))}</loc>"
+        + (f"<lastmod>{escape(day)}</lastmod>" if day else "")
+        + "</url>\n"
+        for path, day in addresses
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}</urlset>\n"
+    )
+
+
+def _site_address(page: str) -> str:
+    """The address of the site, as index.html names it."""
+    site = re.search(r'property="og:url" content="([^"]*)"', page)
+    return site[1] if site else "/"
+
+
 def _with_preview(
     page: str,
     *,
@@ -83,11 +127,14 @@ def _with_preview(
     kind: str = "website",
 ) -> str:
     """index.html for another address. Without a text or image, those of the site stay."""
-    site = re.search(r'property="og:url" content="([^"]*)"', page)
-    base = site[1] if site else "/"
+    base = _site_address(page)
+    address = urljoin(base, path)
     page = re.sub(r"(?<=<title>)[^<]*", lambda _: escape(tab_title), page)
+    page = re.sub(
+        r'(<link rel="canonical" href=")[^"]*', lambda match: match[1] + escape(address), page
+    )
     page = _set_meta(page, "og:type", kind)
-    page = _set_meta(page, "og:url", urljoin(base, path))
+    page = _set_meta(page, "og:url", address)
     page = _set_meta(page, "og:title", title)
     if text:
         page = _set_meta(page, "description", text)

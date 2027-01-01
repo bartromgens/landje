@@ -82,6 +82,10 @@ photo = "IMG_1234.jpg"
 
 `import_photos` makes the images from it, cut from the middle to 1200 x 630, and writes them with `previews.json` to `frontend/public/content/`. It stops when a photo does not exist. Other addresses keep the general preview.
 
+## Search engines
+
+The pages in `content/previews.toml`, the home page and the logbook entries are the public pages. A new page needs an entry there, or it answers with status 404. `/sitemap.xml` is made from the same lists, and each public page names its official address on `https://landjebeesd.nl`. `/login`, `/status` and addresses that do not exist get `noindex`. `/robots.txt` is `frontend/public/robots.txt`.
+
 ## The plan
 
 The text of `/plan` is in `frontend/public/content/plan.md`: a title, `##` sections and paragraphs. A section can have one photo, written as `![description](photo ID)`, with an ID from `photos.json`.

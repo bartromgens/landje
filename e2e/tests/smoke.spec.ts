@@ -288,11 +288,47 @@ test('status page shows a healthy backend', { tag: '@smoke' }, async ({ page }) 
   await expect(health).not.toContainText('error');
 });
 
-test('visitors get no login link, and search engines no index', { tag: '@smoke' }, async ({ page }) => {
+test('visitors get no login link, and search engines may index', { tag: '@smoke' }, async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Het plan' })).toBeVisible();
   await expect(page.locator('a[href*="login"]')).toHaveCount(0);
+});
+
+test('search engines get the official address, and no index where there is no page', { tag: '@smoke' }, async ({ page }) => {
+  const canonical = page.locator('link[rel="canonical"]');
+  const robots = page.locator('meta[name="robots"]');
+  await page.goto('/plan/water?van=app');
+  await expect(canonical).toHaveAttribute('href', 'https://landjebeesd.nl/plan/water');
+  // It follows the visitor to another page.
+  await page.locator('mat-toolbar').getByRole('link', { name: "Foto's" }).click();
+  await expect(canonical).toHaveAttribute('href', 'https://landjebeesd.nl/fotos');
+  await expect(robots).toHaveCount(0);
+
+  const status = await page.goto('/status');
+  expect(status!.status()).toBe(200);
+  await expect(robots).toHaveAttribute('content', 'noindex');
+
+  for (const path of ['/bestaat-niet', '/logboek/2000-01-01']) {
+    const response = await page.goto(path);
+    expect(response!.status()).toBe(404);
+    await expect(page.locator('main h1').first()).toBeVisible();
+    await expect(robots).toHaveAttribute('content', 'noindex');
+    await expect(canonical).toHaveCount(0);
+  }
+});
+
+test('robots.txt and the sitemap are served', { tag: '@smoke' }, async ({ request }) => {
+  const robots = await request.get('/robots.txt');
+  expect(robots.headers()['content-type']).toMatch(/^text\/plain/);
+  expect(await robots.text()).toContain('Sitemap: https://landjebeesd.nl/sitemap.xml');
+
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.headers()['content-type']).toMatch(/^application\/xml/);
+  const xml = await sitemap.text();
+  for (const path of ['/', '/plan', '/logboek', '/fotos']) {
+    expect(xml).toContain(`<loc>https://landjebeesd.nl${path}</loc>`);
+  }
 });
 
 test('the favicons are served as images', { tag: '@smoke' }, async ({ page }) => {

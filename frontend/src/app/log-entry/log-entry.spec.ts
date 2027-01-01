@@ -165,6 +165,18 @@ describe('LogEntry', () => {
     expect(TestBed.inject(Title).getTitle()).toBe('Logboek · Landje Beesd');
   });
 
+  it('keeps an unknown entry out of search engines, and no other', async () => {
+    const robots = () => document.querySelector('meta[name="robots"]')?.getAttribute('content');
+    // Earlier tests share the document.
+    document.querySelector('meta[name="robots"]')?.remove();
+    await open('/logboek/2026-10-30', { entries: [entry] });
+    expect(robots()).toBeUndefined();
+    TestBed.resetTestingModule();
+    await open('/logboek/2020-01-01', { entries: [entry] });
+    expect(robots()).toBe('noindex');
+    document.querySelector('meta[name="robots"]')!.remove();
+  });
+
   it('says so when the logbook cannot be loaded', async () => {
     const element = await open('/logboek/2026-10-30', null);
     expect(element.querySelector('[role="alert"]')).not.toBeNull();
