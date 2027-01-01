@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 import { FadeIn } from '../fade-in';
+import { PlanPills } from '../plan-pills/plan-pills';
 import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
 import { Greppel } from './greppel/greppel';
 import { drawingOf } from './height-profile/drawing';
@@ -13,7 +14,7 @@ import { ProfileFile } from './profile-file';
 import { parsePlan } from './sections';
 
 @Component({
-  imports: [FadeIn, Greppel, LandFromAbove, NgTemplateOutlet, RouterLink],
+  imports: [FadeIn, Greppel, LandFromAbove, NgTemplateOutlet, PlanPills, RouterLink],
   selector: 'app-plan',
   styleUrl: './plan.scss',
   templateUrl: './plan.html',

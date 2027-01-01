@@ -107,6 +107,34 @@ for (const width of [360, 390, 768, 1280]) {
   });
 }
 
+for (const width of [360, 390, 768, 1280]) {
+  test(`the menu and the pills look right at ${width} px wide`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 640 });
+    const pills = page.getByRole('navigation', { name: "Pagina's over het plan" });
+    for (const [path, name] of [
+      ['/plan', 'plan'],
+      ['/plan/water', 'water'],
+    ]) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(pills).toBeVisible({ visible: width >= 768 || path === '/plan' });
+      // From 768 px the pills fit on one line.
+      if (width >= 768) {
+        const tops = await pills.getByRole('link').evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
+        expect(new Set(tops).size).toBe(1);
+      }
+      expect(await page.locator('main').evaluate((main) => main.scrollWidth - main.clientWidth)).toBeLessThanOrEqual(0);
+      await page.screenshot({ path: testInfo.outputPath(`${name}-${width}.png`) });
+    }
+    if (width < 768) {
+      await page.getByRole('button', { name: 'Menu' }).click();
+      await expect(page.getByRole('menu')).toBeInViewport({ ratio: 1 });
+      await page.screenshot({ path: testInfo.outputPath(`menu-${width}.png`), animations: 'disabled' });
+    }
+  });
+}
+
 for (const [width, height] of [
   [1920, 1080],
   [1366, 650],

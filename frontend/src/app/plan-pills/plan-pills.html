@@ -1,0 +1,14 @@
+@if (current(); as current) {
+  <nav class="pills" aria-label="Pagina's over het plan" [class.below]="current !== '/plan'">
+    @for (page of pages; track page.path) {
+      <a
+        class="pill"
+        [class.filled]="page.path === current"
+        [class.overview]="page.path === '/plan'"
+        [attr.aria-current]="page.path === current ? 'page' : null"
+        [routerLink]="page.path"
+        >{{ page.label }}</a
+      >
+    }
+  </nav>
+}

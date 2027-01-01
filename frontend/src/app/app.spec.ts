@@ -71,6 +71,52 @@ describe('App', () => {
     ]);
   });
 
+  /** Opens the menu on an address, and returns its panel. */
+  async function openMenu(url: string): Promise<Element> {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    router.resetConfig([{ path: '**', children: [] }]);
+    await router.navigateByUrl(url);
+    await settle(fixture);
+    (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.menu-button')!.click();
+    await settle(fixture);
+    return document.querySelector('.mat-mdc-menu-panel')!;
+  }
+
+  it('shows the pages below the plan as a group in the menu', async () => {
+    const menu = await openMenu('/');
+    const names = (selector: string) =>
+      Array.from(menu.querySelectorAll(selector), (item) => item.textContent.trim());
+    const below = ['Beheerplan', 'Bodem', 'Water en poelen', 'Hoogte en planten'];
+    expect(names('a[role="menuitem"]')).toEqual([
+      "Foto's",
+      'Logboek',
+      'Het plan',
+      ...below,
+      'Wie woont hier',
+      'Achtergrond',
+    ]);
+    expect(names('a.sub')).toEqual(below);
+    expect(names('[role="group"] a')).toEqual(below);
+    const label = menu.querySelector('[role="group"]')!.getAttribute('aria-labelledby')!;
+    expect(document.getElementById(label)?.textContent.trim()).toBe('Het plan');
+  });
+
+  it.each([
+    ['/plan', 'Het plan'],
+    ['/plan/beheerplan#44-poelen', 'Beheerplan'],
+    ['/plan/bodem', 'Bodem'],
+    ['/plan/water', 'Water en poelen'],
+    ['/plan/hoogte', 'Hoogte en planten'],
+    ['/logboek/2026-10-30', 'Logboek'],
+  ])('marks only one page in the menu on %s', async (url, name) => {
+    const menu = await openMenu(url);
+    for (const marked of ['[aria-current="page"]', '.active']) {
+      const found = Array.from(menu.querySelectorAll(marked), (item) => item.textContent.trim());
+      expect(found).toEqual([name]);
+    }
+  });
+
   it('shows the username when logged in, and logs out', async () => {
     const auth = TestBed.inject(Auth);
     auth.user.set({ id: 1, username: 'bart' });

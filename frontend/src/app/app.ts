@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { afterNextRender, Component, ElementRef, inject, Injector, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
+  IsActiveMatchOptions,
   NavigationEnd,
   NavigationStart,
   Router,
@@ -15,6 +16,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { Auth } from './auth';
 import { Meadow } from './meadow/meadow';
+import { BACKGROUND_PAGES } from './read-also/background-pages';
 import { ReadAlso } from './read-also/read-also';
 import { showHeading } from './show-heading';
 
@@ -39,10 +41,22 @@ export class App {
   protected readonly navigation = [
     { path: '/fotos', label: "Foto's" },
     { path: '/logboek', label: 'Logboek' },
-    { path: '/plan', label: 'Het plan' },
+    { path: '/plan', label: 'Het plan', children: BACKGROUND_PAGES },
     { path: '/bewoners', label: 'Wie woont hier' },
     { path: '/achtergrond', label: 'Achtergrond' },
   ];
+  /** Marks a page only on its own address, not on the pages below it. */
+  protected readonly onlyItself: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  };
+  /** The same, or also on the pages below it. */
+  protected readonly withPagesBelow: IsActiveMatchOptions = {
+    ...this.onlyItself,
+    paths: 'subset',
+  };
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);

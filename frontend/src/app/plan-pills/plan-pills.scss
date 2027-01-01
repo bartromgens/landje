@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+nav {
+  padding-top: 16px;
+  // The same size on every page, whatever the text around it.
+  font: var(--mat-sys-body-medium);
+}
+
+// On a phone the menu and "Lees ook" cover the pages below the plan, and on the plan itself its
+// own pill says nothing new.
+@media (max-width: 767.98px) {
+  .below,
+  .overview {
+    display: none;
+  }
+}

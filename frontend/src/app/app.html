@@ -32,11 +32,28 @@
     @for (item of navigation; track item.path) {
       <a
         mat-menu-item
+        [id]="'menu' + item.path"
         [routerLink]="item.path"
         routerLinkActive="active"
+        [routerLinkActiveOptions]="item.children ? onlyItself : withPagesBelow"
         ariaCurrentWhenActive="page"
         >{{ item.label }}</a
       >
+      @if (item.children) {
+        <!-- A group, so that a screen reader says which item these belong to. -->
+        <div role="group" [attr.aria-labelledby]="'menu' + item.path">
+          @for (child of item.children; track child.path) {
+            <a
+              mat-menu-item
+              class="sub"
+              [routerLink]="child.path"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              >{{ child.label }}</a
+            >
+          }
+        </div>
+      }
     }
   </mat-menu>
 </mat-toolbar>
