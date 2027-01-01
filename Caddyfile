@@ -1,7 +1,7 @@
-landje.romgens.com {
+landjebeesd.nl {
 	reverse_proxy landje:8000
 }
 
-landje.sandbox.romgens.com {
-	redir https://landje.romgens.com{uri} permanent
+www.landjebeesd.nl, landje.romgens.com, landje.sandbox.romgens.com {
+	redir https://landjebeesd.nl{uri} permanent
 }

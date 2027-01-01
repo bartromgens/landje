@@ -2,5 +2,5 @@ review_rounds: 3
 diff_coverage: 80
 frontend: true
 sentry_project: landje
-domain: landje.romgens.com
+domain: landjebeesd.nl
 smoke_user: SMOKE_USER
