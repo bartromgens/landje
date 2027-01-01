@@ -58,6 +58,64 @@ for (const width of [360, 390]) {
   });
 }
 
+/** Opens the middle one of three entries, which are long enough to scroll. */
+async function openEntry(page: Page, width: number) {
+  const long = entries.slice(0, 3).map((entry) => ({
+    ...entry,
+    paragraphs: Array<string>(30).fill('Een regel over wat ik op het land deed.'),
+  }));
+  await page.route('**/content/logboek.json', (route) => route.fulfill({ json: { entries: long } }));
+  await page.setViewportSize({ width, height: 700 });
+  await page.goto(`/logboek/${long[1].slug}`);
+  await expect(page.getByRole('heading', { level: 1, name: 'Bezoek 1' })).toBeVisible();
+}
+
+test('going on to the next entry starts at its top, and back returns', async ({ page }) => {
+  await openEntry(page, 390);
+  const scrollTop = () => page.locator('main').evaluate((element) => element.scrollTop);
+  const block = page.getByRole('navigation', { name: 'Eerder en later' }).locator('.earlier');
+  await block.scrollIntoViewIfNeeded();
+  const before = await scrollTop();
+  expect(before).toBeGreaterThan(100);
+
+  await block.click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Bezoek 2' })).toBeInViewport();
+  await expect(page).toHaveTitle('Bezoek 2 · Landje Beesd');
+  await expect.poll(scrollTop).toBe(0);
+
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1, name: 'Bezoek 1' })).toBeAttached();
+  await expect.poll(scrollTop).toBe(before);
+});
+
+for (const width of [360, 390, 1280]) {
+  test(`the ways to other entries fit at ${width} px`, async ({ page }) => {
+    await openEntry(page, width);
+    const box = async (selector: string) =>
+      (await page.locator(`app-log-entry ${selector}`).boundingBox())!;
+    const pill = await box('.pill');
+    const older = await box('.arrows a >> nth=0');
+    const newer = await box('.arrows a >> nth=1');
+    for (const arrow of [older, newer]) {
+      expect(arrow.width).toBeGreaterThanOrEqual(44);
+      expect(arrow.height).toBeGreaterThanOrEqual(44);
+      // On one line with the pill.
+      expect(arrow.y).toBeLessThan(pill.y + pill.height);
+    }
+    const earlier = await box('.earlier');
+    const later = await box('.later');
+    expect(later.y).toBeCloseTo(earlier.y, 0);
+    expect(later.x).toBeGreaterThan(earlier.x + earlier.width);
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth).toBeLessThanOrEqual(width);
+
+    // At the newest entry the arrow that is left has not moved.
+    await page.locator('app-log-entry .arrows a >> nth=1').click();
+    await expect(page.locator('app-log-entry .arrows a')).toHaveCount(1);
+    expect((await box('.arrows a')).x).toBeCloseTo(older.x, 0);
+  });
+}
+
 for (const width of [360, 1280]) {
   test(`the month lines match the month names at ${width} px`, async ({ page }) => {
     await open(page, width);

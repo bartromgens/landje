@@ -44,25 +44,6 @@ header {
   gap: 8px;
   padding: 16px;
 
-  a {
-    padding: 8px 16px;
-    color: var(--forest);
-    font-weight: 700;
-    text-decoration: none;
-    border: 2px solid var(--forest);
-    border-radius: 999px;
-
-    &.filled {
-      color: #fff;
-      background: var(--forest);
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--mat-sys-primary);
-      outline-offset: 2px;
-    }
-  }
-
   // The toolbar shows these links from here on.
   @media (min-width: 768px) {
     display: none;

@@ -1,14 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { LogbookEntries, longDate } from '../logbook-entries';
+import { Entry, LogbookEntries, longDate } from '../logbook-entries';
 import { PhotoGrid } from '../photo-grid/photo-grid';
 import { Photos } from '../photos';
 import { WorkMap } from '../work-map/work-map';
 
 /** One logbook entry, named by the route parameter `slug`. */
 @Component({
-  imports: [PhotoGrid, RouterLink, WorkMap],
+  imports: [MatIconModule, PhotoGrid, RouterLink, WorkMap],
   selector: 'app-log-entry',
   styleUrl: './log-entry.scss',
   templateUrl: './log-entry.html',
@@ -20,8 +21,26 @@ export class LogEntry {
   protected readonly entry = computed(() =>
     this.entries()?.find((entry) => entry.slug === this.params().get('slug')),
   );
+  /** Where the entry is in the logbook, which is newest first; -1 without an entry. */
+  private readonly index = computed(() => {
+    const entry = this.entry();
+    return entry ? this.entries()!.indexOf(entry) : -1;
+  });
+  /** The next older entry. */
+  protected readonly earlier = computed(() =>
+    this.index() < 0 ? undefined : this.entries()![this.index() + 1],
+  );
+  /** The next newer entry. */
+  protected readonly later = computed(() =>
+    this.index() < 0 ? undefined : this.entries()![this.index() - 1],
+  );
   protected readonly entryPhotos = computed(() =>
     (this.entry()?.photos ?? []).flatMap((id) => this.photos.find(id) ?? []),
   );
   protected readonly longDate = longDate;
+
+  /** What a screen reader says for an arrow. */
+  protected label(direction: string, entry: Entry): string {
+    return `${direction}: ${longDate(entry.date)}, ${entry.title}`;
+  }
 }

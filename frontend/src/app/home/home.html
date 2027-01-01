@@ -21,7 +21,7 @@
 
 <nav class="pills" aria-label="Meer op de site">
   @for (pill of pills; track pill.path; let first = $first) {
-    <a [routerLink]="pill.path" [class.filled]="first">{{ pill.label }}</a>
+    <a class="pill" [routerLink]="pill.path" [class.filled]="first">{{ pill.label }}</a>
   }
 </nav>
 

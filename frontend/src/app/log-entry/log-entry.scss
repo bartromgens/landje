@@ -14,7 +14,6 @@ time {
 }
 
 h1 {
-  padding-top: 32px;
   font: var(--mat-sys-headline-large);
   overflow-wrap: anywhere;
 }
@@ -33,6 +32,77 @@ app-photo-grid {
   padding-top: 16px;
 }
 
-a {
-  color: var(--flower);
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 16px 0;
+}
+
+// Two places of 44 px, also when one of them is empty.
+.arrows {
+  display: grid;
+  grid-template-columns: repeat(2, 44px);
+  gap: 8px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  color: var(--forest);
+  border: 2px solid var(--forest);
+  border-radius: 50%;
+}
+
+.neighbours {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 32px 16px 0;
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    background: #fff;
+    border: 1px solid var(--mat-sys-outline-variant);
+    border-radius: var(--corner);
+  }
+
+  // Each block stays on its own side, also when it is the only one.
+  .earlier {
+    grid-column: 1;
+  }
+
+  .later {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  time {
+    padding: 0;
+  }
+
+  .direction {
+    color: var(--forest);
+    font-weight: 700;
+  }
+
+  .title {
+    font: var(--mat-sys-title-medium);
+  }
+}
+
+.arrow:focus-visible,
+.neighbours a:focus-visible {
+  outline: 3px solid var(--mat-sys-primary);
+  outline-offset: 2px;
 }
