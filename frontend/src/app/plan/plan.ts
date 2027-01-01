@@ -5,11 +5,12 @@ import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 import { FadeIn } from '../fade-in';
 import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
+import { HeightProfile } from './height-profile/height-profile';
 import { LandFromAbove } from './land-from-above/land-from-above';
 import { parsePlan } from './sections';
 
 @Component({
-  imports: [FadeIn, LandFromAbove, RouterLink],
+  imports: [FadeIn, HeightProfile, LandFromAbove, RouterLink],
   selector: 'app-plan',
   styleUrl: './plan.scss',
   templateUrl: './plan.html',

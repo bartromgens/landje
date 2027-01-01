@@ -1,17 +1,6 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of } from 'rxjs';
-
-/** What `manage.py fetch_relief` wrote next to the pictures. */
-interface Overview {
-  width: number;
-  height: number;
-  legend: { height: number; colour: string }[];
-  treeColour: string;
-}
-
-const FOLDER = '/content/boven';
+import { OVERVIEW_FOLDER, OverviewFile } from '../overview';
 
 /** The land from above: the aerial photo and the height map in the same crop, with a slider to wipe from one to the other. */
 @Component({
@@ -20,14 +9,8 @@ const FOLDER = '/content/boven';
   templateUrl: './land-from-above.html',
 })
 export class LandFromAbove {
-  // A static file, not part of the API, so it does not go through the generated client.
-  protected readonly overview = toSignal(
-    inject(HttpClient)
-      .get<Overview>(`${FOLDER}/boven.json`)
-      .pipe(catchError(() => of(null))),
-    { initialValue: null },
-  );
-  protected readonly folder = FOLDER;
+  protected readonly overview = toSignal(inject(OverviewFile).overview, { initialValue: null });
+  protected readonly folder = OVERVIEW_FOLDER;
   /** How much of the aerial photo shows on the left, from 0 to 100 percent. */
   protected readonly position = signal(50);
   protected readonly trees = signal(false);

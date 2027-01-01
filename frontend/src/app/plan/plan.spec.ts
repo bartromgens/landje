@@ -25,7 +25,8 @@ describe('Plan', () => {
       .flush({ photos: [testPhoto('a')], home: { overview: null, highlights: [] } });
     await settle(fixture);
     expect(element.querySelector('h1')?.textContent).toBe('Het plan');
-    const sections = element.querySelectorAll('section');
+    // Only the sections of plan.md, not those of the components between them.
+    const sections = element.querySelectorAll(':scope > section');
     expect(Array.from(sections, (s) => s.textContent.trim())).toEqual([
       'PoelenTekst.',
       'HopenMeer.',
@@ -54,17 +55,25 @@ describe('Plan', () => {
     expect(await headings('# Het plan\n\n## Doel\n\n## Maaien\n\n## Poelen')).toEqual([
       'Doel',
       'Het land van boven',
+      'Een paar decimeter maakt het verschil',
       'Maaien',
       'Poelen',
     ]);
   });
 
   it('shows the land from above after the only section', async () => {
-    expect(await headings('# Het plan\n\n## Doel')).toEqual(['Doel', 'Het land van boven']);
+    expect(await headings('# Het plan\n\n## Doel')).toEqual([
+      'Doel',
+      'Het land van boven',
+      'Een paar decimeter maakt het verschil',
+    ]);
   });
 
   it('shows the land from above when there are no sections', async () => {
-    expect(await headings('# Het plan')).toEqual(['Het land van boven']);
+    expect(await headings('# Het plan')).toEqual([
+      'Het land van boven',
+      'Een paar decimeter maakt het verschil',
+    ]);
   });
 
   it('says so when the text cannot be loaded', async () => {
