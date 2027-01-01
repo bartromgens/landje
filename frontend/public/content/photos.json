@@ -89,6 +89,37 @@
       ]
     },
     {
+      "id": "8e854445b597f562",
+      "caption": "Een Europese hoornaar van dichtbij",
+      "alt": "Grote wesp met een geel gezicht, een roodbruin borststuk en een geel met zwart gestreept achterlijf, tussen groene bladeren",
+      "date": "2021-09-26",
+      "location": null,
+      "in_album": true,
+      "color": "#8a8d35",
+      "images": [
+        {
+          "file": "8e854445b597f562-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "8e854445b597f562-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "8e854445b597f562-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "8e854445b597f562-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "d8854c39263f5e11",
       "caption": "Grote wederik tussen het riet",
       "alt": "Close-up van een plant met trossen gele, stervormige bloemen en donkergroen blad",
@@ -182,6 +213,37 @@
         },
         {
           "file": "a22bfd5c3a43353b-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "dc7cd26e6d9e39be",
+      "caption": "Een gewone wesp op de berenklauw",
+      "alt": "Geel met zwart gestreepte wesp op kleine witte bloemen, met een tweede insect ernaast",
+      "date": "2022-07-22",
+      "location": null,
+      "in_album": true,
+      "color": "#858868",
+      "images": [
+        {
+          "file": "dc7cd26e6d9e39be-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "dc7cd26e6d9e39be-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "dc7cd26e6d9e39be-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "dc7cd26e6d9e39be-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -348,6 +410,37 @@
           "file": "b598ad1b759aa1dc-1920.webp",
           "width": 1920,
           "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "18bf9e7ad1e75f85",
+      "caption": "Een tuinhommel op een distel",
+      "alt": "Zwarte hommel met gele banden en een wit achterste op een paarse bloem",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": true,
+      "color": "#7f6272",
+      "images": [
+        {
+          "file": "18bf9e7ad1e75f85-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "18bf9e7ad1e75f85-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "18bf9e7ad1e75f85-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "18bf9e7ad1e75f85-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
@@ -615,6 +708,68 @@
       ]
     },
     {
+      "id": "cde28cde0ce2687a",
+      "caption": "Een boomhommel op knoopkruid",
+      "alt": "Hommel met een roestbruin borststuk, een zwart achterlijf en een witte punt op een paarse bloem",
+      "date": "2025-07-04",
+      "location": null,
+      "in_album": true,
+      "color": "#6b5153",
+      "images": [
+        {
+          "file": "cde28cde0ce2687a-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "cde28cde0ce2687a-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "cde28cde0ce2687a-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "cde28cde0ce2687a-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "f414702f723f1e9b",
+      "caption": "Een verbleekte steenhommel met versleten vleugels",
+      "alt": "Zwarte hommel met een lichtoranje achterste en rafelige vleugels op een paarse bloem",
+      "date": "2025-07-04",
+      "location": null,
+      "in_album": true,
+      "color": "#85796e",
+      "images": [
+        {
+          "file": "f414702f723f1e9b-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "f414702f723f1e9b-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "f414702f723f1e9b-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "f414702f723f1e9b-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "1a4266a10a9b5baf",
       "caption": "Twee hommels op een kaardenbol",
       "alt": "Stekelige bloembol met een ring van paarse bloemetjes, met aan elke kant een hommel",
@@ -741,6 +896,37 @@
           "file": "5e7c4c188feb7908-1440.webp",
           "width": 1440,
           "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "c2a9cf178984e1d8",
+      "caption": "Een akkerhommel op een distel",
+      "alt": "Hommel met een oranjebruin borststuk en een donker achterlijf op een paarse bloem",
+      "date": "2025-08-29",
+      "location": null,
+      "in_album": true,
+      "color": "#8b6887",
+      "images": [
+        {
+          "file": "c2a9cf178984e1d8-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "c2a9cf178984e1d8-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "c2a9cf178984e1d8-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "c2a9cf178984e1d8-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
