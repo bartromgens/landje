@@ -22,4 +22,23 @@ describe('PhotoGrid', () => {
       expect.objectContaining({ data: { photos, index: 1 } }),
     );
   });
+
+  it('shows squares, or whole photos with their space reserved', async () => {
+    TestBed.configureTestingModule({ imports: [PhotoGrid], providers: testProviders });
+    const fixture = TestBed.createComponent(PhotoGrid);
+    fixture.componentRef.setInput('photos', [testPhoto('a')]);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+    const image = element.querySelector('img')!;
+    expect(element.classList).not.toContain('whole');
+    expect(image.getAttribute('sizes')).toContain('260px');
+
+    fixture.componentRef.setInput('whole', true);
+    await fixture.whenStable();
+    expect(element.classList).toContain('whole');
+    expect(image.getAttribute('sizes')).toContain('calc(100vw - 32px)');
+    expect(image.getAttribute('width')).toBe('960');
+    expect(image.getAttribute('height')).toBe('720');
+    expect(image.getAttribute('loading')).toBe('lazy');
+  });
 });

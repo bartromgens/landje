@@ -1,8 +1,17 @@
+// As wide as two large photos of 1000 px together, with the margins around them.
 :host {
   display: block;
-  max-width: 720px;
+  max-width: 1032px;
   margin: 0 auto;
   padding-bottom: 32px;
+}
+
+// Everything but the photos keeps the width of the text.
+:host > :not(article),
+article > :not(app-photo-grid) {
+  box-sizing: border-box;
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 h1,

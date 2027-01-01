@@ -1,10 +1,12 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { MatDialog } from '@angular/material/dialog';
 import { Title } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../app.routes';
+import { PhotoViewer, ViewerData } from '../photo-viewer/photo-viewer';
 import { testPhoto } from '../testing';
 
 const entry = {
@@ -50,6 +52,18 @@ describe('LogEntry', () => {
     const alts = Array.from(element.querySelectorAll('img'), (img) => img.getAttribute('alt'));
     expect(alts).toEqual(['Bijschrift b', 'Bijschrift a']);
     expect(element.querySelector('a[href="/logboek"]')).not.toBeNull();
+  });
+
+  it('shows whole photos, and opens the one that is tapped', async () => {
+    const element = await open('/logboek/2026-10-30', { entries: [entry] });
+    const dialog = vi.spyOn(TestBed.inject(MatDialog), 'open').mockReturnValue(null!);
+    expect(element.querySelector('app-photo-grid')!.classList).toContain('whole');
+
+    element.querySelectorAll<HTMLButtonElement>('app-photo-grid button')[1].click();
+    const { photos, index } = dialog.mock.calls[0][1]?.data as ViewerData;
+    expect(dialog.mock.calls[0][0]).toBe(PhotoViewer);
+    expect(photos.map((photo) => photo.id)).toEqual(['b', 'a']);
+    expect(index).toBe(1);
   });
 
   it('shows a photo that is not in the album', async () => {
