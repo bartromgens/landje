@@ -250,6 +250,37 @@
       ]
     },
     {
+      "id": "d1be05b593e8ad6e",
+      "caption": "Een bosbijvlieg op de berenklauw",
+      "alt": "Zweefvlieg met oranje vlekken en lichte strepen op een zwart achterlijf, op kleine witte bloemen",
+      "date": "2022-07-22",
+      "location": null,
+      "in_album": true,
+      "color": "#7c8155",
+      "images": [
+        {
+          "file": "d1be05b593e8ad6e-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "d1be05b593e8ad6e-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "d1be05b593e8ad6e-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "d1be05b593e8ad6e-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "a00703e01ac1a890",
       "caption": "Een smaragdlibel in de zon",
       "alt": "Glanzend groene en bronskleurige libel met groene ogen, op een groot groen blad",
@@ -307,6 +338,94 @@
         {
           "file": "d151a45f65a866c7-1000.webp",
           "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "2bc621d9c9f7397e",
+      "caption": "Een grote langlijf op een gele bloem",
+      "alt": "Slanke, geel met zwart gestreepte zweefvlieg met gespreide vleugels op een gele bloem",
+      "date": "2023-08-18",
+      "location": null,
+      "in_album": true,
+      "color": "#918d27",
+      "images": [
+        {
+          "file": "2bc621d9c9f7397e-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "2bc621d9c9f7397e-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "2bc621d9c9f7397e-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "2bc621d9c9f7397e-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "e90d4abbd9dd0b2e",
+      "caption": "Een gewone goudoogdaas op bezoek",
+      "alt": "Daas met felgroene ogen en zwart gevlekte vleugels op iemands huid",
+      "date": "2023-08-18",
+      "location": null,
+      "in_album": true,
+      "color": "#a06346",
+      "images": [
+        {
+          "file": "e90d4abbd9dd0b2e-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "e90d4abbd9dd0b2e-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "e90d4abbd9dd0b2e-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "e90d4abbd9dd0b2e-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "73f31f9553f420cf",
+      "caption": "Een grote dansvlieg op een boterbloem",
+      "alt": "Donkere, slanke vlieg met lange poten op een gele bloem",
+      "date": "2024-05-04",
+      "location": null,
+      "in_album": false,
+      "color": "#7a8e16",
+      "images": [
+        {
+          "file": "73f31f9553f420cf-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "73f31f9553f420cf-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "73f31f9553f420cf-750.webp",
+          "width": 750,
           "height": 1000
         }
       ]
@@ -445,6 +564,68 @@
       ]
     },
     {
+      "id": "5b4e165754e4a3e3",
+      "caption": "Een vederdistelgalboorvlieg op een distel",
+      "alt": "Kleine vlieg met groene ogen, een geel vlekje op de rug en zwart gestreepte vleugels, op een stekelige plant",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": false,
+      "color": "#759650",
+      "images": [
+        {
+          "file": "5b4e165754e4a3e3-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "5b4e165754e4a3e3-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "5b4e165754e4a3e3-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "5b4e165754e4a3e3-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "0378589ff6b90386",
+      "caption": "Een akkerdisteldansvlieg op een distel",
+      "alt": "Slanke vlieg met een gestreept borststuk en lange, doorzichtige vleugels op een paarse bloem",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": false,
+      "color": "#9b538e",
+      "images": [
+        {
+          "file": "0378589ff6b90386-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "0378589ff6b90386-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "0378589ff6b90386-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "0378589ff6b90386-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "6f16453f863518d1",
       "caption": "Bloemen in het hoge gras: speerdistel, echte berenklauw, reukeloze kamille, jakobskruiskruid en late guldenroede",
       "alt": "Ruig grasland met paarse, gele en witte bloemen onder een bewolkte lucht, met bomen en een huis op de achtergrond",
@@ -540,6 +721,68 @@
           "file": "41728a70333138f0-1920.webp",
           "width": 1920,
           "height": 1440
+        }
+      ]
+    },
+    {
+      "id": "882de2a31254263d",
+      "caption": "Een citroenpendelvlieg op de berenklauw",
+      "alt": "Zweefvlieg met zwarte en gele strepen op het borststuk en gele vlekken op het achterlijf, op kleine witte bloemen",
+      "date": "2024-07-13",
+      "location": null,
+      "in_album": true,
+      "color": "#939e7d",
+      "images": [
+        {
+          "file": "882de2a31254263d-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "882de2a31254263d-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "882de2a31254263d-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "882de2a31254263d-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "edc6c57ff1ca6751",
+      "caption": "Een strontvlieg op de berenklauw",
+      "alt": "Oranjebruine, behaarde vlieg op kleine witte bloemen",
+      "date": "2024-07-13",
+      "location": null,
+      "in_album": false,
+      "color": "#989b7a",
+      "images": [
+        {
+          "file": "edc6c57ff1ca6751-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "edc6c57ff1ca6751-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "edc6c57ff1ca6751-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "edc6c57ff1ca6751-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
@@ -682,7 +925,7 @@
       "alt": "Zwarte vlinder met witte banden op witte bloemen, met een oranje kever naast de vleugel",
       "date": "2025-07-04",
       "location": null,
-      "in_album": true,
+      "in_album": false,
       "color": "#777b67",
       "images": [
         {
@@ -840,7 +1083,7 @@
       "alt": "Roodbruine vlinder met vier grote, blauwe oogvlekken, op kale grond met steentjes",
       "date": "2025-07-18",
       "location": null,
-      "in_album": true,
+      "in_album": false,
       "color": "#857a72",
       "images": [
         {
@@ -958,6 +1201,37 @@
           "file": "8e358078a12856c2-1440.webp",
           "width": 1440,
           "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "adc800b6f4dd4b5c",
+      "caption": "Een gazonlangpootmug",
+      "alt": "Grijsbruine mug met heel lange poten op een groene stengel",
+      "date": "2025-09-26",
+      "location": null,
+      "in_album": false,
+      "color": "#75624a",
+      "images": [
+        {
+          "file": "adc800b6f4dd4b5c-480.webp",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "file": "adc800b6f4dd4b5c-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "adc800b6f4dd4b5c-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "file": "adc800b6f4dd4b5c-1000.webp",
+          "width": 1000,
+          "height": 750
         }
       ]
     },
@@ -1241,6 +1515,32 @@
       ]
     },
     {
+      "id": "1b32a1850dfd561c",
+      "caption": "Een lentelangpoot in het gras",
+      "alt": "Bruine mug met heel lange poten en geaderde vleugels, tussen het gras",
+      "date": "2026-04-24",
+      "location": null,
+      "in_album": false,
+      "color": "#61693b",
+      "images": [
+        {
+          "file": "1b32a1850dfd561c-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "1b32a1850dfd561c-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "1b32a1850dfd561c-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "3f39cd1c2e9af21a",
       "caption": "Nachtelijk bezoek van een bosuil (?) voor de wildcamera",
       "alt": "Zwart-witfoto in het donker: de bewogen vleugels van een vogel vlak voor de camera, boven het gras",
@@ -1498,6 +1798,63 @@
       ]
     },
     {
+      "id": "9051d7cf156e646e",
+      "caption": "Een oranje maanmug onder een blad",
+      "alt": "Oranje mug met heel lange poten, die onder een groen blad hangt",
+      "date": "2026-05-08",
+      "location": null,
+      "in_album": true,
+      "color": "#5a7e3c",
+      "images": [
+        {
+          "file": "9051d7cf156e646e-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "9051d7cf156e646e-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "9051d7cf156e646e-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "688772c485608466",
+      "caption": "Een gewone pendelvlieg op een dor blad",
+      "alt": "Zwarte zweefvlieg met gele strepen op het borststuk en gele vlekken op het achterlijf, op een dor blad",
+      "date": "2026-05-08",
+      "location": null,
+      "in_album": false,
+      "color": "#998c7f",
+      "images": [
+        {
+          "file": "688772c485608466-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "688772c485608466-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "688772c485608466-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "688772c485608466-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "421a262865bacfb6",
       "caption": "Een kikker tussen het gras",
       "alt": "Bruine kikker met een donkere vlek achter het oog, half verscholen achter brede groene grassprieten",
@@ -1625,6 +1982,37 @@
       ]
     },
     {
+      "id": "89774590ae8c9c9e",
+      "caption": "Een grote fopwesp",
+      "alt": "Zwart met gele zweefvlieg die op een wesp lijkt, op een grasblad",
+      "date": "2026-05-16",
+      "location": null,
+      "in_album": true,
+      "color": "#727a3a",
+      "images": [
+        {
+          "file": "89774590ae8c9c9e-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "89774590ae8c9c9e-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "89774590ae8c9c9e-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "89774590ae8c9c9e-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "1b9f2982b5d8fa8f",
       "caption": "Een kikker in de tweede poel",
       "alt": "Bruine kikker met zwarte vlekken en een felgroene streep over de rug, in troebel water met stukjes stro",
@@ -1683,6 +2071,37 @@
           "file": "634d935587fedda7-1440.webp",
           "width": 1440,
           "height": 1920
+        }
+      ]
+    },
+    {
+      "id": "51d1e6b5502e0fe8",
+      "caption": "Een kegelbijvlieg in de zon",
+      "alt": "Bruine zweefvlieg met een spits, glanzend zwart achterlijf op een groen blad",
+      "date": "2026-05-22",
+      "location": null,
+      "in_album": false,
+      "color": "#6e8145",
+      "images": [
+        {
+          "file": "51d1e6b5502e0fe8-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "51d1e6b5502e0fe8-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "51d1e6b5502e0fe8-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "51d1e6b5502e0fe8-1000.webp",
+          "width": 1000,
+          "height": 1000
         }
       ]
     },
@@ -2183,7 +2602,7 @@
     },
     {
       "id": "32ecbbbeda5bfa0c",
-      "caption": "Een zweefvlieg op jakobskruiskruid",
+      "caption": "Een kleine bijvlieg op jakobskruiskruid",
       "alt": "Zweefvlieg met grote donkere ogen en een oranjebruin met zwart achterlijf op een gele bloem",
       "date": "2026-07-31",
       "location": null,
@@ -2311,7 +2730,7 @@
       "alt": "Donkere, grijsblauwe libel met groene ogen, goed verstopt tussen droog gras",
       "date": "2026-07-31",
       "location": null,
-      "in_album": true,
+      "in_album": false,
       "color": "#8f7a61",
       "images": [
         {
@@ -2331,6 +2750,37 @@
         },
         {
           "file": "9a2a92f5788c35fb-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "6ac559d7a2ac0e56",
+      "caption": "Een blinde bij op jakobskruiskruid",
+      "alt": "Bruine zweefvlieg die op een honingbij lijkt, op gele bloemen",
+      "date": "2026-07-31",
+      "location": null,
+      "in_album": true,
+      "color": "#87762e",
+      "images": [
+        {
+          "file": "6ac559d7a2ac0e56-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "6ac559d7a2ac0e56-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "6ac559d7a2ac0e56-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "6ac559d7a2ac0e56-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -2461,6 +2911,37 @@
         },
         {
           "file": "202d4b899b54b3fc-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "8094e87c39107bbe",
+      "caption": "Een grote langlijf op een waterweegbree",
+      "alt": "Slanke zweefvlieg met een geel met bruin gestreept achterlijf bij een klein, lichtroze bloemetje",
+      "date": "2026-08-08",
+      "location": null,
+      "in_album": true,
+      "color": "#847f73",
+      "images": [
+        {
+          "file": "8094e87c39107bbe-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "8094e87c39107bbe-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "8094e87c39107bbe-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "8094e87c39107bbe-1000.webp",
           "width": 1000,
           "height": 1000
         }
