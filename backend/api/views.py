@@ -9,7 +9,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from api.link_previews import entry_page
+from api.link_previews import entry_page, page_preview
 from api.preload import home_page
 from api.serializers import (
     ClientConfigSerializer,
@@ -75,6 +75,12 @@ def spa_index(request: HttpRequest) -> FileResponse:
     if not index.is_file():
         raise Http404("Frontend build not found.")
     return FileResponse(index.open("rb"), content_type="text/html")
+
+
+def client_route(request: HttpRequest) -> HttpResponse | FileResponse:
+    """An Angular route: index.html, with a link preview of its own for some pages."""
+    page = page_preview(settings.FRONTEND_DIST, request.path_info)
+    return spa_index(request) if page is None else HttpResponse(page)
 
 
 def log_entry(request: HttpRequest, slug: str) -> HttpResponse | FileResponse:

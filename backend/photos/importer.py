@@ -35,6 +35,8 @@ PHOTO_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 SETTINGS: dict[str, type] = {"caption": str, "alt": str, "show_on_map": bool, "in_album": bool}
 WEB_IMAGE_NAME = re.compile(r"[0-9a-f]{16}-\d+\.webp")
 LOCATION_DECIMALS = 5  # about a metre
+PREVIEW_SETTINGS = {"title", "text", "photo"}
+PAGE_PATH = re.compile(r"(/[a-z0-9-]+)+")
 
 
 class ImportFailed(Exception):
@@ -121,6 +123,7 @@ def import_photos(
     photos = [entry for _, entry in entries]
     ids = {name: photo_id for photo_id, name in names.items()}
     home = _read_home(source / "home.toml", ids, report)
+    pages = _read_previews(source / "previews.toml", ids)
     logbook: list[dict[str, Any]] = [
         {
             "slug": visit.slug,
@@ -145,6 +148,7 @@ def import_photos(
     }
     report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
     _write_logbook(output, logbook, entry_previews)
+    write_page_previews(output, pages, largest)
     _write_tracks(source / "tracks", tracks)
     _write_json(output / "werk.json", _read_heatmaps(source / "tracks", parcel))
     return report
@@ -227,6 +231,49 @@ def _read_home(path: Path, ids: dict[str, str], report: Report) -> dict[str, Any
         "overview": ids[overview] if overview is not None else None,
         "highlights": [ids[name] for name in highlights],
     }
+
+
+def _read_previews(path: Path, ids: dict[str, str]) -> dict[str, dict[str, str]]:
+    """The link preview of each page by its address, with the photo as an ID."""
+    if not path.is_file():
+        return {}
+    try:
+        pages = tomllib.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ImportFailed(f"{path.name}: {error}") from error
+    for page, values in pages.items():
+        if not PAGE_PATH.fullmatch(page) or not isinstance(values, dict):
+            raise ImportFailed(f'{path.name}: write the address of a page, such as ["/plan"]')
+        if values.keys() != PREVIEW_SETTINGS or not all(
+            isinstance(value, str) and value for value in values.values()
+        ):
+            raise ImportFailed(f"{path.name}: {page} needs a title, text and photo, and no more")
+        if values["photo"] not in ids:
+            raise ImportFailed(f'{path.name}: there is no photo named "{values["photo"]}"')
+    return {page: {**values, "photo": ids[values["photo"]]} for page, values in pages.items()}
+
+
+def write_page_previews(
+    output: Path, pages: dict[str, dict[str, str]], largest: dict[str, WebImage]
+) -> None:
+    """The preview images of the pages, and the data that api/link_previews.py reads."""
+    folder = output / "previews"
+    folder.mkdir(parents=True, exist_ok=True)
+    data: dict[str, dict[str, str]] = {}
+    names = set()
+    for page, values in pages.items():
+        name = f"{page[1:].replace('/', '-')}.jpg"
+        names.add(name)
+        (folder / name).write_bytes(preview_image(largest[values["photo"]]))
+        data[page] = {
+            "title": values["title"],
+            "text": values["text"],
+            "image": f"/content/previews/{name}",
+        }
+    for file in folder.glob("*.jpg"):
+        if file.name not in names:
+            file.unlink()
+    _write_json(output / "previews.json", {"pages": data})
 
 
 def _read_logbook(folder: Path, names: set[str]) -> list[LogEntry]:

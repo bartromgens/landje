@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.urls import include, path, re_path
 
-from api.views import home, log_entry, spa_index
+from api.views import client_route, home, log_entry
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -9,5 +9,5 @@ urlpatterns = [
     path("", home),
     re_path(r"^logboek/(?P<slug>[a-z0-9-]+)/?$", log_entry),
     # Everything else is an Angular route.
-    re_path(r"^(?!api/|admin/|static/).*$", spa_index),
+    re_path(r"^(?!api/|admin/|static/).*$", client_route),
 ]
