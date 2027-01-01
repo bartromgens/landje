@@ -272,8 +272,7 @@ alt = "Kleine bruine vlinder met zwarte stippen en oranje vlekken op de dichte v
 
 ["20260731_heidelibel.jpg"]
 id = "e910257ca9e21d66"
-# Soort? A darter; which one is not clear from the photo.
-caption = "Een rode heidelibel in het gras"
+caption = "Een steenrode heidelibel in het gras"
 alt = "Libel met een rood achterlijf en doorzichtige vleugels op een uitgebloeide plant, tussen brede groene grassprieten"
 
 ["20260731_zweefvlieg.jpg"]
@@ -459,3 +458,50 @@ alt = "Witte vlinder met een zwarte stip en een lichtgele achtervleugel op een p
 id = "890bfe153a6827c8"
 caption = "Een distelvlinder in het maaisel"
 alt = "Vlinder met dichte, bruin met wit gemarmerde vleugels en vier oogvlekken, tussen droog gras"
+
+["20210919_154200_houtpantserjuffer.jpg"]
+id = "fa2d43fd52647970"
+caption = "Een houtpantserjuffer op een blad"
+alt = "Slanke, metaalgroene juffer met doorzichtige vleugels en lichte vlekjes aan de vleugelpunten, op een lang blad"
+
+["20210919_154200_houtpantserjuffer_dichtbij.jpg"]
+id = "bed5102ed2926862"
+caption = "Een houtpantserjuffer van dichtbij"
+alt = "Slanke, metaalgroene juffer met half gespreide, doorzichtige vleugels tussen groene bladeren"
+in_album = false
+
+["20210926_132300_steenrode_heidelibel.jpg"]
+id = "aa89ad69cf86790f"
+caption = "Een steenrode heidelibel met rafelige vleugels"
+alt = "Libel met een rood achterlijf, bruine ogen en rafelige, doorzichtige vleugels op een verdord blad"
+
+["20230513_132500_smaragdlibel.jpg"]
+id = "a00703e01ac1a890"
+caption = "Een smaragdlibel in de zon"
+alt = "Glanzend groene en bronskleurige libel met groene ogen, op een groot groen blad"
+
+["20230617_163700_variabele_waterjuffer.jpg"]
+id = "d151a45f65a866c7"
+caption = "Een variabele waterjuffer tussen de distels"
+alt = "Dunne, helderblauwe juffer met zwarte tekening aan een grasspriet, tussen stekelige bladeren"
+
+["20260424_151600_glassnijder.jpg"]
+id = "ccba54fa9e1c9d3a"
+caption = "Een glassnijder van dichtbij"
+alt = "Zwarte libel met groene en blauwe vlekken, blauwe ogen en doorzichtige vleugels, op een droge stengel"
+in_album = false
+
+["20260731_103100_lantaarntje.jpg"]
+id = "6730e0a0c53a3e77"
+caption = "Een lantaarntje op een droge stengel"
+alt = "Dunne, donkere juffer met een blauw borststuk en een felblauw vlekje bijna aan het eind van het achterlijf"
+
+["20260731_111400_gewone_oeverlibel.jpg"]
+id = "9a2a92f5788c35fb"
+caption = "Een gewone oeverlibel in het maaisel"
+alt = "Donkere, grijsblauwe libel met groene ogen, goed verstopt tussen droog gras"
+
+["20260925_160700_bruine_winterjuffer.jpg"]
+id = "404b5c50cb750e66"
+caption = "Een bruine winterjuffer aan een dorre plant"
+alt = "Dunne, lichtbruine juffer met dichte vleugels, aan een verdroogde stengel"
