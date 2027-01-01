@@ -1,3 +1,5 @@
+import { markdownBlocks } from '../markdown-blocks';
+
 export interface Section {
   title: string;
   /** ID of a photo in photos.json. */
@@ -16,17 +18,15 @@ export interface PlanText {
  */
 export function parsePlan(markdown: string): PlanText {
   const plan: PlanText = { title: '', sections: [] };
-  for (const block of markdown.split(/\n\s*\n|(?<=^#.*)\n/m)) {
-    const text = block.trim().replace(/\s*\n\s*/g, ' ');
+  for (const { text, heading, photo } of markdownBlocks(markdown)) {
     const section = plan.sections.at(-1);
-    const photo = /^!\[.*\]\((.+)\)$/.exec(text);
-    if (text.startsWith('## ')) {
-      plan.sections.push({ title: text.slice(3), photo: null, paragraphs: [] });
-    } else if (text.startsWith('# ')) {
-      plan.title = text.slice(2);
+    if (heading?.depth === 2) {
+      plan.sections.push({ title: heading.title, photo: null, paragraphs: [] });
+    } else if (heading?.depth === 1) {
+      plan.title = heading.title;
     } else if (photo && section) {
-      section.photo = photo[1];
-    } else if (text) {
+      section.photo = photo.id;
+    } else {
       section?.paragraphs.push(text);
     }
   }
