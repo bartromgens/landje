@@ -55,6 +55,14 @@ def test_every_photo_in_the_plan_exists() -> None:
     assert {photo["id"] for photo in json.loads(PHOTOS_JSON.read_text())["photos"]} >= set(used)
 
 
+def test_every_photo_of_the_residents_exists() -> None:
+    residents = PHOTOS_JSON.with_name("bewoners.md")
+    if not residents.is_file():  # The page works without it.
+        return
+    used = re.findall(r"!\[.*\]\((.+)\)", residents.read_text())
+    assert {photo["id"] for photo in json.loads(PHOTOS_JSON.read_text())["photos"]} >= set(used)
+
+
 def test_the_committed_logbook_matches_its_source() -> None:
     entries = json.loads(PHOTOS_JSON.with_name("logboek.json").read_text())["entries"]
     source = read_logbook(PHOTOS_JSON.parents[3] / "content/logboek")

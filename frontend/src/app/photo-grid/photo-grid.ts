@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { FadeIn } from '../fade-in';
-import { PhotoViewer, ViewerData } from '../photo-viewer/photo-viewer';
+import { openViewer } from '../photo-viewer/photo-viewer';
 import { largestImage, Photo, photoAlt, photoSrcset, photoUrl } from '../photos';
 
 /**
@@ -38,14 +38,6 @@ export class PhotoGrid {
 
   protected open(photo: Photo): void {
     const photos = this.series() ?? this.photos();
-    this.dialog.open<PhotoViewer, ViewerData>(PhotoViewer, {
-      data: { photos, index: photos.indexOf(photo) },
-      ariaLabel: 'Foto bekijken',
-      panelClass: 'photo-viewer-panel',
-      width: '100vw',
-      maxWidth: '100vw',
-      height: '100dvh',
-      maxHeight: '100dvh',
-    });
+    openViewer(this.dialog, photos, photos.indexOf(photo));
   }
 }

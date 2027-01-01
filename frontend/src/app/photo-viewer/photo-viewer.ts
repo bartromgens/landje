@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { largestImage, Photo, photoAlt, photoSrcset, photoUrl } from '../photos';
 
@@ -12,6 +12,19 @@ export interface ViewerData {
 
 /** How far a finger must move sideways, in pixels, to go to another photo. */
 const SWIPE_DISTANCE = 50;
+
+/** Opens the viewer full screen on the photo at `index`. */
+export function openViewer(dialog: MatDialog, photos: Photo[], index: number): void {
+  dialog.open<PhotoViewer, ViewerData>(PhotoViewer, {
+    data: { photos, index },
+    ariaLabel: 'Foto bekijken',
+    panelClass: 'photo-viewer-panel',
+    width: '100vw',
+    maxWidth: '100vw',
+    height: '100dvh',
+    maxHeight: '100dvh',
+  });
+}
 
 /** Photos full screen, one at a time, opened as a dialog. */
 @Component({

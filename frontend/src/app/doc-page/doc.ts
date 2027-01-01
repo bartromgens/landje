@@ -1,4 +1,5 @@
 import { Marked, Token, Tokens } from 'marked';
+import { headingId } from '../heading-id';
 
 /** A heading, or the HTML between two headings. */
 export type Block =
@@ -53,7 +54,7 @@ export function parseDoc(markdown: string): Doc {
         continue;
       }
       flush();
-      doc.blocks.push({ kind: 'heading', depth, id: uniqueId(text, ids), text });
+      doc.blocks.push({ kind: 'heading', depth, id: headingId(text, ids), text });
     } else if (token.type !== 'space' && !isOpenQuestion(token)) {
       between.push(token);
     }
@@ -65,20 +66,4 @@ export function parseDoc(markdown: string): Doc {
 /** Questions to the owner, written as a paragraph `[BART: …]`, are not for visitors. */
 function isOpenQuestion(token: Token): boolean {
   return token.type === 'paragraph' && token.raw.startsWith('[BART:');
-}
-
-/** The id of a heading, made as GitHub does, so that a link to it works in both places. */
-function uniqueId(text: string, used: Set<string>): string {
-  const slug = text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9 _-]/g, '')
-    .replace(/ /g, '-');
-  let id = slug;
-  for (let n = 2; used.has(id); n++) {
-    id = `${slug}-${n}`;
-  }
-  used.add(id);
-  return id;
 }

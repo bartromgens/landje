@@ -1,25 +1,118 @@
 :host {
   display: block;
-  max-width: 720px;
+  max-width: 1000px;
   margin: 0 auto;
   padding-bottom: 32px;
 }
 
-h1 {
+h1,
+h2,
+h3,
+p {
   margin: 0;
-  padding: 32px 16px 0;
+}
+
+h1,
+h2,
+:host > p {
+  padding: 16px 16px 0;
+}
+
+h1 {
+  padding-top: 32px;
   font: var(--mat-sys-headline-large);
+}
+
+h2 {
+  padding-top: 32px;
+  font: var(--mat-sys-headline-small);
+}
+
+:host > p {
+  max-width: 640px;
+  font: var(--mat-sys-body-large);
+}
+
+nav {
+  padding: 16px 16px 0;
 }
 
 ul {
   margin: 0;
-  padding: 8px 16px 0;
   list-style: none;
 }
 
-a {
-  display: inline-block;
-  padding: 12px 0;
-  color: var(--flower);
-  font: var(--mat-sys-body-large);
+// Two cards next to each other also on a phone: the texts are short.
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px 16px 0;
+
+  @media (min-width: 800px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.cards li {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--mat-sys-surface-container);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: var(--corner);
+}
+
+.frame {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+button {
+  position: relative;
+  cursor: zoom-in;
+
+  // A ring inside the photo: the card cuts off what sticks out, and the photo covers an outline.
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--mat-sys-primary);
+    box-shadow: inset 0 0 0 2px #fff;
+  }
+}
+
+.body {
+  padding: 8px 10px 12px;
+  hyphens: auto;
+  overflow-wrap: break-word;
+
+  p {
+    padding-top: 6px;
+    font: var(--mat-sys-body-medium);
+  }
+
+  .scientific {
+    padding-top: 0;
+    color: var(--mat-sys-on-surface-variant);
+    font: var(--mat-sys-body-small);
+  }
+}
+
+h3 {
+  font: var(--mat-sys-title-medium);
+}
+
+.links {
+  padding: 8px 16px 0;
+
+  a {
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--flower);
+    font: var(--mat-sys-body-large);
+  }
 }

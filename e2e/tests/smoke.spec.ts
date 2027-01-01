@@ -262,8 +262,19 @@ test('the species page opens for visitors, and links to Waarneming.nl', { tag: '
   await page.goto('/');
   const link = page.locator('mat-toolbar').getByRole('link', { name: 'Wie woont hier' });
   await expect(link).toBeInViewport({ ratio: 1 });
+  const text = page.waitForResponse('**/content/bewoners.md');
   await link.click();
   await expect(page.getByRole('heading', { level: 1, name: 'Wie woont hier' })).toBeVisible();
+  // The species, as soon as there is a file with them.
+  if ((await text).ok()) {
+    await expect(page.locator('app-residents .cards h3').first()).toBeVisible();
+    await page.locator('app-residents .cards button').first().click();
+    const viewer = page.getByRole('dialog', { name: 'Foto bekijken' });
+    await expect(viewer.locator('img')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(viewer).toHaveCount(0);
+  }
+  await expect(page.getByRole('alert')).toHaveCount(0);
   // Only the links themselves: whether Waarneming.nl is up says nothing about this site.
   await expect(page.locator('app-residents a[href^="https://waarneming.nl/"]')).toHaveCount(2);
 });
