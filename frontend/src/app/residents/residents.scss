@@ -109,7 +109,8 @@ h3 {
 .links {
   padding: 8px 16px 0;
 
-  a {
+  // The links come from waarneming.md.
+  ::ng-deep a {
     display: inline-block;
     padding: 12px 0;
     color: var(--flower);

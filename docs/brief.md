@@ -8,6 +8,7 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 - Pictures first: a page should work for someone who only looks at the photos.
 - Visitor pages and their API endpoints are public and read-only. Only I log in, via Django admin. No login link in the navigation.
 - Search engines and AI services may find and read the site. Public pages have no `noindex`; `/login`, `/status` and addresses that do not exist do, and the latter answer with status 404. `/robots.txt` welcomes everyone, without rules for separate bots, and only keeps them out of `/admin/`. `/sitemap.xml` lists every public page and logbook entry, and every page names its official address on `https://landjebeesd.nl`.
+- The HTML of each public page already has its heading, its full text (on "Foto's" the captions and dates with small images) and links to all pages, for AI services and search engines that run no scripts. It is the same text as on the page, from the same files. With JavaScript visitors do not see it and nothing jumps; without, the page is readable.
 - Never invent facts, texts, species, dates or shapes. Ask me, or leave the part out and list it in the PR.
 - Nothing about neighbours, and no recognisable people without their consent.
 - Usable at 360 px wide and by keyboard, with alt text on images.
@@ -22,7 +23,9 @@ All content lives in this repository, not in a database: photos, captions, texts
 - Changing the size or quality of the web images rewrites all of them and makes the repository grow for good, so do that rarely.
 
 Each text has one copy, so there is nothing to keep in sync. These are my words: change them only when I ask.
-- Home text: `frontend/src/app/home/home.html`.
+- Home text: `frontend/public/content/home.md`.
+- Short texts about the height: `boven.md` ("Het land van boven"), `hoogte-kort.md` (on "Het plan") and `hoogte.md` ("Hoogte en planten") in `frontend/public/content/`.
+- The end of "Wie woont hier", about Waarneming.nl: `frontend/public/content/waarneming.md`.
 - Log entries: one Markdown file per visit in `content/logboek/`, explained in the README.
 - Plan for visitors: `frontend/public/content/plan.md`.
 - Species on "Wie woont hier": `frontend/public/content/bewoners.md`.

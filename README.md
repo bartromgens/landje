@@ -93,6 +93,22 @@ photo = "IMG_1234.jpg"
 
 `import_photos` makes the images from it, cut from the middle to 1200 x 630, and writes them with `previews.json` to `frontend/public/content/`. It stops when a photo does not exist. Other addresses keep the general preview.
 
+## Text without JavaScript
+
+Many AI services and some search engines do not run scripts. So the HTML of each public page has its heading and text, and links to all pages, inside `<app-root>` (`backend/api/page_text.py`). The app replaces it when it starts. With scripts on it is hidden, so nothing flashes or jumps; without them it shows, in the colours and fonts of the site (`.page-text` in `frontend/src/styles.scss`).
+
+It is made from the same files as the app reads, once per page, so no text is typed twice. The short texts that are not documents, the plan, the species or the logbook are in `frontend/public/content/`:
+
+- `home.md`: the home page;
+- `boven.md`: "Het land van boven";
+- `hoogte-kort.md`: the short part on the height on `/plan`;
+- `hoogte.md`: the page "Hoogte en planten";
+- `waarneming.md`: the end of "Wie woont hier".
+
+They have a `##` heading and paragraphs, which may have links written as `[text](/plan/water)` or `[text](https://…)`, and no other Markdown. A `---` line sets apart what the page shows further down. The app builds these files in, so a change shows after the next deploy.
+
+For the documents in `docs/`, the build copies each file to `media/` (`loader: 'file'` in `app.routes.ts`), where the backend reads it. Paragraphs that start with `[BART:` are left out everywhere.
+
 ## Search engines
 
 The pages in `content/previews.toml`, the home page and the logbook entries are the public pages. A new page needs an entry there, or it answers with status 404. `/sitemap.xml` is made from the same lists, and each public page names its official address on `https://landjebeesd.nl`. `/login`, `/status` and addresses that do not exist get `noindex`. `/robots.txt` is `frontend/public/robots.txt`.
@@ -140,7 +156,7 @@ Below it, "Een paar decimeter maakt het verschil" is a short section with one gr
 
 ## The documents
 
-`/achtergrond` is the page that leads to those three and to other sites; add links by editing `docs/achtergrond.md`. `/achtergrond`, `/plan/beheerplan`, `/plan/bodem` and `/plan/water` show the files in `docs/` themselves: edit the Markdown and the page follows with the next deploy. Paragraphs written as `[BART: ...]` are open questions and stay off the page. A new document needs a route in `frontend/src/app/app.routes.ts` and its name in the `Dockerfile`.
+`/achtergrond` is the page that leads to those three and to other sites; add links by editing `docs/achtergrond.md`. `/achtergrond`, `/plan/beheerplan`, `/plan/bodem` and `/plan/water` show the files in `docs/` themselves: edit the Markdown and the page follows with the next deploy. Paragraphs written as `[BART: ...]` are open questions and stay off the page. A new document needs a route in `frontend/src/app/app.routes.ts`, its name in the `Dockerfile` and in `DOCUMENTS` in `backend/api/page_text.py`.
 
 ## Links between the background pages
 

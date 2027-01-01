@@ -1,5 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import text from '../../../../public/content/boven.md' with { loader: 'text' };
+import { parsePageText } from '../../page-text';
 import { OVERVIEW_FOLDER, OverviewFile } from '../overview';
 
 /** The land from above: the aerial photo and the height map in the same crop, with a slider to wipe from one to the other. */
@@ -11,6 +13,7 @@ import { OVERVIEW_FOLDER, OverviewFile } from '../overview';
 export class LandFromAbove {
   protected readonly overview = toSignal(inject(OverviewFile).overview, { initialValue: null });
   protected readonly folder = OVERVIEW_FOLDER;
+  protected readonly text = parsePageText(text);
   /** How much of the aerial photo shows on the left, from 0 to 100 percent. */
   protected readonly position = signal(50);
   protected readonly trees = signal(false);

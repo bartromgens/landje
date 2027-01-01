@@ -1,12 +1,9 @@
 @if (overview(); as overview) {
   <section [style.--ratio]="overview.width / overview.height">
-    <h2>Het land van boven</h2>
-    <p>
-      Van boven zie je twee helften: grasland en populierenbos. De hoogtekaart laat zien wat je op
-      de grond bijna niet merkt: vijf greppels lopen over de hele lengte door, ook onder de bomen.
-      Ze liggen 30 tot 40 cm lager dan de ruggen ertussen. De hogere delen maai ik, de natte delen
-      laat ik met rust.
-    </p>
+    <h2>{{ text.title }}</h2>
+    @for (paragraph of text.paragraphs; track $index) {
+      <p [innerHTML]="paragraph"></p>
+    }
     <div
       class="picture"
       data-testid="picture"

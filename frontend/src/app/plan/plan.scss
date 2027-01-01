@@ -25,7 +25,8 @@ p {
   font: var(--mat-sys-body-large);
 }
 
-a {
+// The links come from a text file, so they are not part of the template.
+p ::ng-deep a {
   color: var(--flower);
 }
 

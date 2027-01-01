@@ -1,6 +1,10 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
 import { map } from 'rxjs';
+import achtergrondFile from '../../../docs/achtergrond.md' with { loader: 'file' };
+import beheerplanFile from '../../../docs/beheerplan.md' with { loader: 'file' };
+import bodemFile from '../../../docs/bodem.md' with { loader: 'file' };
+import waterFile from '../../../docs/water.md' with { loader: 'file' };
 import { Gallery } from './gallery/gallery';
 import { Home } from './home/home';
 import { LogEntry } from './log-entry/log-entry';
@@ -11,24 +15,29 @@ import { Plan } from './plan/plan';
 import { Residents } from './residents/residents';
 import { Status } from './status/status';
 
-/** A page for a document in `docs/`. The page and the text load only when someone opens it. */
-const docPage = (path: string, title: string, markdown: ResolveFn<string>) => ({
+/**
+ * A page for a document in `docs/`. The page and the text load only when someone opens it.
+ * `file` makes the build copy the document to media/, where the backend reads it to put the
+ * text in the HTML (backend/api/page_text.py).
+ */
+const docPage = (path: string, title: string, file: string, markdown: ResolveFn<string>) => ({
   path,
   title: `${title} · Landje Beesd`,
   loadComponent: () => import('./doc-page/doc-page').then((m) => m.DocPage),
+  data: { file },
   resolve: { markdown },
 });
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Landje Beesd' },
   { path: 'plan', component: Plan, title: 'Het plan · Landje Beesd' },
-  docPage('plan/beheerplan', 'Beheerplan', () =>
+  docPage('plan/beheerplan', 'Beheerplan', beheerplanFile, () =>
     import('../../../docs/beheerplan.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),
-  docPage('plan/bodem', 'Bodem', () =>
+  docPage('plan/bodem', 'Bodem', bodemFile, () =>
     import('../../../docs/bodem.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),
-  docPage('plan/water', 'Water en poelen', () =>
+  docPage('plan/water', 'Water en poelen', waterFile, () =>
     import('../../../docs/water.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),
   {
@@ -37,7 +46,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./plan/height-profile/height-profile').then((m) => m.HeightProfile),
   },
-  docPage('achtergrond', 'Achtergrond', () =>
+  docPage('achtergrond', 'Achtergrond', achtergrondFile, () =>
     import('../../../docs/achtergrond.md', { with: { loader: 'text' } }).then((m) => m.default),
   ),
   { path: 'logboek', component: Logbook, title: 'Logboek · Landje Beesd' },

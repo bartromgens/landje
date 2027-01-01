@@ -74,6 +74,64 @@ body {
   height: 100%;
 }
 
+// The text that the backend puts in the HTML (backend/api/page_text.py), which only shows
+// without JavaScript.
+.page-text {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  font: var(--mat-sys-body-large);
+
+  h1 {
+    font: var(--mat-sys-headline-large);
+  }
+
+  h2 {
+    font: var(--mat-sys-headline-small);
+  }
+
+  h3 {
+    font: var(--mat-sys-title-medium);
+  }
+
+  a {
+    color: var(--flower);
+  }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--corner);
+  }
+
+  figure {
+    margin: 16px 0;
+  }
+
+  // Wide tables scroll sideways on a phone, instead of the whole page.
+  .table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 4px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--mat-sys-outline-variant);
+  }
+}
+
 // A row of pills, which takes more lines when it does not fit.
 .pills {
   display: flex;

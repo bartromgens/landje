@@ -12,7 +12,7 @@ export function markdownBlocks(markdown: string): MarkdownBlock[] {
   return markdown
     .split(/\n\s*\n|(?<=^#.*)\n/m)
     .map((block) => block.trim().replace(/\s*\n\s*/g, ' '))
-    .filter((text) => text)
+    .filter((text) => text && !text.startsWith('[BART:'))
     .map((text) => {
       const heading = /^(#+) (.*)$/.exec(text);
       const photo = /^!\[(.*)\]\((.+)\)$/.exec(text);

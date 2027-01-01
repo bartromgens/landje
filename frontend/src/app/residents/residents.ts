@@ -4,7 +4,9 @@ import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { catchError, map, of } from 'rxjs';
+import waarneming from '../../../public/content/waarneming.md' with { loader: 'text' };
 import { FadeIn } from '../fade-in';
+import { parsePageText } from '../page-text';
 import { openViewer } from '../photo-viewer/photo-viewer';
 import { largestImage, Photo, Photos, photoSrcset, photoUrl } from '../photos';
 import { showHeading } from '../show-heading';
@@ -54,6 +56,7 @@ export class Residents {
     this.groups().flatMap((group) => group.species.flatMap((species) => species.image ?? [])),
   );
   protected readonly srcset = photoSrcset;
+  protected readonly waarneming = parsePageText(waarneming);
 
   protected src(photo: Photo): string {
     return photoUrl(largestImage(photo));

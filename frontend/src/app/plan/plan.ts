@@ -2,9 +2,10 @@ import { NgTemplateOutlet } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
+import heightText from '../../../public/content/hoogte-kort.md' with { loader: 'text' };
 import { FadeIn } from '../fade-in';
+import { injectLinkFollower, parsePageText } from '../page-text';
 import { PlanPills } from '../plan-pills/plan-pills';
 import { largestImage, Photo, photoAlt, Photos, photoSrcset, photoUrl } from '../photos';
 import { Greppel } from './greppel/greppel';
@@ -14,13 +15,16 @@ import { ProfileFile } from './profile-file';
 import { parsePlan } from './sections';
 
 @Component({
-  imports: [FadeIn, Greppel, LandFromAbove, NgTemplateOutlet, PlanPills, RouterLink],
+  host: { '(click)': 'follow($event)' },
+  imports: [FadeIn, Greppel, LandFromAbove, NgTemplateOutlet, PlanPills],
   selector: 'app-plan',
   styleUrl: './plan.scss',
   templateUrl: './plan.html',
 })
 export class Plan {
   protected readonly photos = inject(Photos);
+  protected readonly follow = injectLinkFollower();
+  protected readonly heightText = parsePageText(heightText);
   protected readonly plan = toSignal(
     inject(HttpClient)
       .get('/content/plan.md', { responseType: 'text' })
