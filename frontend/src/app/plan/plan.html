@@ -28,12 +28,35 @@
     <!-- After the goal: it explains the high and low parts that the next sections are about. -->
     @if ($first) {
       <app-land-from-above />
-      <app-height-profile />
+      <ng-container [ngTemplateOutlet]="height" />
     }
   } @empty {
     <app-land-from-above />
-    <app-height-profile />
+    <ng-container [ngTemplateOutlet]="height" />
   }
 } @else if (plan() === null) {
   <p role="alert">De tekst kon niet worden geladen.</p>
 }
+
+<ng-template #height>
+  <!-- In a box of its own, so that it does not change the turns of the photos in the other sections. -->
+  <div>
+    <section class="height">
+      @if (zoom(); as zoom) {
+        <figure>
+          <app-greppel [zoom]="zoom" />
+          <figcaption>Hoogte sterk uitvergroot</figcaption>
+        </figure>
+      }
+      <div>
+        <h2>Een paar decimeter maakt het verschil</h2>
+        <p>
+          Tussen de ruggen en de greppels zit maar een paar decimeter, en toch groeit er iets heel
+          anders. De hogere, drogere delen maai ik, voor bloemen als knoopkruid en margriet. De
+          lage, natte stroken laat ik staan, voor moerasspirea en kattenstaart.
+        </p>
+        <p><a routerLink="/plan/hoogte">Bekijk het hoogteprofiel</a></p>
+      </div>
+    </section>
+  </div>
+</ng-template>

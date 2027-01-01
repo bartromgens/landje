@@ -112,6 +112,12 @@ describe('HeightProfile', () => {
     expect(map.getAttribute('aria-label')).toContain('lijn van A naar B');
   });
 
+  it('has the title of the page, and all three drawings', async () => {
+    await load(line());
+    expect(element.querySelector('h1')?.textContent).toBe('Hoogte en planten');
+    expect(element.querySelectorAll('svg').length).toBe(3);
+  });
+
   it('labels both ditches and five greppels, one of them with a pond', async () => {
     await load(line());
     expect(text('.whole .greppel')).toEqual([

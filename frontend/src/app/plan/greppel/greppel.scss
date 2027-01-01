@@ -1,0 +1,39 @@
+@use '../drawing';
+
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.detail {
+  font-size: 13px;
+
+  .side {
+    font-weight: 700;
+    fill: var(--forest);
+  }
+}
+
+// As wide as a photo on a tablet, the text would grow far larger than the rest of the page.
+@container (min-width: 600px) {
+  .detail {
+    font-size: 9px;
+  }
+}
+
+.plant {
+  line {
+    stroke: #3f7a3a;
+    stroke-width: 2;
+  }
+
+  circle {
+    stroke: var(--forest);
+    stroke-width: 0.75;
+  }
+
+  .heart {
+    fill: var(--sun);
+    stroke: none;
+  }
+}

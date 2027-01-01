@@ -119,14 +119,31 @@ test('the plan shows the land from above, and the slider and trees work', { tag:
   await expect(page.getByRole('img', { name: /^De bomen/ })).toHaveCount(0);
   await trees.check();
   await expect(page.getByRole('img', { name: /^De bomen/ })).toHaveCount(1);
-  // The height profile below names AHN too.
   const credit = page.locator('app-land-from-above').getByRole('link', { name: 'AHN' });
   await expect(credit).toHaveAttribute('href', 'https://www.ahn.nl');
   await expect(page.getByRole('heading', { level: 2, name: 'Een paar decimeter maakt het verschil' })).toBeVisible();
-  await expect(page.getByRole('img', { name: /^Doorsnede van A naar B/ })).toBeVisible();
   await expect(page.getByRole('img', { name: /^Eén greppel van dichtbij/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Doorsnede van A naar B/ })).toHaveCount(0);
   const width = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(width).toBeLessThanOrEqual(360);
+});
+
+test('the page on height and plants opens from the plan', { tag: '@smoke' }, async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/plan');
+  await page.getByRole('link', { name: 'Bekijk het hoogteprofiel' }).click();
+  await expect(page).toHaveURL('/plan/hoogte');
+  await expect(page.getByRole('heading', { level: 1, name: 'Hoogte en planten' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Het grasland op de hoogtekaart/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Doorsnede van A naar B/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Eén greppel van dichtbij/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Water en poelen' })).toBeVisible();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(360);
+
+  // The link preview is in the HTML itself, for apps that run no scripts.
+  const html = await (await page.request.get('/plan/hoogte')).text();
+  expect(html).toContain('property="og:title" content="Hoogte en planten · Landje Beesd"');
 });
 
 test('gallery opens for visitors', { tag: '@smoke' }, async ({ page }) => {
@@ -268,7 +285,7 @@ test('log in and out', { tag: '@smoke' }, async ({ page }) => {
 
 test('fits a 360 px wide phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/', '/plan', '/plan/beheerplan', '/plan/bodem', '/plan/water', '/achtergrond', '/logboek', '/logboek/2026-10-30', '/fotos', '/bewoners', '/status', '/login']) {
+  for (const path of ['/', '/plan', '/plan/beheerplan', '/plan/bodem', '/plan/water', '/plan/hoogte', '/achtergrond', '/logboek', '/logboek/2026-10-30', '/fotos', '/bewoners', '/status', '/login']) {
     await page.goto(path);
     await expect(page.locator('main h1, main mat-card').first()).toBeVisible();
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
