@@ -31,7 +31,9 @@ from photos.processing import (
     average_colour,
     preview_image,
     process_photo,
+    whole_preview_image,
 )
+from photos.residents import SpeciesGroup, species_groups
 from photos.track import TrackError, clean_track, visit_minutes
 from photos.work_map import heatmaps, work_map
 
@@ -199,7 +201,7 @@ def import_photos(
     _write_ids(toml, ids, settings)
     report.removed = _write(output, images, {"photos": photos, "home": home}, preview)
     _write_logbook(output, logbook, entry_previews)
-    write_page_previews(output, pages, largest)
+    write_page_previews(output, pages, largest, species_groups(output / "bewoners.md"))
     _write_tracks(source / "tracks", tracks)
     _write_json(output / "werk.json", _read_heatmaps(source / "tracks", parcel))
     return report
@@ -423,9 +425,13 @@ def _read_previews(path: Path, ids: dict[str, str]) -> dict[str, dict[str, str]]
 
 
 def write_page_previews(
-    output: Path, pages: dict[str, dict[str, str]], largest: dict[str, WebImage]
+    output: Path,
+    pages: dict[str, dict[str, str]],
+    largest: dict[str, WebImage],
+    groups: list[SpeciesGroup],
 ) -> None:
-    """The preview images of the pages, and the data that api/link_previews.py reads."""
+    """The preview images of the pages and of the groups on "Wie woont hier", and the data that
+    api/link_previews.py reads."""
     folder = output / "previews"
     folder.mkdir(parents=True, exist_ok=True)
     data: dict[str, dict[str, str]] = {}
@@ -439,10 +445,24 @@ def write_page_previews(
             "text": values["text"],
             "image": f"/content/previews/{name}",
         }
+    residents = pages.get("/bewoners", {}).get("title", "Wie woont hier")
+    group_data: dict[str, dict[str, str]] = {}
+    for group in groups:
+        species = "soort" if group.count == 1 else "soorten"
+        group_data[group.slug] = {
+            "title": f"{group.title} · {residents}",
+            "text": f"{group.count} {species} die ik op het land heb gezien.",
+        }
+        if group.photo:
+            name = f"bewoners-{group.slug}.jpg"
+            names.add(name)
+            (folder / name).write_bytes(whole_preview_image(largest[group.photo]))
+            group_data[group.slug]["image"] = f"/content/previews/{name}"
     for file in folder.glob("*.jpg"):
         if file.name not in names:
             file.unlink()
-    _write_json(output / "previews.json", {"pages": data})
+    content = {"pages": data} | ({"groups": group_data} if group_data else {})
+    _write_json(output / "previews.json", content)
 
 
 def _read_logbook(folder: Path, names: set[str]) -> list[LogEntry]:

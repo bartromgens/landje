@@ -49,6 +49,29 @@ def page_preview(dist: Path, path: str) -> str | None:
     )
 
 
+def group_page(dist: Path, slug: str) -> str | None:
+    """index.html with the title, text and photo of a group on "Wie woont hier", or None without
+    that group. Its official address is that of the whole page."""
+    index = dist / "index.html"
+    previews = dist / "content" / "previews.json"
+    if not index.is_file() or not previews.is_file():
+        return None
+    group = json.loads(previews.read_text(encoding="utf-8")).get("groups", {}).get(slug)
+    if group is None:
+        return None
+
+    title = f"{group['title']} · {SITE_NAME}"
+    return _with_preview(
+        index.read_text(encoding="utf-8"),
+        path=f"/bewoners/{slug}",
+        canonical="/bewoners",
+        tab_title=title,
+        title=title,
+        text=group["text"],
+        image=group.get("image"),
+    )
+
+
 def entry_page(dist: Path, slug: str) -> str | None:
     """index.html with the date, title, text and photo of an entry, or None without that entry."""
     index = dist / "index.html"
@@ -125,13 +148,16 @@ def _with_preview(
     text: str | None,
     image: str | None,
     kind: str = "website",
+    canonical: str | None = None,
 ) -> str:
     """index.html for another address. Without a text or image, those of the site stay."""
     base = _site_address(page)
     address = urljoin(base, path)
     page = re.sub(r"(?<=<title>)[^<]*", lambda _: escape(tab_title), page)
     page = re.sub(
-        r'(<link rel="canonical" href=")[^"]*', lambda match: match[1] + escape(address), page
+        r'(<link rel="canonical" href=")[^"]*',
+        lambda match: match[1] + escape(urljoin(base, canonical or path)),
+        page,
     )
     page = _set_meta(page, "og:type", kind)
     page = _set_meta(page, "og:url", address)
