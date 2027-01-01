@@ -196,11 +196,11 @@ def test_an_entry_has_its_own_link_preview(
 
     title = "A &quot;&lt;b&gt;&quot; &amp; \\1"
     assert f"<title>{title} · Landje Beesd</title>" in page
-    assert f'property="og:title" content="{title}"' in page
+    assert f'property="og:title" content="1 mei 2026: {title}"' in page
     assert page.count('content="Tekst &lt;script&gt;."') == 2
     assert 'content="https://landje.romgens.com/logboek/2026-05-01"' in page
     assert 'content="https://landje.romgens.com/content/logboek/2026-05-01.jpg"' in page
     # Without text or photo, those of the site stay.
-    assert 'property="og:title" content="Kaal"' in bare
+    assert 'property="og:title" content="2 mei 2026: Kaal"' in bare
     assert "/content/preview.jpg" in bare
     assert unknown == INDEX.read_text()
