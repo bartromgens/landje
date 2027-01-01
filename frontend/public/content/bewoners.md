@@ -472,6 +472,72 @@ De langste naam van het land. De larven leven in de katjes van de populieren.
 
 Een waterkever die ook goed kan vliegen. Zo vindt hij vanzelf een nieuwe poel.
 
+## Wantsen en cicaden
+
+### Bloedcicade
+
+*Cercopis vulnerata*
+
+![Glanzend zwart insect met felrode vlekken op een groen blad](fe4bedcd30913e0b)
+
+Springt weg zodra je te dichtbij komt. De larven leven onder de grond, in een klodder schuim aan de wortels.
+
+### Groene rietcicade
+
+*Cicadella viridis*
+
+![Slanke blauwe cicade met een gele kop op een groen blad](faef057cc4021dfc)
+
+Het mannetje is blauw, zoals hier, en het vrouwtje groen. Leeft in natte ruigte met biezen en gras.
+
+### Schuimbeestje
+
+*Philaenus spumarius*
+
+![Klein, bruin, ovaal insect op een groene stengel](f0d3be2851c27c35)
+
+De larve zit in zo'n klodder spuug aan een stengel. Springt voor zijn grootte verder dan bijna elk ander dier.
+
+### Zuringrandwants
+
+*Coreus marginatus*
+
+![Bruine, brede wants met oranje sprieten op een rood en geel blad vol gaten](eb65ed6c994bf634)
+
+Leeft van zuring, en daar staat hier genoeg van.
+
+### Bessenschildwants
+
+*Dolycoris baccarum*
+
+![Paarsbruine wants met een geel driehoekig schildje en zwart met wit gestreepte sprieten, op een stekelige groene knop](6ec75826d39bc521)
+
+Zuigt aan bessen, zaden en bloemen. Bij gevaar laat hij een vieze geur achter.
+
+### Groene schildwants
+
+*Palomena prasina*
+
+![Klein, rond insect met een zwarte voorkant en een felgroen achterlijf, op een houten rand](d9feb4aeb70da000)
+
+Deze is nog jong. In de herfst kleuren de volwassen dieren bruin, voor de winter.
+
+### Grauwe schildwants
+
+*Rhaphigaster nebulosa*
+
+![Jonge wants met een donkere voorkant en een licht, gestippeld achterlijf, op groen mos](9b6dc352aa863128)
+
+Ook een jong dier, nog zonder vleugels. De soort kwam vroeger vooral in het zuiden voor, en trekt steeds verder naar het noorden.
+
+### Bruine graswants
+
+*Notostira elongata*
+
+![Smalle, strokleurige wants met lange poten op een breed groen blad](f044184f7b77a999)
+
+Zo smal en strokleurig dat je hem op een grasspriet bijna niet ziet.
+
 ## Sprinkhanen
 
 ### Grote groene sabelsprinkhaan

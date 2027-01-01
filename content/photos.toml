@@ -736,3 +736,47 @@ alt = "Rood lieveheersbeestje met zwarte stippen tussen groene knoppen en blaadj
 id = "077a17b92fb05509"
 caption = "Een zwartpootsoldaatje op een grasblad"
 alt = "Slanke zwarte kever met een oranje halsschild op een groen blad"
+
+["20210919_154200_zuringrandwants.jpg"]
+id = "eb65ed6c994bf634"
+caption = "Een zuringrandwants op een verkleurd zuringblad"
+alt = "Bruine, brede wants met oranje sprieten op een rood en geel blad vol gaten"
+
+["20210926_124700_bruine_graswants.jpg"]
+id = "f044184f7b77a999"
+caption = "Een bruine graswants op een grasblad"
+alt = "Smalle, strokleurige wants met lange poten op een breed groen blad"
+in_album = false
+
+["20210926_130600_grauwe_schildwants.jpg"]
+id = "9b6dc352aa863128"
+caption = "Een jonge grauwe schildwants op het mos"
+alt = "Jonge wants met een donkere voorkant en een licht, gestippeld achterlijf, op groen mos"
+
+["20210926_131200_schuimbeestje.jpg"]
+id = "f0d3be2851c27c35"
+caption = "Een schuimbeestje op een grasstengel"
+alt = "Klein, bruin, ovaal insect op een groene stengel"
+in_album = false
+
+["20220722_173100_bessenschildwants.jpg"]
+id = "6ec75826d39bc521"
+caption = "Een bessenschildwants op een distel"
+alt = "Paarsbruine wants met een geel driehoekig schildje en zwart met wit gestreepte sprieten, op een stekelige groene knop"
+
+["20230617_172500_groene_schildwants.jpg"]
+id = "d9feb4aeb70da000"
+caption = "Een jonge groene schildwants"
+alt = "Klein, rond insect met een zwarte voorkant en een felgroen achterlijf, op een houten rand"
+in_album = false
+
+["20250711_122900_groene_rietcicade.jpg"]
+id = "faef057cc4021dfc"
+caption = "Een groene rietcicade, een blauw mannetje"
+alt = "Slanke blauwe cicade met een gele kop op een groen blad"
+in_album = false
+
+["20260516_093500_bloedcicade.jpg"]
+id = "fe4bedcd30913e0b"
+caption = "Een bloedcicade op een blad"
+alt = "Glanzend zwart insect met felrode vlekken op een groen blad"
