@@ -7,7 +7,7 @@ Audience: friends and family, mostly on phones, who want to see pictures, get a 
 - Site text in Dutch, plain and warm, no jargon. Code, commits and PRs in English.
 - Pictures first: a page should work for someone who only looks at the photos.
 - Visitor pages and their API endpoints are public and read-only. Only I log in, via Django admin. No login link in the navigation.
-- `noindex` for now.
+- Search engines and AI services may find and read the site. Public pages have no `noindex`; `/login`, `/status` and addresses that do not exist do, and the latter answer with status 404. `/robots.txt` welcomes everyone, without rules for separate bots, and only keeps them out of `/admin/`. `/sitemap.xml` lists every public page and logbook entry, and every page names its official address on `https://landjebeesd.nl`.
 - Never invent facts, texts, species, dates or shapes. Ask me, or leave the part out and list it in the PR.
 - Nothing about neighbours, and no recognisable people without their consent.
 - Usable at 360 px wide and by keyboard, with alt text on images.
