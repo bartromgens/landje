@@ -167,6 +167,13 @@ test('the logbook opens for visitors, and so does its newest entry', { tag: '@sm
     expect(new URL(preview.url!).pathname).toBe(new URL(page.url()).pathname);
     const image = await page.request.get(new URL(preview.image!).pathname);
     expect(image.headers()['content-type']).toBe('image/jpeg');
+
+    // On to the entry before it, once there are two.
+    const earlier = page.getByRole('link', { name: /^Eerder: / });
+    if (await earlier.count()) {
+      await earlier.click();
+      await expect(page.getByRole('link', { name: /^Later: / })).toBeVisible();
+    }
   }
 });
 
