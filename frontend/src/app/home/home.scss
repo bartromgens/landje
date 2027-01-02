@@ -4,6 +4,13 @@ header {
   .frame {
     height: 74vh;
     border-radius: 0;
+
+    // Phones: low enough to show the pills and the start of the text below them. svh leaves out
+    // the space behind the address bar of the browser, and does not change when the bar slides away.
+    @media (max-width: 767.98px) {
+      height: 66vh; // For browsers without svh.
+      height: 66svh;
+    }
   }
 
   h1 {
