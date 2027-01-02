@@ -118,7 +118,7 @@ De rupsen eten jakobskruiskruid. Daarom laat ik dat staan.
 
 Strokleurig, en daardoor overdag bijna onzichtbaar in het gras. Ook de rupsen leven van gras.
 
-## Bloemen
+## Bloemen (kruiden)
 
 ### Grote kattenstaart
 
