@@ -87,6 +87,52 @@ for (const width of [360, 390]) {
   });
 }
 
+test('the large photo leaves the pills and the start of the text on a 360 x 634 phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 634 });
+  const links = page.getByRole('navigation', { name: 'Meer op de site' }).getByRole('link');
+  await expect(links).toHaveCount(4);
+  for (const link of await links.all()) {
+    await expect(link).toBeInViewport({ ratio: 1 });
+  }
+  const paragraph = page.locator('section.text p').first();
+  const text = (await paragraph.boundingBox())!;
+  const lineHeight = await paragraph.evaluate((element) => parseFloat(getComputedStyle(element).lineHeight));
+  // At least the top half of the first line.
+  expect(text.y + lineHeight / 2).toBeLessThanOrEqual(634);
+});
+
+for (const { width, height, share } of [
+  { width: 360, height: 634, share: 0.66 },
+  { width: 740, height: 360, share: 0.66 },
+  { width: 768, height: 1024, share: 0.74 },
+  { width: 1280, height: 800, share: 0.74 },
+]) {
+  test(`the large photo has its height before it loads at ${width} x ${height}`, async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/content/photos/*.webp', async (route) => {
+      await held;
+      await route.fallback();
+    });
+    await page.setViewportSize({ width, height });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const frame = page.locator('header .frame');
+    const overview = page.getByTestId('overview');
+    await expect(overview).toBeAttached();
+    await expect(overview).toHaveJSProperty('complete', false);
+    const before = (await frame.boundingBox())!;
+    expect(Math.abs(before.height - share * height)).toBeLessThanOrEqual(1);
+    release();
+    await expect(overview).toHaveJSProperty('complete', true);
+    expect((await frame.boundingBox())!.height).toBe(before.height);
+
+    // The whole title is on the photo, also on a low screen.
+    const title = (await page.getByRole('heading', { level: 1, name: 'Landje Beesd' }).boundingBox())!;
+    expect(title.y).toBeGreaterThanOrEqual(before.y);
+    expect(title.y + title.height).toBeLessThanOrEqual(before.y + before.height + 1);
+  });
+}
+
 test('a pill opens its page by keyboard', async ({ page }) => {
   await page.getByRole('navigation', { name: 'Meer op de site' }).getByRole('link').first().focus();
   await page.keyboard.press('Enter');
