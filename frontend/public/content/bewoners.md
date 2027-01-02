@@ -1,6 +1,6 @@
 # Wie woont hier
 
-Een kleine keuze uit de planten en dieren die ik op het land heb gezien, en waarom ze hier zijn.
+Een keuze uit de planten en dieren die ik op het land heb gezien, en waarom ze hier zijn.
 
 ## Vlinders
 
