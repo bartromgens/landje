@@ -705,3 +705,223 @@ Blijft het hele seizoen bij het water. Er zijn drie soorten, en die lijken erg o
 ![Bruine salamander met donkere vlekjes op de grond, half onder een dor blad](8e358078a12856c2)
 
 Zit in het voorjaar in het water, en de rest van het jaar op het land, onder bladeren of hout.
+
+## Bloemen (kruiden)
+
+### Grote kattenstaart
+
+*Lythrum salicaria*
+
+![Hoge plant met paarse bloemaren tussen distels en breed groen blad, met bomen erachter](ee633fa596d3b48c)
+
+Paarse kaarsen, vooral op de natte plekken. Ik zag er een bruin blauwtje op.
+
+### Moerasspirea
+
+*Filipendula ulmaria*
+
+![Hoge plant met roomwitte, pluizige bloemen en groene zaden, met grasland erachter](00f0df034343f236)
+
+Groeit op de natte delen die ik laat staan. Ruikt zoet, naar honing en amandel.
+
+### Gele lis
+
+*Iris pseudacorus*
+
+![Pol lange, groene bladeren met gele bloemen in het hoge gras, met bomen erachter](cb14ee5df6c62b09)
+
+Staat graag met de voeten in het water. De rups van het goudvenstertje eet ervan.
+
+### Echte valeriaan
+
+*Valeriana officinalis*
+
+![Scherm van kleine witte bloemen in het groen](c3112bd718fc794c)
+
+Van de wortel maken mensen al eeuwen een rustgevend middel. Katten worden er juist wild van.
+
+### Grote wederik
+
+*Lysimachia vulgaris*
+
+![Close-up van een plant met trossen gele, stervormige bloemen en donkergroen blad](d8854c39263f5e11)
+
+Geeft geen nectar maar olie. Daar komt een bijzonder bijtje op af, de slobkousbij.
+
+### Kale jonker
+
+*Cirsium palustre*
+
+![Close-up van een distel met een open paarse bloem en veel dichte knoppen](07774c2fa06a9f7f)
+
+Een distel die van natte grond houdt. Deze bloem ging in 2026 als eerste open.
+
+### Gele plomp
+
+*Nuphar lutea*
+
+![Grote ronde, groene bladeren en een gele bloem op donker water, met gras langs de oever](36facf874b0954c6)
+
+Drijft in de sloot. De bloem ruikt een beetje naar drank.
+
+### Pinksterbloem
+
+*Cardamine pratensis*
+
+![Lichtpaarse bloemen met vier blaadjes en gele meeldraden](0d9b6b912d13c2c8)
+
+Bloeit al in april, vaak ruim voor Pinksteren. Het oranjetipje legt er haar eitjes op.
+
+### Scherpe boterbloem
+
+*Ranunculus acris*
+
+![Glanzend gele bloem met een klein, donker insect op een van de blaadjes](4f2cdc714910ad31)
+
+De blaadjes glimmen alsof ze gelakt zijn. Paarden laten hem staan, want hij smaakt scherp.
+
+### Veldzuring
+
+*Rumex acetosa*
+
+![Brede pol met roodgroene bloeiaren in het gras](a1a45806dc222e2e)
+
+Kleurt het grasland in mei rood. De kleine vuurvlinder legt er haar eitjes op.
+
+### Knoopkruid
+
+*Centaurea jacea*
+
+![Veel paarse bloemen en bruine knoppen van knoopkruid, met bomen op de achtergrond](257fde2f5aefdf32)
+
+Zelf gezaaid op een opengemaakt stukje grond, en het doet het goed.
+
+### Rode klaver
+
+*Trifolium pratense*
+
+![Roze bolvormige bloem boven groene blaadjes met waterdruppels](f8e6ca8abf13eff5)
+
+De nectar zit diep, dus vooral hommels met een lange tong kunnen erbij.
+
+### Moerasrolklaver
+
+*Lotus pedunculatus*
+
+![Kleine gele bloemen en een stervormig groepje dunne peulen tussen groene blaadjes](3f15c961acfac8f7)
+
+De peulen staan bij elkaar als de tenen van een vogel.
+
+### Hondsdraf
+
+*Glechoma hederacea*
+
+![Kleine paarsblauwe bloem en ronde, gekartelde blaadjes laag tussen het gras](ac9ef4071dbdb6b9)
+
+Kruipt laag door het gras en bloeit vroeg, als er voor hommels nog weinig te halen is.
+
+### Gewone smeerwortel
+
+*Symphytum officinale*
+
+![Plant met grote, puntige bladeren en trossen paarsroze bloemen en knoppen](30c06e09a63b7094)
+
+Hommels met een korte tong bijten een gaatje in de bloem en stelen zo de nectar.
+
+### Fluitenkruid
+
+*Anthriscus sylvestris*
+
+![Witte bloemschermen in het hoge gras, met rijen populieren erachter](b4133ef083428791)
+
+Wit kant langs het bos in mei. Van de holle stengels maakten kinderen vroeger fluitjes.
+
+### Gewone berenklauw
+
+*Heracleum sphondylium*
+
+![Wit bloemscherm met een paar kleine insecten erop](9346645fb87e579c)
+
+Een landingsplaats vol vliegen, kevers en wespen.
+
+### Jakobskruiskruid
+
+*Jacobaea vulgaris*
+
+![Grote bos gele, stervormige bloemen](a441e890b9693f48)
+
+Giftig voor paarden, maar de rupsen van de sint-jacobsvlinder leven ervan.
+
+### Reukeloze kamille
+
+*Tripleurospermum maritimum*
+
+![Witte bloemen met een geel hart in het hoge gras](641ba3fc2a8b5de8)
+
+Lijkt op echte kamille, maar ruikt bijna nergens naar.
+
+### Paardenbloem
+
+*Taraxacum officinale*
+
+![Volle gele bloem tussen groene grassprieten](c7f8f5c0cde08ec4)
+
+Elk geel lintje is een bloem op zich. Een volle maaltijd voor bijen in het voorjaar.
+
+### Speerdistel
+
+*Cirsium vulgare*
+
+![Paarse bloem op een ronde, groene bol vol scherpe stekels](de8001ccd4adce03)
+
+Scherpe stekels, maar een van de drukst bezochte bloemen van het land.
+
+### Akkerdistel
+
+*Cirsium arvense*
+
+![Stekelige plant met een open lichtpaarse bloem en paarse knoppen](4d789adc5ff764ff)
+
+Breidt zich uit met wortels onder de grond, en staat daardoor in grote groepen.
+
+### Grote kaardenbol
+
+*Dipsacus fullonum*
+
+![Stekelige bloembol met een ring van paarse bloemetjes, met aan elke kant een hommel](1a4266a10a9b5baf)
+
+Bloeit in paarse ringen die over de bol schuiven. In de winter eten putters de zaden.
+
+### Gekroesde melkdistel
+
+*Sonchus asper*
+
+![Plant met stekelig getande, glanzende bladeren en een paar gele bloemen](b96601a5a96740cd)
+
+Breek een stengel en er komt wit sap uit. Vandaar de naam.
+
+## Grassen
+
+### Grote vossenstaart
+
+*Alopecurus pratensis*
+
+![Smalle, rechte grasaar vol oranje meeldraden tegen een groene achtergrond](8db37d2632565c8f)
+
+Een van de eerste grassen die bloeit. De oranje puntjes zijn de meeldraden.
+
+### Gestreepte witbol
+
+*Holcus lanatus*
+
+![Lichte, zilvergroene graspluim in het gras](3a8fbc5b65d590c4)
+
+Voelt zacht als fluweel. Onderaan is hij wit met roze strepen, als een pyjamabroek.
+
+### Kropaar
+
+*Dactylis glomerata*
+
+![Grashalm met dikke, bruingroene kluwens, met gemaaid gras erachter](c8cd9357b57bc626)
+
+Te herkennen aan de dikke kluwens. Houdt van voedselrijke grond, dus ik hoop dat hij hier langzaam minder wordt.

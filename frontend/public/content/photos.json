@@ -555,6 +555,32 @@
       ]
     },
     {
+      "id": "00f0df034343f236",
+      "caption": "Moerasspirea in de zomer",
+      "alt": "Hoge plant met roomwitte, pluizige bloemen en groene zaden, met grasland erachter",
+      "date": "2022-07-22",
+      "location": null,
+      "in_album": false,
+      "color": "#787c64",
+      "images": [
+        {
+          "file": "00f0df034343f236-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "00f0df034343f236-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "00f0df034343f236-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "a00703e01ac1a890",
       "caption": "Een smaragdlibel in de zon",
       "alt": "Glanzend groene en bronskleurige libel met groene ogen, op een groot groen blad",
@@ -642,6 +668,37 @@
         },
         {
           "file": "a4bec16c866074ee-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "c7f8f5c0cde08ec4",
+      "caption": "Een paardenbloem in mei",
+      "alt": "Volle gele bloem tussen groene grassprieten",
+      "date": "2023-05-13",
+      "location": null,
+      "in_album": false,
+      "color": "#75871d",
+      "images": [
+        {
+          "file": "c7f8f5c0cde08ec4-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "c7f8f5c0cde08ec4-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "c7f8f5c0cde08ec4-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "c7f8f5c0cde08ec4-1000.webp",
           "width": 1000,
           "height": 1000
         }
@@ -803,6 +860,32 @@
       ]
     },
     {
+      "id": "4d789adc5ff764ff",
+      "caption": "Een akkerdistel in juni",
+      "alt": "Stekelige plant met een open lichtpaarse bloem en paarse knoppen",
+      "date": "2023-06-17",
+      "location": null,
+      "in_album": false,
+      "color": "#7e8c5b",
+      "images": [
+        {
+          "file": "4d789adc5ff764ff-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "4d789adc5ff764ff-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "4d789adc5ff764ff-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "7df19750e07927b3",
       "caption": "Twee kleine rode weekschilden op de berenklauw",
       "alt": "Twee slanke, oranjerode kevers met een donkere punt aan het achterlijf, op witte bloemen",
@@ -829,6 +912,58 @@
         {
           "file": "7df19750e07927b3-1000.webp",
           "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "c3112bd718fc794c",
+      "caption": "Echte valeriaan in bloei",
+      "alt": "Scherm van kleine witte bloemen in het groen",
+      "date": "2023-07-30",
+      "location": null,
+      "in_album": false,
+      "color": "#78874e",
+      "images": [
+        {
+          "file": "c3112bd718fc794c-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "c3112bd718fc794c-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "c3112bd718fc794c-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "9346645fb87e579c",
+      "caption": "Gewone berenklauw in bloei",
+      "alt": "Wit bloemscherm met een paar kleine insecten erop",
+      "date": "2023-07-30",
+      "location": null,
+      "in_album": false,
+      "color": "#82846b",
+      "images": [
+        {
+          "file": "9346645fb87e579c-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "9346645fb87e579c-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "9346645fb87e579c-750.webp",
+          "width": 750,
           "height": 1000
         }
       ]
@@ -927,6 +1062,32 @@
       ]
     },
     {
+      "id": "c8cd9357b57bc626",
+      "caption": "Kropaar in september",
+      "alt": "Grashalm met dikke, bruingroene kluwens, met gemaaid gras erachter",
+      "date": "2023-09-30",
+      "location": null,
+      "in_album": false,
+      "color": "#778a56",
+      "images": [
+        {
+          "file": "c8cd9357b57bc626-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "c8cd9357b57bc626-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "c8cd9357b57bc626-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "73f31f9553f420cf",
       "caption": "Een grote dansvlieg op een boterbloem",
       "alt": "Donkere, slanke vlieg met lange poten op een gele bloem",
@@ -979,6 +1140,63 @@
         {
           "file": "d318a5ef31a10bee-1000.webp",
           "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "30c06e09a63b7094",
+      "caption": "Gewone smeerwortel in mei",
+      "alt": "Plant met grote, puntige bladeren en trossen paarsroze bloemen en knoppen",
+      "date": "2024-05-04",
+      "location": null,
+      "in_album": false,
+      "color": "#69864a",
+      "images": [
+        {
+          "file": "30c06e09a63b7094-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "30c06e09a63b7094-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "30c06e09a63b7094-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "30c06e09a63b7094-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "b96601a5a96740cd",
+      "caption": "Gekroesde melkdistel in mei",
+      "alt": "Plant met stekelig getande, glanzende bladeren en een paar gele bloemen",
+      "date": "2024-05-04",
+      "location": null,
+      "in_album": false,
+      "color": "#60932c",
+      "images": [
+        {
+          "file": "b96601a5a96740cd-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "b96601a5a96740cd-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "b96601a5a96740cd-750.webp",
+          "width": 750,
           "height": 1000
         }
       ]
@@ -1272,6 +1490,58 @@
       ]
     },
     {
+      "id": "641ba3fc2a8b5de8",
+      "caption": "Reukeloze kamille in het gras",
+      "alt": "Witte bloemen met een geel hart in het hoge gras",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": false,
+      "color": "#6d794b",
+      "images": [
+        {
+          "file": "641ba3fc2a8b5de8-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "641ba3fc2a8b5de8-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "641ba3fc2a8b5de8-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "de8001ccd4adce03",
+      "caption": "Een speerdistel van dichtbij",
+      "alt": "Paarse bloem op een ronde, groene bol vol scherpe stekels",
+      "date": "2024-06-22",
+      "location": null,
+      "in_album": true,
+      "color": "#838b5c",
+      "images": [
+        {
+          "file": "de8001ccd4adce03-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "de8001ccd4adce03-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "de8001ccd4adce03-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "6f16453f863518d1",
       "caption": "Bloemen in het hoge gras: speerdistel, echte berenklauw, reukeloze kamille, jakobskruiskruid en late guldenroede",
       "alt": "Ruig grasland met paarse, gele en witte bloemen onder een bewolkte lucht, met bomen en een huis op de achtergrond",
@@ -1529,6 +1799,32 @@
       ]
     },
     {
+      "id": "8db37d2632565c8f",
+      "caption": "Grote vossenstaart in bloei",
+      "alt": "Smalle, rechte grasaar vol oranje meeldraden tegen een groene achtergrond",
+      "date": "2025-05-02",
+      "location": null,
+      "in_album": true,
+      "color": "#558428",
+      "images": [
+        {
+          "file": "8db37d2632565c8f-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "8db37d2632565c8f-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "8db37d2632565c8f-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "c2772cd44b969e7e",
       "caption": "Het populierenbos in mei",
       "alt": "Rijen hoge populieren met fris groen blad, met zonlicht op het gras ervoor",
@@ -1685,6 +1981,58 @@
         {
           "file": "f414702f723f1e9b-1000.webp",
           "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "3f15c961acfac8f7",
+      "caption": "Moerasrolklaver in het gras",
+      "alt": "Kleine gele bloemen en een stervormig groepje dunne peulen tussen groene blaadjes",
+      "date": "2025-07-04",
+      "location": null,
+      "in_album": false,
+      "color": "#5b6e33",
+      "images": [
+        {
+          "file": "3f15c961acfac8f7-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "3f15c961acfac8f7-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "3f15c961acfac8f7-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "3a8fbc5b65d590c4",
+      "caption": "Gestreepte witbol in het gras",
+      "alt": "Lichte, zilvergroene graspluim in het gras",
+      "date": "2025-07-04",
+      "location": null,
+      "in_album": true,
+      "color": "#777e64",
+      "images": [
+        {
+          "file": "3a8fbc5b65d590c4-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "3a8fbc5b65d590c4-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "3a8fbc5b65d590c4-750.webp",
+          "width": 750,
           "height": 1000
         }
       ]
@@ -2177,6 +2525,32 @@
       ]
     },
     {
+      "id": "ac9ef4071dbdb6b9",
+      "caption": "Hondsdraf tussen het gras",
+      "alt": "Kleine paarsblauwe bloem en ronde, gekartelde blaadjes laag tussen het gras",
+      "date": "2026-04-10",
+      "location": null,
+      "in_album": false,
+      "color": "#617545",
+      "images": [
+        {
+          "file": "ac9ef4071dbdb6b9-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "ac9ef4071dbdb6b9-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "ac9ef4071dbdb6b9-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "d32dc3bb2f41d85a",
       "caption": "Met de zeis in de lucht",
       "alt": "Bart houdt lachend een zeis boven zijn hoofd in het grasland, met een zeil vol gemaaid gras vooraan",
@@ -2384,6 +2758,37 @@
         {
           "file": "1b32a1850dfd561c-750.webp",
           "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "0d9b6b912d13c2c8",
+      "caption": "Een pinksterbloem van dichtbij",
+      "alt": "Lichtpaarse bloemen met vier blaadjes en gele meeldraden",
+      "date": "2026-04-24",
+      "location": null,
+      "in_album": true,
+      "color": "#616240",
+      "images": [
+        {
+          "file": "0d9b6b912d13c2c8-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "0d9b6b912d13c2c8-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "0d9b6b912d13c2c8-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "0d9b6b912d13c2c8-1000.webp",
+          "width": 1000,
           "height": 1000
         }
       ]
@@ -2734,6 +3139,32 @@
       ]
     },
     {
+      "id": "a1a45806dc222e2e",
+      "caption": "Veldzuring in mei",
+      "alt": "Brede pol met roodgroene bloeiaren in het gras",
+      "date": "2026-05-08",
+      "location": null,
+      "in_album": false,
+      "color": "#73723a",
+      "images": [
+        {
+          "file": "a1a45806dc222e2e-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "a1a45806dc222e2e-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "a1a45806dc222e2e-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "421a262865bacfb6",
       "caption": "Een kikker tussen het gras",
       "alt": "Bruine kikker met een donkere vlek achter het oog, half verscholen achter brede groene grassprieten",
@@ -2923,6 +3354,37 @@
       ]
     },
     {
+      "id": "f8e6ca8abf13eff5",
+      "caption": "Rode klaver met druppels",
+      "alt": "Roze bolvormige bloem boven groene blaadjes met waterdruppels",
+      "date": "2026-05-16",
+      "location": null,
+      "in_album": true,
+      "color": "#787e4d",
+      "images": [
+        {
+          "file": "f8e6ca8abf13eff5-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "f8e6ca8abf13eff5-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "f8e6ca8abf13eff5-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "f8e6ca8abf13eff5-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
       "id": "1b9f2982b5d8fa8f",
       "caption": "Een kikker in de tweede poel",
       "alt": "Bruine kikker met zwarte vlekken en een felgroene streep over de rug, in troebel water met stukjes stro",
@@ -3073,6 +3535,63 @@
         {
           "file": "f447e340b89eb64b-1000.webp",
           "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "4f2cdc714910ad31",
+      "caption": "Een scherpe boterbloem met bezoek",
+      "alt": "Glanzend gele bloem met een klein, donker insect op een van de blaadjes",
+      "date": "2026-05-22",
+      "location": null,
+      "in_album": true,
+      "color": "#6f7019",
+      "images": [
+        {
+          "file": "4f2cdc714910ad31-480.webp",
+          "width": 480,
+          "height": 480
+        },
+        {
+          "file": "4f2cdc714910ad31-640.webp",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "file": "4f2cdc714910ad31-960.webp",
+          "width": 960,
+          "height": 960
+        },
+        {
+          "file": "4f2cdc714910ad31-1000.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "cb14ee5df6c62b09",
+      "caption": "Gele lis voor het bos",
+      "alt": "Pol lange, groene bladeren met gele bloemen in het hoge gras, met bomen erachter",
+      "date": "2026-05-22",
+      "location": null,
+      "in_album": true,
+      "color": "#5c6f3e",
+      "images": [
+        {
+          "file": "cb14ee5df6c62b09-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "cb14ee5df6c62b09-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "cb14ee5df6c62b09-750.webp",
+          "width": 750,
           "height": 1000
         }
       ]
@@ -3630,6 +4149,58 @@
         {
           "file": "dd1d05c0a9c1a42f-1000.webp",
           "width": 1000,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "ee633fa596d3b48c",
+      "caption": "Kattenstaart aan de rand van het bos",
+      "alt": "Hoge plant met paarse bloemaren tussen distels en breed groen blad, met bomen erachter",
+      "date": "2026-07-19",
+      "location": null,
+      "in_album": false,
+      "color": "#666d53",
+      "images": [
+        {
+          "file": "ee633fa596d3b48c-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "ee633fa596d3b48c-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "ee633fa596d3b48c-750.webp",
+          "width": 750,
+          "height": 1000
+        }
+      ]
+    },
+    {
+      "id": "a441e890b9693f48",
+      "caption": "Jakobskruiskruid in volle bloei",
+      "alt": "Grote bos gele, stervormige bloemen",
+      "date": "2026-07-19",
+      "location": null,
+      "in_album": true,
+      "color": "#6f6225",
+      "images": [
+        {
+          "file": "a441e890b9693f48-480.webp",
+          "width": 480,
+          "height": 640
+        },
+        {
+          "file": "a441e890b9693f48-640.webp",
+          "width": 640,
+          "height": 853
+        },
+        {
+          "file": "a441e890b9693f48-750.webp",
+          "width": 750,
           "height": 1000
         }
       ]
@@ -4830,6 +5401,6 @@
       "cde28cde0ce2687a",
       "fe4bedcd30913e0b"
     ],
-    "species": 87
+    "species": 114
   }
 }

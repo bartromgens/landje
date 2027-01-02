@@ -101,6 +101,16 @@
       "title": "Amfibieën · Wie woont hier",
       "text": "5 soorten die ik op het land heb gezien.",
       "image": "/content/previews/bewoners-amfibieen.jpg"
+    },
+    "bloemen-kruiden": {
+      "title": "Bloemen (kruiden) · Wie woont hier",
+      "text": "24 soorten die ik op het land heb gezien.",
+      "image": "/content/previews/bewoners-bloemen-kruiden.jpg"
+    },
+    "grassen": {
+      "title": "Grassen · Wie woont hier",
+      "text": "3 soorten die ik op het land heb gezien.",
+      "image": "/content/previews/bewoners-grassen.jpg"
     }
   }
 }
