@@ -29,7 +29,7 @@ concurrency:
 
 jobs:
   agent:
-    uses: bartromgens/gantry/.github/workflows/agent.yml@d4518f5b713b66eacafe17dc47caad7664c54cdd # main
+    uses: bartromgens/gantry/.github/workflows/agent.yml@f8fb653f2d71bed22a90f25de2f3f82b4b0a3a6e # main
     permissions:
       contents: read
       issues: write
