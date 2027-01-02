@@ -95,7 +95,8 @@ test('the pages below the plan open from the menu on a phone', { tag: '@smoke' }
   await expect(items).toHaveText(["Foto's", 'Logboek', 'Wie woont hier', 'Het plan', 'Beheerplan', 'Bodem', 'Water en poelen', 'Hoogte en planten', 'Achtergrond']);
   for (const item of await items.all()) {
     await expect(item).toBeInViewport({ ratio: 1 });
-    expect((await item.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    // The menu grows to full size while it opens, so wait for the item to get there.
+    await expect.poll(async () => (await item.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
   // All of them fit: there is nothing to scroll in the menu.
   const overflow = await page.getByRole('menu').evaluate((menu) => menu.scrollHeight - menu.clientHeight);
