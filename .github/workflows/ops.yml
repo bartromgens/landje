@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   ops:
-    uses: bartromgens/gantry/.github/workflows/ops.yml@d4518f5b713b66eacafe17dc47caad7664c54cdd # main
+    uses: bartromgens/gantry/.github/workflows/ops.yml@f8fb653f2d71bed22a90f25de2f3f82b4b0a3a6e # main
     permissions:
       contents: read
     with:
